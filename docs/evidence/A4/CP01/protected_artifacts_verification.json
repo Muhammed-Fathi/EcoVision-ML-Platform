@@ -1,0 +1,47 @@
+{
+  "all_protected_artifacts_unchanged": true,
+  "artifacts": [
+    {
+      "path": "models/regression/best_model.joblib",
+      "bytes": 50036225,
+      "sha256": "28b84ba98069bedff7afc48112ae1762ef94310027d80ce55a3048737518b002",
+      "git_blob_id": "c8f3ec3d45f74f482c7956eeb265e0e0ee650ca5",
+      "matches_entry_baseline": true
+    },
+    {
+      "path": "models/classification/best_model.joblib",
+      "bytes": 14088049,
+      "sha256": "f208b9803aaac05cfdcd522ec7244133fefd7493436ce121cd15533fd8008912",
+      "git_blob_id": "b207879f0c9fd6410bc64f3e2e094f0d076493bb",
+      "matches_entry_baseline": true
+    },
+    {
+      "path": "models/images/best_model.joblib",
+      "bytes": 90406263,
+      "sha256": "fa520efffc1e9f701a4572f822b594e9c6c03812885b47767652c971ff7e7f13",
+      "git_blob_id": "e4919288b7680ebbf2a75a6abe1c0d6b7c2d6644",
+      "matches_entry_baseline": true
+    },
+    {
+      "path": "models/regression/metadata.json",
+      "bytes": 14493,
+      "sha256": "d218622f992d613477bac9956724eea4609ecad614fc7ca7a18373c533e04229",
+      "git_blob_id": "374b576e32f4061447e4e8e66b751b7010456cf7",
+      "matches_entry_baseline": true
+    },
+    {
+      "path": "models/classification/metadata.json",
+      "bytes": 12729,
+      "sha256": "8d4d6a89818383a5c1bf6478e44df1fd25a39d8e5921a730f4b706ef1c68871c",
+      "git_blob_id": "dd407d58dc7e54d85a72314d560810ea0307a3f3",
+      "matches_entry_baseline": true
+    },
+    {
+      "path": "models/images/metadata.json",
+      "bytes": 23512,
+      "sha256": "c8934aa31947ea58dc1f575b191768d39c1f619cb057633d918ac2bf3e64d9f0",
+      "git_blob_id": "67274e69cda6783ad4c705919642a338e8a8d94d",
+      "matches_entry_baseline": true
+    }
+  ]
+}

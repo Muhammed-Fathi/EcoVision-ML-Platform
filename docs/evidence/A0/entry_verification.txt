@@ -1,0 +1,49 @@
+=== A0 ENTRY VERIFICATION EVIDENCE ===
+Captured: 2026-12-14 12:12:17 UTC
+
+--- Repository identity ---
+pwd: /home/user/EcoVision-ML-Platform-Dev
+origin	https://github.com/Muhammed-Fathi/EcoVision-ML-Platform-Dev.git (fetch)
+origin	https://github.com/Muhammed-Fathi/EcoVision-ML-Platform-Dev.git (push)
+
+--- Branch / HEAD ---
+branch: arena/4d5c304a-ecovision-ml-platform-dev
+HEAD: 4f4469984de97db6e78be642b6a2268d8ee5db14
+HEAD tree: 4c6b998177e334b5be9da2dbf69047dc39d57419
+HEAD subject: 4f44699 Initial commit
+
+--- Expected base verification ---
+expected_base_sha: 4f4469984de97db6e78be642b6a2268d8ee5db14
+head_equals_expected_base: YES
+expected_base_is_ancestor: YES
+
+--- Remotes / remote refs ---
+* arena/4d5c304a-ecovision-ml-platform-dev
+  main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+
+4f4469984de97db6e78be642b6a2268d8ee5db14	refs/heads/central/integration
+4f4469984de97db6e78be642b6a2268d8ee5db14	refs/heads/main
+
+--- Working tree state at entry ---
+NOTE: Working tree was clean at session entry (verified before any edits).
+Current status at evidence capture time (after A0 foundation edits, before commit):
+ M .gitignore
+ M README.md
+?? .gitattributes
+?? .python-version
+?? data/
+?? docs/
+?? frontend/
+?? models/
+?? notebooks/
+?? presentation/
+?? requirements.txt
+?? results/
+?? scripts/
+?? src/
+?? tests/
+
+--- Recent log ---
+4f44699 Initial commit

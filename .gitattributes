@@ -1,0 +1,44 @@
+# Normalize text files and keep cross-platform diffs stable.
+* text=auto eol=lf
+
+# Explicit text formats
+*.py    text eol=lf
+*.md    text eol=lf
+*.txt   text eol=lf
+*.toml  text eol=lf
+*.yaml  text eol=lf
+*.yml   text eol=lf
+*.json  text eol=lf
+*.csv   text eol=lf
+*.html  text eol=lf
+*.css   text eol=lf
+*.js    text eol=lf
+*.sh    text eol=lf
+*.cmd   text eol=crlf
+*.bat   text eol=crlf
+*.ps1   text eol=crlf
+
+# Jupyter notebooks are JSON but treated as text; keep LF for stable diffs.
+*.ipynb text eol=lf linguist-language=Jupyter-Notebook
+
+# Binary artifacts (should not normally be committed; listed for safety)
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.pdf   binary
+*.zip   binary
+*.gz    binary
+*.xz    binary
+*.bz2   binary
+*.7z    binary
+*.joblib binary
+*.pkl   binary
+*.npy   binary
+*.npz   binary
+*.parquet binary
+*.xlsx  binary
+*.xls   binary
+*.h5    binary
+*.hdf5  binary

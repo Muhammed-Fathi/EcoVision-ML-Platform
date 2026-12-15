@@ -1,0 +1,144 @@
+{
+  "generated_by": "docs/evidence/A1/R1/make_discriminating_check.py",
+  "purpose": "Prove that the C01 tests fail on the pre-R1 (unpurged) implementation and pass on the corrected one, using the real payload.",
+  "boundaries": {
+    "train_end": "2015-12-20 08:00:00",
+    "validation_end": "2016-07-25 07:00:00"
+  },
+  "pre_r1_unpurged": {
+    "rows_in_train": 286852,
+    "rows_in_validation": 61460,
+    "max_train_target_timestamp": "2015-12-20 08:00:00",
+    "max_validation_target_timestamp": "2016-07-25 07:00:00",
+    "invariants": {
+      "max_train_target_lt_train_end": false,
+      "max_train_target_lt_min_validation_issuance": false,
+      "max_validation_target_lt_validation_end": false
+    },
+    "invariants_hold": false,
+    "cv_folds": [
+      {
+        "fold": 0,
+        "max_train_target_timestamp": "2013-11-16 22:00:00",
+        "validation_start": "2013-11-16 22:00:00"
+      },
+      {
+        "fold": 1,
+        "max_train_target_timestamp": "2014-07-29 13:00:00",
+        "validation_start": "2014-07-29 13:00:00"
+      },
+      {
+        "fold": 2,
+        "max_train_target_timestamp": "2015-04-09 22:00:00",
+        "validation_start": "2015-04-09 22:00:00"
+      }
+    ],
+    "cv_target_time_isolation_holds": false,
+    "violations": [
+      "max_train_target_lt_train_end",
+      "max_train_target_lt_min_validation_issuance",
+      "max_validation_target_lt_validation_end"
+    ]
+  },
+  "post_r1_purged": {
+    "rows_in_train": 286840,
+    "rows_in_validation": 61449,
+    "max_train_target_timestamp": "2015-12-20 07:00:00",
+    "max_validation_target_timestamp": "2016-07-25 06:00:00",
+    "invariants": {
+      "max_train_target_lt_train_end": true,
+      "max_train_target_lt_min_validation_issuance": true,
+      "max_validation_target_lt_validation_end": true
+    },
+    "invariants_hold": true,
+    "cv_folds": [
+      {
+        "fold": 0,
+        "max_train_target_timestamp": "2013-11-16 20:00:00",
+        "validation_start": "2013-11-16 21:00:00",
+        "n_target_time_purged_rows": 12,
+        "purged_issuance_hours": [
+          "2013-11-16 20:00:00"
+        ]
+      },
+      {
+        "fold": 1,
+        "max_train_target_timestamp": "2014-07-29 11:00:00",
+        "validation_start": "2014-07-29 12:00:00",
+        "n_target_time_purged_rows": 12,
+        "purged_issuance_hours": [
+          "2014-07-29 11:00:00"
+        ]
+      },
+      {
+        "fold": 2,
+        "max_train_target_timestamp": "2015-04-09 20:00:00",
+        "validation_start": "2015-04-09 21:00:00",
+        "n_target_time_purged_rows": 12,
+        "purged_issuance_hours": [
+          "2015-04-09 20:00:00"
+        ]
+      }
+    ],
+    "cv_target_time_isolation_holds": true
+  },
+  "purge_report": {
+    "rule": "a row may belong to a partition only when its target timestamp (issuance_ts + 1h) lies strictly before that partition's declared cutoff; crossing rows are purged, never reassigned",
+    "time_column": "issuance_ts",
+    "target_column": "target_timestamp",
+    "cutoff_semantics": "target_timestamp < cutoff (strict)",
+    "train_boundary": {
+      "label": "train -> validation",
+      "cutoff": "2015-12-20 08:00:00",
+      "cutoff_field": "declared partition cutoff",
+      "rows_in_partition_before_purge": 286852,
+      "rows_purged": 12,
+      "purged_issuance_hours": [
+        "2015-12-20 07:00:00"
+      ],
+      "purged_target_timestamps": [
+        "2015-12-20 08:00:00"
+      ],
+      "max_target_timestamp_before_purge": "2015-12-20 08:00:00",
+      "max_target_timestamp_kept": "2015-12-20 07:00:00",
+      "last_issuance_kept": "2015-12-20 06:00:00",
+      "first_issuance_in_partition": "2013-03-08 00:00:00",
+      "min_later_partition_issuance_ts": "2015-12-20 08:00:00",
+      "invariant": "max(target_timestamp kept) < cutoff and < min(later partition issuance_ts)"
+    },
+    "validation_boundary": {
+      "label": "validation -> test",
+      "cutoff": "2016-07-25 07:00:00",
+      "cutoff_field": "declared partition cutoff",
+      "rows_in_partition_before_purge": 61460,
+      "rows_purged": 11,
+      "purged_issuance_hours": [
+        "2016-07-25 06:00:00"
+      ],
+      "purged_target_timestamps": [
+        "2016-07-25 07:00:00"
+      ],
+      "max_target_timestamp_before_purge": "2016-07-25 07:00:00",
+      "max_target_timestamp_kept": "2016-07-25 06:00:00",
+      "last_issuance_kept": "2016-07-25 05:00:00",
+      "first_issuance_in_partition": "2015-12-20 08:00:00",
+      "min_later_partition_issuance_ts": "2016-07-25 07:00:00",
+      "invariant": "max(target_timestamp kept) < cutoff and < min(later partition issuance_ts)"
+    },
+    "total_purged_rows": 23,
+    "purged_rows_by_partition": {
+      "train": 12,
+      "validation": 11,
+      "test": 0
+    },
+    "post_condition_checks": {
+      "max_train_target_lt_train_end": true,
+      "max_train_target_lt_min_validation_issuance": true,
+      "max_validation_target_lt_validation_end": true,
+      "max_validation_target_lt_min_test_issuance": true,
+      "max_train_target_lt_min_test_issuance": true
+    },
+    "post_condition_checks_passed": true
+  },
+  "verdict": "DISCRIMINATING: the pre-R1 implementation violates at least one required invariant, the corrected implementation satisfies all of them."
+}

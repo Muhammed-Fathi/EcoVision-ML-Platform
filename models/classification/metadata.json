@@ -1,0 +1,411 @@
+{
+  "project": "classification",
+  "task_type": "multiclass_classification",
+  "model_name": "HistGradientBoosting",
+  "model_library": "scikit-learn",
+  "model_class": "sklearn.pipeline.Pipeline",
+  "artifact_path": "models/classification/best_model.joblib",
+  "training_notebook": "notebooks/02_forest_cover_classification.ipynb",
+  "random_state": 42,
+  "target": "Cover_Type",
+  "feature_names": [
+    "Elevation",
+    "Aspect",
+    "Slope",
+    "Horizontal_Distance_To_Hydrology",
+    "Vertical_Distance_To_Hydrology",
+    "Horizontal_Distance_To_Roadways",
+    "Hillshade_9am",
+    "Hillshade_Noon",
+    "Hillshade_3pm",
+    "Horizontal_Distance_To_Fire_Points",
+    "Wilderness_Area_1",
+    "Wilderness_Area_2",
+    "Wilderness_Area_3",
+    "Wilderness_Area_4",
+    "Soil_Type_1",
+    "Soil_Type_2",
+    "Soil_Type_3",
+    "Soil_Type_4",
+    "Soil_Type_5",
+    "Soil_Type_6",
+    "Soil_Type_7",
+    "Soil_Type_8",
+    "Soil_Type_9",
+    "Soil_Type_10",
+    "Soil_Type_11",
+    "Soil_Type_12",
+    "Soil_Type_13",
+    "Soil_Type_14",
+    "Soil_Type_15",
+    "Soil_Type_16",
+    "Soil_Type_17",
+    "Soil_Type_18",
+    "Soil_Type_19",
+    "Soil_Type_20",
+    "Soil_Type_21",
+    "Soil_Type_22",
+    "Soil_Type_23",
+    "Soil_Type_24",
+    "Soil_Type_25",
+    "Soil_Type_26",
+    "Soil_Type_27",
+    "Soil_Type_28",
+    "Soil_Type_29",
+    "Soil_Type_30",
+    "Soil_Type_31",
+    "Soil_Type_32",
+    "Soil_Type_33",
+    "Soil_Type_34",
+    "Soil_Type_35",
+    "Soil_Type_36",
+    "Soil_Type_37",
+    "Soil_Type_38",
+    "Soil_Type_39",
+    "Soil_Type_40"
+  ],
+  "class_names": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "class_label_map": {
+    "1": "Spruce/Fir",
+    "2": "Lodgepole Pine",
+    "3": "Ponderosa Pine",
+    "4": "Cottonwood/Willow",
+    "5": "Aspen",
+    "6": "Douglas-fir",
+    "7": "Krummholz"
+  },
+  "input_schema": {
+    "type": "tabular",
+    "encoding": "model_encoded_54_features",
+    "feature_names": [
+      "Elevation",
+      "Aspect",
+      "Slope",
+      "Horizontal_Distance_To_Hydrology",
+      "Vertical_Distance_To_Hydrology",
+      "Horizontal_Distance_To_Roadways",
+      "Hillshade_9am",
+      "Hillshade_Noon",
+      "Hillshade_3pm",
+      "Horizontal_Distance_To_Fire_Points",
+      "Wilderness_Area_1",
+      "Wilderness_Area_2",
+      "Wilderness_Area_3",
+      "Wilderness_Area_4",
+      "Soil_Type_1",
+      "Soil_Type_2",
+      "Soil_Type_3",
+      "Soil_Type_4",
+      "Soil_Type_5",
+      "Soil_Type_6",
+      "Soil_Type_7",
+      "Soil_Type_8",
+      "Soil_Type_9",
+      "Soil_Type_10",
+      "Soil_Type_11",
+      "Soil_Type_12",
+      "Soil_Type_13",
+      "Soil_Type_14",
+      "Soil_Type_15",
+      "Soil_Type_16",
+      "Soil_Type_17",
+      "Soil_Type_18",
+      "Soil_Type_19",
+      "Soil_Type_20",
+      "Soil_Type_21",
+      "Soil_Type_22",
+      "Soil_Type_23",
+      "Soil_Type_24",
+      "Soil_Type_25",
+      "Soil_Type_26",
+      "Soil_Type_27",
+      "Soil_Type_28",
+      "Soil_Type_29",
+      "Soil_Type_30",
+      "Soil_Type_31",
+      "Soil_Type_32",
+      "Soil_Type_33",
+      "Soil_Type_34",
+      "Soil_Type_35",
+      "Soil_Type_36",
+      "Soil_Type_37",
+      "Soil_Type_38",
+      "Soil_Type_39",
+      "Soil_Type_40"
+    ],
+    "continuous_feature_ranges": {
+      "Elevation": [
+        1859,
+        3858
+      ],
+      "Aspect": [
+        0,
+        360
+      ],
+      "Slope": [
+        0,
+        66
+      ],
+      "Horizontal_Distance_To_Hydrology": [
+        0,
+        1397
+      ],
+      "Vertical_Distance_To_Hydrology": [
+        -173,
+        601
+      ],
+      "Horizontal_Distance_To_Roadways": [
+        0,
+        7117
+      ],
+      "Hillshade_9am": [
+        0,
+        254
+      ],
+      "Hillshade_Noon": [
+        0,
+        254
+      ],
+      "Hillshade_3pm": [
+        0,
+        254
+      ],
+      "Horizontal_Distance_To_Fire_Points": [
+        0,
+        7173
+      ]
+    },
+    "user_facing": {
+      "description": "Geographical user input: 10 continuous measurements plus a single Wilderness_Area and a single Soil_Type choice; converted explicitly to the 54 encoded features.",
+      "continuous_features": [
+        {
+          "name": "Elevation",
+          "unit": "meters",
+          "description": "Elevation in meters",
+          "range": [
+            1859,
+            3858
+          ]
+        },
+        {
+          "name": "Aspect",
+          "unit": "degrees azimuth",
+          "description": "Aspect in degrees azimuth",
+          "range": [
+            0,
+            360
+          ]
+        },
+        {
+          "name": "Slope",
+          "unit": "degrees",
+          "description": "Slope in degrees",
+          "range": [
+            0,
+            66
+          ]
+        },
+        {
+          "name": "Horizontal_Distance_To_Hydrology",
+          "unit": "meters",
+          "description": "Horizontal distance to nearest surface water features",
+          "range": [
+            0,
+            1397
+          ]
+        },
+        {
+          "name": "Vertical_Distance_To_Hydrology",
+          "unit": "meters",
+          "description": "Vertical distance to nearest surface water features",
+          "range": [
+            -173,
+            601
+          ]
+        },
+        {
+          "name": "Horizontal_Distance_To_Roadways",
+          "unit": "meters",
+          "description": "Horizontal distance to nearest roadway",
+          "range": [
+            0,
+            7117
+          ]
+        },
+        {
+          "name": "Hillshade_9am",
+          "unit": "index 0-255",
+          "description": "Hillshade index at 9am, summer solstice",
+          "range": [
+            0,
+            254
+          ]
+        },
+        {
+          "name": "Hillshade_Noon",
+          "unit": "index 0-255",
+          "description": "Hillshade index at noon, summer solstice",
+          "range": [
+            0,
+            254
+          ]
+        },
+        {
+          "name": "Hillshade_3pm",
+          "unit": "index 0-255",
+          "description": "Hillshade index at 3pm, summer solstice",
+          "range": [
+            0,
+            254
+          ]
+        },
+        {
+          "name": "Horizontal_Distance_To_Fire_Points",
+          "unit": "meters",
+          "description": "Horizontal distance to nearest wildfire ignition points",
+          "range": [
+            0,
+            7173
+          ]
+        }
+      ],
+      "wilderness_area": {
+        "type": "int 1-4 or documented name",
+        "choices": {
+          "1": "Rawah Wilderness Area",
+          "2": "Neota Wilderness Area",
+          "3": "Comanche Peak Wilderness Area",
+          "4": "Cache la Poudre Wilderness Area"
+        }
+      },
+      "soil_type": {
+        "type": "int 1-40 or documented name",
+        "choices": {
+          "1": "Cathedral family - Rock outcrop complex, extremely stony",
+          "2": "Vanet - Ratake families complex, very stony",
+          "3": "Haploborolis - Rock outcrop complex, rubbly",
+          "4": "Ratake family - Rock outcrop complex, rubbly",
+          "5": "Vanet family - Rock outcrop complex, rubbly",
+          "6": "Vanet - Wetmore families - Rock outcrop complex, stony",
+          "7": "Gothic family",
+          "8": "Supervisor - Limber families complex",
+          "9": "Troutville family, very stony",
+          "10": "Bullwark - Catamount families - Rock outcrop complex, rubbly",
+          "11": "Bullwark - Catamount families - Rock land complex, rubbly",
+          "12": "Legault family - Rock land complex, stony",
+          "13": "Catamount family - Rock land - Bullwark family complex, rubbly",
+          "14": "Pachic Argiborolis - Aquolis complex",
+          "15": "Unspecified in the USFS Soil and ELU Survey",
+          "16": "Cryaquolis - Cryoborolis complex",
+          "17": "Gateview family - Cryaquolis complex",
+          "18": "Rogert family, very stony",
+          "19": "Typic Cryaquolis - Borohemists complex",
+          "20": "Typic Cryaquepts - Typic Cryaquolls complex",
+          "21": "Typic Cryaquolls - Leighcan family, till substratum complex",
+          "22": "Leighcan family, till substratum, extremely bouldery",
+          "23": "Leighcan family, till substratum - Typic Cryaquolls complex",
+          "24": "Leighcan family, extremely stony",
+          "25": "Leighcan family, warm, extremely stony",
+          "26": "Granile - Catamount families complex, very stony",
+          "27": "Leighcan family, warm - Rock outcrop complex, extremely stony",
+          "28": "Leighcan family - Rock outcrop complex, extremely stony",
+          "29": "Como - Legault families complex, extremely stony",
+          "30": "Como family - Rock land - Legault family complex, extremely stony",
+          "31": "Leighcan - Catamount families complex, extremely stony",
+          "32": "Catamount family - Rock outcrop - Leighcan family complex, extremely stony",
+          "33": "Leighcan - Catamount families - Rock outcrop complex, extremely stony",
+          "34": "Cryorthents - Rock land complex, extremely stony",
+          "35": "Cryumbrepts - Rock outcrop - Cryaquepts complex",
+          "36": "Bross family - Rock land - Cryumbrepts complex, extremely stony",
+          "37": "Rock outcrop - Cryumbrepts - Cryorthents complex, extremely stony",
+          "38": "Leighcan - Moran families - Cryaquolls complex, extremely stony",
+          "39": "Moran family - Cryorthents - Leighcan family complex, extremely stony",
+          "40": "Moran family - Cryorthents - Rock land complex, extremely stony"
+        }
+      },
+      "conversion": "Wilderness_Area id k -> Wilderness_Area_k=1 and the other three Wilderness_Area_*=0; Soil_Type id k -> Soil_Type_k=1 and the other thirty-nine Soil_Type_*=0; continuous values pass through in the order of feature_names. Implemented by src.classification.features.encode_user_record.",
+      "examples": [
+        {
+          "Elevation": 2596,
+          "Aspect": 51,
+          "Slope": 3,
+          "Horizontal_Distance_To_Hydrology": 258,
+          "Vertical_Distance_To_Hydrology": 0,
+          "Horizontal_Distance_To_Roadways": 510,
+          "Hillshade_9am": 221,
+          "Hillshade_Noon": 232,
+          "Hillshade_3pm": 148,
+          "Horizontal_Distance_To_Fire_Points": 6279,
+          "Wilderness_Area": 1,
+          "Soil_Type": 29
+        },
+        {
+          "Elevation": 2206,
+          "Aspect": 125,
+          "Slope": 32,
+          "Horizontal_Distance_To_Hydrology": 60,
+          "Vertical_Distance_To_Hydrology": 23,
+          "Horizontal_Distance_To_Roadways": 1358,
+          "Hillshade_9am": 253,
+          "Hillshade_Noon": 198,
+          "Hillshade_3pm": 46,
+          "Horizontal_Distance_To_Fire_Points": 933,
+          "Wilderness_Area": 4,
+          "Soil_Type": 3
+        },
+        {
+          "Elevation": 2975,
+          "Aspect": 129,
+          "Slope": 13,
+          "Horizontal_Distance_To_Hydrology": 228,
+          "Vertical_Distance_To_Hydrology": 57,
+          "Horizontal_Distance_To_Roadways": 2460,
+          "Hillshade_9am": 241,
+          "Hillshade_Noon": 232,
+          "Hillshade_3pm": 117,
+          "Horizontal_Distance_To_Fire_Points": 1770,
+          "Wilderness_Area": 3,
+          "Soil_Type": 32
+        }
+      ]
+    }
+  },
+  "output_schema": {
+    "predictions": "list[class_label] ordered as the input records",
+    "n": "int (number of records)",
+    "probabilities": "optional; list of per-class probability maps in model.classes_ order, present only when the model supports predict_proba"
+  },
+  "metrics": {
+    "selection_criterion": "macro_f1 (validation partition)",
+    "validation": {
+      "accuracy": 0.9457843767211309,
+      "balanced_accuracy": 0.921318046694732,
+      "macro_precision": 0.9426198515865184,
+      "macro_recall": 0.921318046694732,
+      "macro_f1": 0.931536136952475,
+      "weighted_f1": 0.945670555864026
+    },
+    "test": {
+      "accuracy": 0.9469088489076556,
+      "balanced_accuracy": 0.9213851423519788,
+      "macro_precision": 0.9460727376092544,
+      "macro_recall": 0.9213851423519788,
+      "macro_f1": 0.9332059363358728,
+      "weighted_f1": 0.9467921337249438
+    },
+    "comparison_file": "results/classification/model_comparison.csv"
+  },
+  "trained_at": "2026-12-14T15:32:49Z",
+  "training_source_revision": "b576394aebc107782870210fedb8f1822d86f98c",
+  "artifact_publication_revision": null,
+  "dataset_manifest": "data/forest_cover/manifest.json",
+  "notes": "Trained on the verified UCI Covertype payload (SHA-256 in the manifest). Random stratified group split (70/15/15, random_state=42); no geographic generalization claim (no coordinates available). Class weighting, where used, applies to training folds only. See results/classification/handoff.md."
+}

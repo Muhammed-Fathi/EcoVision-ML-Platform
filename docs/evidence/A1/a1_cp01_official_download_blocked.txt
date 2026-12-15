@@ -1,0 +1,20 @@
+timestamp_utc      : 2026-12-14T13:11:33+00:00
+dataset            : Beijing Multi-Site Air-Quality Data (UCI id 501)
+official_page      : https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data
+connect_timeout_s  : 10.0
+read_timeout_s     : 30.0
+python             : 3.11.2
+
+dns archive.ics.uci.edu:443     : RESOLVED -> 128.195.10.252
+tcp  128.195.10.252:443      : OK (0 ms)
+
+GET https://archive.ics.uci.edu/static/public/501/beijing+multi+site+air+quality+data.zip
+  NETWORK_ERROR    : URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>
+  elapsed_s        : 0.1
+
+GET https://archive.ics.uci.edu/machine-learning-databases/00501/PRSA2017_Data_20130301-20170228.zip
+  NETWORK_ERROR    : URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>
+  elapsed_s        : 0.0
+
+overall_result     : OFFICIAL_ACQUISITION_BLOCKED (URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>)
+interpretation     : DNS resolves but the sandbox blocks the UCI host. This is a network restriction, not a dataset problem.

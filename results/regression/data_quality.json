@@ -1,0 +1,227 @@
+{
+  "project": "regression",
+  "dataset_name": "Beijing Multi-Site Air-Quality Data",
+  "source_url": "https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data",
+  "record_count_before": 420768,
+  "missing_values_before": {
+    "PM2.5": 8739,
+    "PM10": 6449,
+    "SO2": 9021,
+    "NO2": 12116,
+    "CO": 20701,
+    "O3": 13277,
+    "TEMP": 398,
+    "PRES": 393,
+    "DEWP": 403,
+    "RAIN": 390,
+    "wd": 1822,
+    "WSPM": 318
+  },
+  "duplicate_count_before": {
+    "full_rows": 0,
+    "station_timestamp": 0
+  },
+  "steps": [
+    "verified 12 files, 420,768 rows, 18 official columns, gap-free hourly grid per station",
+    "removed no rows for being outliers (extreme pollution retained)",
+    "constructed the one-hour-ahead PM2.5 target with an asserted +1h within-station shift",
+    "excluded 2,016 rows without 168h of history",
+    "excluded 8,729 rows whose t+1h label is unobserved",
+    "applied global chronological 70/15/15 train/validation/test boundaries",
+    "purged 12 training rows and 11 validation rows whose t+1h label reaches the next partition boundary (strict target-time isolation)",
+    "missing feature values are imputed by a train-fitted imputer inside the model pipeline",
+    "missing target values are never imputed"
+  ],
+  "notes": [
+    "Extreme PM2.5 observations are genuine measurements and are retained; they are never deleted merely for being outliers.",
+    "PM2.5 has 8,739 missing observations (2.08%); CO/NO2/O3/PM10 also carry missing values. Missing TARGET observations are never imputed (section 7); missing features are imputed by a train-fitted imputer inside the model pipeline (section 9).",
+    "No duplicate station/timestamp records; every station occupies a gap-free hourly grid, which is the precondition that makes shift(1) an exact one-hour shift.",
+    "Feature-level missingness shown in missing_values_after is resolved at fit time by the pipeline imputer, which is fitted on the training partition only."
+  ],
+  "timestamp_grid": {
+    "gap_free_hourly_all_stations": true,
+    "duplicate_station_timestamps": 0,
+    "rows_per_station": {
+      "Aotizhongxin": 35064,
+      "Changping": 35064,
+      "Dingling": 35064,
+      "Dongsi": 35064,
+      "Guanyuan": 35064,
+      "Gucheng": 35064,
+      "Huairou": 35064,
+      "Nongzhanguan": 35064,
+      "Shunyi": 35064,
+      "Tiantan": 35064,
+      "Wanliu": 35064,
+      "Wanshouxigong": 35064
+    }
+  },
+  "invalid_values": {
+    "pm25_negative": 0,
+    "pm10_negative": 0,
+    "co_negative": 0,
+    "rain_negative": 0,
+    "wspm_negative": 0,
+    "pres_outside_850_1100_hPa": 0,
+    "temp_outside_minus40_50C": 0,
+    "wd_outside_official_categories": 0
+  },
+  "extreme_values": {
+    "pm25_over_500": 933,
+    "pm25_over_300": 9743,
+    "pm25_equal_999": 1,
+    "pm25_max": 999.0
+  },
+  "categorical_features": {
+    "station_levels": [
+      "Aotizhongxin",
+      "Changping",
+      "Dingling",
+      "Dongsi",
+      "Guanyuan",
+      "Gucheng",
+      "Huairou",
+      "Nongzhanguan",
+      "Shunyi",
+      "Tiantan",
+      "Wanliu",
+      "Wanshouxigong"
+    ],
+    "wd_levels": [
+      "E",
+      "ENE",
+      "ESE",
+      "N",
+      "NE",
+      "NNE",
+      "NNW",
+      "NW",
+      "S",
+      "SE",
+      "SSE",
+      "SSW",
+      "SW",
+      "W",
+      "WNW",
+      "WSW"
+    ],
+    "wd_missing": 1822,
+    "season_levels": [
+      "winter",
+      "spring",
+      "summer",
+      "autumn"
+    ]
+  },
+  "feature_scales": {
+    "PM2.5": {
+      "min": 2.0,
+      "max": 999.0,
+      "std": 80.82239126019611
+    },
+    "PM10": {
+      "min": 2.0,
+      "max": 999.0,
+      "std": 91.77242556561536
+    },
+    "SO2": {
+      "min": 0.2856,
+      "max": 500.0,
+      "std": 21.650603112381223
+    },
+    "NO2": {
+      "min": 1.0265,
+      "max": 290.0,
+      "std": 35.12791179929233
+    },
+    "CO": {
+      "min": 100.0,
+      "max": 10000.0,
+      "std": 1160.1827164041176
+    },
+    "O3": {
+      "min": 0.2142,
+      "max": 1071.0,
+      "std": 56.66160739844318
+    },
+    "TEMP": {
+      "min": -19.9,
+      "max": 41.6,
+      "std": 11.436139407923784
+    },
+    "PRES": {
+      "min": 982.4,
+      "max": 1042.8,
+      "std": 10.474054749615195
+    },
+    "DEWP": {
+      "min": -43.4,
+      "max": 29.1,
+      "std": 13.793846872139357
+    },
+    "RAIN": {
+      "min": 0.0,
+      "max": 72.5,
+      "std": 0.8210041463618168
+    },
+    "WSPM": {
+      "min": 0.0,
+      "max": 13.2,
+      "std": 1.2463855654028804
+    },
+    "year": {
+      "min": 2013.0,
+      "max": 2017.0,
+      "std": 1.1771980439300977
+    },
+    "month": {
+      "min": 1.0,
+      "max": 12.0,
+      "std": 3.448707279844429
+    },
+    "day": {
+      "min": 1.0,
+      "max": 31.0,
+      "std": 8.800102497804202
+    },
+    "hour": {
+      "min": 0.0,
+      "max": 23.0,
+      "std": 6.922194778103466
+    }
+  },
+  "record_count_after": 410000,
+  "duplicate_count_after": 0,
+  "missing_values_after": {
+    "pm25_t": 2836,
+    "pm10_t": 2210,
+    "so2_t": 5110,
+    "no2_t": 8080,
+    "co_t": 16575,
+    "o3_t": 9511,
+    "temp_t": 395,
+    "pres_t": 390,
+    "dewp_t": 400,
+    "rain_t": 387,
+    "wspm_t": 315,
+    "pm25_lag1": 3831,
+    "pm25_lag2": 4134,
+    "pm25_lag3": 4596,
+    "pm25_lag6": 5182,
+    "pm25_lag12": 5924,
+    "pm25_lag24": 6815,
+    "pm25_lag48": 7474,
+    "pm25_lag72": 7762,
+    "pm25_lag168": 8231,
+    "pm25_rollmean6": 212,
+    "pm25_rollmean24": 42,
+    "pm25_rollmean168": 3,
+    "pm25_rollstd24": 89,
+    "pm25_rollstd168": 8,
+    "pm25_rollmin24": 42,
+    "pm25_rollmax24": 42,
+    "pm10_lag1": 2863,
+    "pm10_rollmean24": 27,
+    "wd": 1797
+  }
+}

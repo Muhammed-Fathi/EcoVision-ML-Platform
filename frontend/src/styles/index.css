@@ -1,0 +1,303 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   EcoVision Enterprise Design Tokens (A4-UX01 / UX06 Final Polish)
+   Primary presentation: Dark olive enterprise SaaS theme.
+   Secondary theme: Clean botanical light theme.
+   All foreground/background pairings target WCAG AA (>= 4.5:1) contrast.
+   ============================================================================ */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-canvas: #050b04;
+  --bg-sidebar: #091107;
+  --bg-surface: #121a0f;
+  --bg-elevated: #192416;
+  --bg-subtle: #0d150b;
+  --bg-header: rgba(9, 17, 7, 0.9);
+  --bg-overlay: rgba(2, 6, 2, 0.78);
+
+  --border-default: #293822;
+  --border-strong: #3d5034;
+  --color-olive: #4a613f;
+
+  --text-primary: #f3f6f0;
+  --text-primary-rgb: 243 246 240;
+  --text-secondary: #c4ccc0;
+  --text-secondary-rgb: 196 204 192;
+  --text-muted: #9eae97;
+  --text-muted-rgb: 158 174 151;
+
+  --color-primary: #78b338;
+  --color-primary-rgb: 120 179 56;
+  --color-primary-hover: #8cc94a;
+  --color-primary-ink: #071005;
+  --color-primary-soft: rgba(120, 179, 56, 0.14);
+
+  --color-accent: #a3d977;
+  --color-accent-rgb: 163 217 119;
+  --color-gold: #dab753;
+  --color-gold-rgb: 218 183 83;
+  --color-gold-soft: rgba(170, 136, 44, 0.16);
+
+  --color-success: #a3d977;
+  --color-success-rgb: 163 217 119;
+  --color-success-soft: rgba(97, 146, 43, 0.18);
+  --color-warning: #ebd070;
+  --color-warning-rgb: 235 208 112;
+  --color-warning-soft: rgba(170, 136, 44, 0.18);
+  --color-danger: #f87171;
+  --color-danger-rgb: 248 113 113;
+  --color-danger-soft: rgba(220, 38, 38, 0.16);
+
+  --focus-ring: rgba(163, 217, 119, 0.45);
+  --shadow-card: 0 1px 0 0 rgba(163, 217, 119, 0.04) inset, 0 8px 24px -16px rgba(0, 0, 0, 0.75);
+  --shadow-elevated: 0 18px 48px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(163, 217, 119, 0.08);
+
+  /* Theme-aware chart tokens */
+  --chart-grid: #273721;
+  --chart-axis: #a9b6a2;
+  --chart-tooltip-bg: #162113;
+  --chart-tooltip-border: #3d5034;
+  --chart-tooltip-text: #f3f6f0;
+  --chart-series-1: #a3d977;
+  --chart-series-2: #61922b;
+  --chart-series-3: #dab753;
+  --chart-series-4: #6f8267;
+
+  /* Hero subtle botanical backdrop */
+  --hero-gradient: radial-gradient(920px 440px at 88% -12%, rgba(120, 179, 56, 0.22), transparent 62%),
+    radial-gradient(620px 320px at 6% 112%, rgba(212, 176, 75, 0.11), transparent 65%),
+    linear-gradient(145deg, #0f170c 0%, #172313 52%, #0c140a 100%);
+  --grid-dot-color: rgba(163, 217, 119, 0.08);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-canvas: #f3f6ef;
+  --bg-sidebar: #fbfcf9;
+  --bg-surface: #ffffff;
+  --bg-elevated: #edf2e6;
+  --bg-subtle: #f6f8f2;
+  --bg-header: rgba(251, 252, 249, 0.92);
+  --bg-overlay: rgba(10, 18, 8, 0.56);
+
+  --border-default: #d2dacb;
+  --border-strong: #b0bda6;
+  --color-olive: #566d4a;
+
+  --text-primary: #111a0e;
+  --text-primary-rgb: 17 26 14;
+  --text-secondary: #394634;
+  --text-secondary-rgb: 57 70 52;
+  --text-muted: #4f5c49;
+  --text-muted-rgb: 79 92 73;
+
+  --color-primary: #3b6415;
+  --color-primary-rgb: 59 100 21;
+  --color-primary-hover: #2d4e0f;
+  --color-primary-ink: #f7faf4;
+  --color-primary-soft: rgba(59, 100, 21, 0.1);
+
+  --color-accent: #2f5310;
+  --color-accent-rgb: 47 83 16;
+  --color-gold: #7d6010;
+  --color-gold-rgb: 125 96 16;
+  --color-gold-soft: rgba(170, 136, 44, 0.14);
+
+  --color-success: #2a5514;
+  --color-success-rgb: 42 85 20;
+  --color-success-soft: rgba(59, 100, 21, 0.11);
+  --color-warning: #7a5c0c;
+  --color-warning-rgb: 122 92 12;
+  --color-warning-soft: rgba(170, 136, 44, 0.14);
+  --color-danger: #b42318;
+  --color-danger-rgb: 180 35 24;
+  --color-danger-soft: rgba(180, 35, 24, 0.1);
+
+  --focus-ring: rgba(59, 100, 21, 0.35);
+  --shadow-card: 0 1px 2px 0 rgba(17, 26, 14, 0.05), 0 4px 16px -8px rgba(17, 26, 14, 0.08);
+  --shadow-elevated: 0 18px 42px -18px rgba(17, 26, 14, 0.22), 0 0 0 1px rgba(17, 26, 14, 0.06);
+
+  --chart-grid: #d7dfcf;
+  --chart-axis: #3f4d3a;
+  --chart-tooltip-bg: #ffffff;
+  --chart-tooltip-border: #bdcab4;
+  --chart-tooltip-text: #111a0e;
+  --chart-series-1: #3b6415;
+  --chart-series-2: #61922b;
+  --chart-series-3: #9b7a1e;
+  --chart-series-4: #72806c;
+
+  --hero-gradient: radial-gradient(880px 380px at 90% -12%, rgba(97, 146, 43, 0.15), transparent 62%),
+    radial-gradient(600px 300px at 4% 108%, rgba(170, 136, 44, 0.09), transparent 65%),
+    linear-gradient(145deg, #ffffff 0%, #f1f5ea 55%, #e8efe0 100%);
+  --grid-dot-color: rgba(59, 100, 21, 0.08);
+}
+
+@layer base {
+  html {
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  option {
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+  }
+}
+
+/* Keep component primitives inside @layer components so Tailwind utilities
+   (e.g. w-auto, pl-9, py-1.5, text-xs, border-l-4) override cleanly. */
+@layer components {
+  .eco-card {
+    @apply min-w-0 max-w-full rounded-card border border-borderline bg-surface shadow-card transition-colors duration-200;
+  }
+
+  .eco-card-hover {
+    @apply eco-card transition-all duration-200 hover:border-border-strong hover:shadow-elevated;
+  }
+
+  .eco-hero {
+    background-image: var(--hero-gradient);
+  }
+
+  .eco-grid-texture {
+    background-image: radial-gradient(var(--grid-dot-color) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .eco-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-ink transition-all duration-150 hover:bg-primary-hover active:scale-[0.985] focus-visible:shadow-focus disabled:cursor-not-allowed disabled:opacity-45 disabled:active:scale-100;
+  }
+
+  .eco-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-border-strong bg-elevated px-4 py-2.5 text-sm font-medium text-ink transition-all duration-150 hover:border-accent/60 hover:bg-primary-soft active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .eco-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-ink-secondary transition-colors duration-150 hover:bg-elevated hover:text-ink disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .eco-input {
+    @apply w-full rounded-lg border border-border-strong bg-subtle px-3 py-2 text-sm text-ink placeholder:text-ink-muted/85 transition-colors duration-150 hover:border-accent/55 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25;
+  }
+
+  .eco-label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-secondary;
+  }
+
+  .eco-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-borderline bg-elevated px-2.5 py-1 text-xs font-medium text-ink-secondary;
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-ink focus:shadow-elevated;
+  }
+}
+
+/* Shimmer skeleton */
+@keyframes eco-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.eco-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-elevated) 25%,
+    var(--border-default) 50%,
+    var(--bg-elevated) 75%
+  );
+  background-size: 200% 100%;
+  animation: eco-shimmer 1.6s ease-in-out infinite;
+}
+
+/* Cosmetic plant-image scanning sweep (active ONLY while inference request is in flight) */
+@keyframes eco-scan-sweep {
+  0% {
+    top: 4%;
+    opacity: 0.4;
+  }
+  50% {
+    top: 92%;
+    opacity: 0.95;
+  }
+  100% {
+    top: 4%;
+    opacity: 0.4;
+  }
+}
+
+.eco-scan-line {
+  animation: eco-scan-sweep 2.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+/* Keep Recharts legend text legible in both dark and light themes */
+.recharts-default-legend {
+  line-height: 1.5;
+}
+.recharts-legend-item-text {
+  color: var(--chart-axis) !important;
+}
+
+/* Central R2 responsive protection: allow long scientific IDs, citations, and filenames to wrap */
+#main-content {
+  overflow-wrap: anywhere;
+}
+#main-content :where(input, select, textarea, img, svg) {
+  max-width: 100%;
+}
+#main-content :where(.grid > *, .flex > *) {
+  min-width: 0;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-subtle);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco-skeleton,
+  .eco-scan-line {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

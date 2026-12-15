@@ -1,0 +1,23 @@
+=== Dependency import check (post-fix) ===
+Python: 3.11.2 (main, Apr  8 2026, 01:58:00) [GCC 12.2.0]
+
+OK  numpy==2.0.2
+OK  pandas==2.2.3
+OK  scipy==1.14.1
+OK  scikit-learn==1.5.2
+OK  matplotlib==3.9.2
+OK  seaborn==0.13.2
+OK  Pillow==10.4.0
+OK  scikit-image==0.24.0
+OK  joblib==1.4.2
+OK  streamlit==1.40.1
+OK  jupyterlab==4.2.5
+OK  ipykernel==6.29.5
+OK  nbformat==5.10.4
+OK  nbconvert==7.16.4
+OK  pytest==8.3.3
+OK  requests==2.32.3
+OK  openpyxl==3.1.5
+OK  datasets==3.1.0
+
+Result: 18/18 imports succeeded, 0 failed

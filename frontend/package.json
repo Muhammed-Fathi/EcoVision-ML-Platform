@@ -1,0 +1,51 @@
+{
+  "name": "ecovision-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "EcoVision Environmental Intelligence Platform — React + Vite + TypeScript frontend (A4-CP02)",
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests e2e",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:e2e:list": "playwright test --list"
+  },
+  "dependencies": {
+    "framer-motion": "11.18.2",
+    "lucide-react": "0.460.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.30.6",
+    "recharts": "2.13.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.15.0",
+    "@playwright/test": "1.66.0",
+    "@testing-library/jest-dom": "6.6.3",
+    "@testing-library/react": "16.0.1",
+    "@testing-library/user-event": "14.5.2",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.5",
+    "@vitejs/plugin-react": "4.3.4",
+    "autoprefixer": "10.4.20",
+    "eslint": "9.15.0",
+    "eslint-plugin-react-hooks": "5.0.0",
+    "eslint-plugin-react-refresh": "0.4.14",
+    "globals": "15.12.0",
+    "jsdom": "25.0.1",
+    "postcss": "8.5.35",
+    "tailwindcss": "3.4.15",
+    "typescript": "5.6.3",
+    "typescript-eslint": "8.15.0",
+    "vite": "5.4.21",
+    "vitest": "2.1.9"
+  }
+}

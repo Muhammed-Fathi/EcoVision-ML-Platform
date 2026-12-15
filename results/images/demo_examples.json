@@ -1,0 +1,51 @@
+{
+  "examples": [
+    {
+      "relative_path": "Apple___Apple_scab/03eccb1a-0368-4ac7-9f48-7546037b775a___FREC_Scab 3334.JPG",
+      "class_name": "Apple___Apple_scab",
+      "confidence": 0.14556820512820512
+    },
+    {
+      "relative_path": "Apple___Apple_scab/0395b847-2c73-4674-826f-33a6afb5b4fe___FREC_Scab 3287.JPG",
+      "class_name": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "confidence": 0.12246415808481054
+    }
+  ],
+  "fresh_process_parity": {
+    "full_match": true,
+    "reference": [
+      {
+        "relative_path": "Apple___Apple_scab/03eccb1a-0368-4ac7-9f48-7546037b775a___FREC_Scab 3334.JPG",
+        "class_name": "Apple___Apple_scab",
+        "confidence": 0.14556820512820512
+      },
+      {
+        "relative_path": "Apple___Apple_scab/0395b847-2c73-4674-826f-33a6afb5b4fe___FREC_Scab 3287.JPG",
+        "class_name": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "confidence": 0.12246415808481054
+      }
+    ],
+    "fresh_process_predictions": [
+      {
+        "class_id": 0,
+        "class_name": "Apple___Apple_scab",
+        "confidence": 0.14556820512820512,
+        "disease": "Apple scab",
+        "is_healthy": false,
+        "label": "Apple | Apple scab",
+        "plant": "Apple"
+      },
+      {
+        "class_id": 35,
+        "class_name": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+        "confidence": 0.12246415808481054,
+        "disease": "Tomato Yellow Leaf Curl Virus",
+        "is_healthy": false,
+        "label": "Tomato | Tomato Yellow Leaf Curl Virus",
+        "plant": "Tomato"
+      }
+    ],
+    "artifact_sha256": "fa520efffc1e9f701a4572f822b594e9c6c03812885b47767652c971ff7e7f13",
+    "n_images": 2
+  }
+}

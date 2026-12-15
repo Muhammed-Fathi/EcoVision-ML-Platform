@@ -1,0 +1,62 @@
+{
+  "rule": "Highest validation macro_f1; ties broken by higher validation accuracy, then model family name (A->Z). The held-out test partition is never used for selection.",
+  "selected_family": "random_forest",
+  "ranking": [
+    "random_forest",
+    "linear_svc",
+    "knn"
+  ],
+  "validation_macro_f1": {
+    "random_forest": 0.7109163662810287,
+    "linear_svc": 0.672072852634108,
+    "knn": 0.6263047685812564
+  },
+  "validation_accuracy": {
+    "random_forest": 0.8091531021467328,
+    "linear_svc": 0.7537154989384289,
+    "knn": 0.7270582684595424
+  },
+  "selection_data": "validation only; prior RF test exposure disclosed in handoff",
+  "selected_params": {
+    "linear_svc": {
+      "C": 0.005,
+      "class_weight": "balanced"
+    },
+    "random_forest": {
+      "n_estimators": 200,
+      "max_depth": 24,
+      "min_samples_leaf": 1
+    },
+    "knn": {
+      "n_neighbors": 5,
+      "weights": "distance",
+      "metric": "manhattan"
+    }
+  },
+  "validation_metrics": {
+    "linear_svc": {
+      "accuracy": 0.7537154989384289,
+      "balanced_accuracy": 0.7215534896178817,
+      "macro_precision": 0.6569804475646045,
+      "macro_recall": 0.7215534896178817,
+      "macro_f1": 0.672072852634108,
+      "weighted_f1": 0.7488266325848049
+    },
+    "random_forest": {
+      "accuracy": 0.8091531021467328,
+      "balanced_accuracy": 0.6764105442028582,
+      "macro_precision": 0.8165506768298442,
+      "macro_recall": 0.6764105442028582,
+      "macro_f1": 0.7109163662810287,
+      "weighted_f1": 0.7923592823015625
+    },
+    "knn": {
+      "accuracy": 0.7270582684595424,
+      "balanced_accuracy": 0.6380940151793999,
+      "macro_precision": 0.6765594011974002,
+      "macro_recall": 0.6380940151793999,
+      "macro_f1": 0.6263047685812564,
+      "weighted_f1": 0.7091035428084065
+    }
+  }
+}

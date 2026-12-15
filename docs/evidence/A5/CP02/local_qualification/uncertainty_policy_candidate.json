@@ -1,0 +1,80 @@
+{
+  "schema_version": "a5.1-uncertainty-policy-v1",
+  "status": "CANDIDATE_PENDING_CENTRAL_REVIEW",
+  "enabled": false,
+  "threshold_status": "FEASIBLE_THRESHOLD_SELECTED",
+  "selected_threshold": 0.2,
+  "decision_rule": "Select the threshold in 0.00..0.95 (step 0.05) achieving the greatest validation coverage among thresholds with accepted-subset accuracy >= 0.90 and overall coverage >= 0.50. If multiple thresholds have equal coverage, prefer the lower threshold. If no threshold meets both targets, report NO_FEASIBLE_THRESHOLD.",
+  "targets": {
+    "min_accepted_accuracy": 0.9,
+    "min_overall_coverage": 0.5,
+    "thresholds_evaluated": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ]
+  },
+  "model_sha256": "fa520efffc1e9f701a4572f822b594e9c6c03812885b47767652c971ff7e7f13",
+  "model_size_bytes": 90406263,
+  "metadata_sha256": "c8934aa31947ea58dc1f575b191768d39c1f619cb057633d918ac2bf3e64d9f0",
+  "feature_config_sha256": "395274c56cadd26f2535297c7ae7af870c1633e6a634757dc9583e66bf198f02",
+  "validation_split_digest_sha256": "63878c9fc1f62e5a5f55e531e76140152eeceb009df8b9d1c7216b78c0fd9f87",
+  "validation_count": 4239,
+  "evaluator_version": "a5.1-image-confidence-evaluator-v1",
+  "risk_coverage_report_sha256": "3582336b3d540ab2e43b90e8d391fda2212a59908a3a1486bdd4102fa52d6814",
+  "validation_predictions_csv_sha256": "bd88873535a37a467efe6db3395895a51b5a78af1d9b35c0b6c69e5a424c6879",
+  "validation_metrics_at_selected": {
+    "threshold": 0.2,
+    "total_count": 4239,
+    "accepted_count": 3163,
+    "abstained_count": 1076,
+    "coverage": 0.746167,
+    "coverage_ci95": {
+      "lower": 0.732847,
+      "upper": 0.759041
+    },
+    "accepted_correct": 2903,
+    "accepted_incorrect": 260,
+    "withheld_correct": 527,
+    "withheld_incorrect": 549,
+    "accepted_accuracy": 0.9178,
+    "accepted_accuracy_status": "defined",
+    "accepted_accuracy_ci95": {
+      "lower": 0.907713,
+      "upper": 0.926873
+    },
+    "selective_risk": 0.0822,
+    "selective_risk_ci95": {
+      "lower": 0.073127,
+      "upper": 0.092287
+    },
+    "meets_accuracy_target": true,
+    "meets_coverage_target": true,
+    "feasible": true
+  },
+  "disclosures": [
+    "Validation-based model selection previously chose random_forest over linear_svc and knn on this same 4,239-image validation partition.",
+    "Prior CP03 and R1 runs exposed the held-out test partition (11,532 images); test results are not independent external validation.",
+    "No held-out test scores and no owner external-image examples were used for threshold selection.",
+    "PlantVillage consists of laboratory single-leaf images; inferred R2 sequence IDs are not verified physical leaf IDs.",
+    "The selected threshold is a selective-prediction heuristic only \u2014 not probability calibration and not validated out-of-distribution (OOD) detection.",
+    "Targets (>= 90% accepted-subset accuracy and >= 50% coverage) are project-specific operating targets, not guarantees of real-world performance."
+  ]
+}

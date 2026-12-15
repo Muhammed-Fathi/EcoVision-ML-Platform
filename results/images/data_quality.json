@@ -1,0 +1,26 @@
+{
+  "dataset_name": "PlantVillage",
+  "duplicate_count_after": 0,
+  "duplicate_count_before": 21,
+  "missing_values_after": {
+    "not_applicable": "image files"
+  },
+  "missing_values_before": {
+    "not_applicable": "image files"
+  },
+  "notes": [
+    "Prior near-duplicate analyses are historical; no exhaustive physical-identity claim."
+  ],
+  "project": "images",
+  "record_count_after": 54284,
+  "record_count_before": 54305,
+  "source_url": "https://github.com/spMohanty/PlantVillage-Dataset.git",
+  "steps": [
+    "Pinned inventory verification required",
+    "All files decoded for exact pixel hashing; any decode failure aborts preparation",
+    "Exact decoded-pixel duplicate exclusions",
+    "R2 grouping closure and deterministic split"
+  ],
+  "unreadable_files_after": 0,
+  "unreadable_files_before": 0
+}

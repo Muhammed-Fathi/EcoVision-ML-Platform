@@ -1,0 +1,120 @@
+{
+  "project": "images",
+  "dataset_name": "PlantVillage",
+  "authors_grouping_metadata": {
+    "authors_leaf_map": {
+      "path": "leaf_grouping/leaf-map.json",
+      "sha256": "3b4b253683c6911744959a3870a92509b1faa1ee34e9f8585e21d0fe6337a25b",
+      "bytes": 2429879,
+      "entries": 40328
+    },
+    "official_split_mapping": {
+      "test_mapping": {
+        "path": "data_distribution_for_SVM/test_mapping.txt",
+        "sha256": "3a75ebb9a0e8ffb805f10734a45303dc5d5bcef94d949e9243a9af1a426026b2",
+        "rows": 10547
+      },
+      "train_mapping": {
+        "path": "data_distribution_for_SVM/train_mapping.txt",
+        "sha256": "fb590920ca1a3d3e226becaf01ab5e0dee1176e99f23c4fc7268802c465944af",
+        "rows": 8751,
+        "note": "20% sample of the authors' train side (generate_data_for_SVM.py), not the full train split."
+      }
+    },
+    "notes": [
+      "The authors provide a leaf-map (leaf_grouping/leaf-map.json) that maps image filename identifiers to physical-leaf identifiers.",
+      "data_distribution_for_SVM/test_mapping.txt is the authors' held-out test assignment for the color dataset (the train_mapping.txt file is only a 20% SVM-training sample of the train side).",
+      "Unmapped images (e.g. classes without leaf-grouping sheets) are handled explicitly and qualified in the A3 grouping audit; they are never silently treated as verified distinct physical leaves."
+    ]
+  },
+  "coverage": {
+    "groups_total": 18962,
+    "images_by_group_source": {
+      "derived_filename_key": 11776,
+      "verified_alias_apple_frogeye_spot": 621,
+      "verified_alias_target_spot": 1404,
+      "verified_leaf_map": 40483
+    },
+    "groups_by_group_source": {
+      "derived_filename_key": 11018,
+      "verified_alias_apple_frogeye_spot": 71,
+      "verified_alias_target_spot": 351,
+      "verified_leaf_map": 7522
+    },
+    "verified_share": 0.7831
+  },
+  "leaf_map_stats": {
+    "keys": 40328,
+    "values": 42520,
+    "unique_leaf_ids": 7946,
+    "class_prefixes": 31,
+    "entries_by_prefix": {
+      "Orange___Haunglongbing_(Citrus_greening)": 5508,
+      "Soybean___healthy": 5091,
+      "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 2740,
+      "Peach___Bacterial_spot": 2297,
+      "Tomato___Bacterial_spot": 2128,
+      "Tomato___Spider_mites Two-spotted_spider_mite": 1676,
+      "Apple___healthy": 1639,
+      "Blueberry___healthy": 1503,
+      "Pepper,_bell___healthy": 1476,
+      "Tomato___Target_Spot": 1404,
+      "Grape___Esca_(Black_Measles)": 1384,
+      "Grape___Black_rot": 1180,
+      "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 1076,
+      "Cherry_(including_sour)___Powdery_mildew": 1052,
+      "Potato___Early_blight": 1000,
+      "Tomato___Early_blight": 1000,
+      "Tomato___healthy": 1000,
+      "Tomato___Septoria_leaf_spot": 1000,
+      "Potato___Late_blight": 1000,
+      "Pepper,_bell___Bacterial_spot": 997,
+      "Tomato___Leaf_Mold": 952,
+      "Tomato___Late_blight": 920,
+      "Cherry_(including_sour)___healthy": 854,
+      "Strawberry___Leaf_scorch": 776,
+      "Apple___Apple_scab": 630,
+      "Apple_Frogeye Spot": 621,
+      "Strawberry___healthy": 456,
+      "Raspberry___healthy": 371,
+      "Peach___healthy": 361,
+      "Apple___Cedar_apple_rust": 276,
+      "Potato___healthy": 152
+    }
+  },
+  "verified_aliases": {
+    "Apple___Black_rot": "Author leaf-map stores the 621 'JR_FrgE.S NNNN' images under the class prefix 'Apple_Frogeye Spot' (folder renamed upstream). Verified: identical number sets.",
+    "Tomato___Target_Spot": "Image series 'Com.G_TgS_FL NNNN' maps to the author sheet series 'Com.G_FL NNNN' (leaf_grouping/leaf_maps/Tomato_Target Spot Bacteria.csv, 1404 rows = 351 leaves x 4)."
+  },
+  "qualifications": [
+    "11,776 eligible images (21.7%) belong to classes with no author leaf-grouping sheet (Apple___Black_rot sheet alias aside): Corn (all 4 classes), Grape___healthy, Squash___Powdery_mildew, Tomato___Tomato_mosaic_virus, Tomato___Target_Spot (verified alias), Strawberry___Leaf_scorch partial, and parts of Tomato Late blight / Septoria / YLCV / healthy. For those images the derived filename key (series + photo number) is used as the grouping key.",
+    "A derived filename key is NOT proof of distinct physical leaves: adjacent photo numbers in one series may still show the same leaf. This is a conservative grouping (it keeps same-series photos together) but cannot be called a verified physical-leaf id.",
+    "The official test mapping (data_distribution_for_SVM/test_mapping.txt) was reconstructed and verified to respect every verified leaf group; group completion added the remaining images of crossing derived-key/alias groups to the test side (never into training).",
+    "Residual risk: near-duplicate (photometric similarity) pairs can exist across the test boundary within the same class; the full-resolution MAE check showed only the 21 exact duplicate clusters are true copies, and those extra copies are excluded."
+  ],
+  "verification": {
+    "groups_crossing_test_train": 0,
+    "groups_crossing_validation_train_fit": 0,
+    "groups_crossing_cv_folds": 0,
+    "groups_crossing_tuning_validation": 0,
+    "tuning_groups_outside_train_fit": 0,
+    "exact_duplicate_excluded_count": 21,
+    "exact_duplicate_clusters": 21,
+    "classes_in_test": 38,
+    "classes_in_train_pool": 38,
+    "classes_in_validation": 38,
+    "classes_in_train_fit": 38,
+    "classes_in_tuning_subset": 38,
+    "official_test_retained_fraction": 0.999715558926709
+  },
+  "split_summary": {
+    "official_test_images": 10547,
+    "official_test_eligible": 10544,
+    "test_added_by_group_completion": 762,
+    "test_count": 11306,
+    "train_pool_count": 42978,
+    "validation_count": 4322,
+    "train_fit_count": 38656
+  },
+  "excluded_records": "see results/images/split_summary.json -> excluded_images"
+}

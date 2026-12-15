@@ -1,0 +1,3 @@
+# Preserve owner-executed Windows A5.1 qualification evidence files byte-for-byte (CRLF intact).
+*.csv binary
+*.json binary

@@ -1,0 +1,149 @@
+{
+  "per_model": {
+    "linear_svc": {
+      "correct": [
+        {
+          "relative_path": "Apple___Apple_scab/0395b847-2c73-4674-826f-33a6afb5b4fe___FREC_Scab 3287.JPG",
+          "true": "Apple___Apple_scab",
+          "predicted": "Apple___Apple_scab"
+        },
+        {
+          "relative_path": "Apple___Apple_scab/03eccb1a-0368-4ac7-9f48-7546037b775a___FREC_Scab 3334.JPG",
+          "true": "Apple___Apple_scab",
+          "predicted": "Apple___Apple_scab"
+        },
+        {
+          "relative_path": "Apple___Apple_scab/106aaa5f-c98d-482d-88ef-8e5170e9072d___FREC_Scab 3489.JPG",
+          "true": "Apple___Apple_scab",
+          "predicted": "Apple___Apple_scab"
+        },
+        {
+          "relative_path": "Apple___Apple_scab/1cb869ea-0a4c-47d7-9def-a88c16b72ddc___FREC_Scab 3350.JPG",
+          "true": "Apple___Apple_scab",
+          "predicted": "Apple___Apple_scab"
+        }
+      ],
+      "incorrect": [
+        {
+          "relative_path": "Apple___Apple_scab/0a14783a-838a-4d4f-a671-ff98011714c6___FREC_Scab 3288.JPG",
+          "true": "Apple___Apple_scab",
+          "predicted": "Apple___healthy"
+        },
+        {
+          "relative_path": "Apple___Apple_scab/0a5e9323-dbad-432d-ac58-d291718345d9___FREC_Scab 3417.JPG",
+          "true": "Apple___Apple_scab",
+          "predicted": "Squash___Powdery_mildew"
+        },
+        {
+          "relative_path": "Apple___Apple_scab/0cbfa4fa-63d8-43ce-9385-ff140e524b69___FREC_Scab 3164.JPG",
+          "true": "Apple___Apple_scab",
+          "predicted": "Apple___healthy"
+        },
+        {
+          "relative_path": "Apple___Apple_scab/0d3c0790-7833-470b-ac6e-94d0a3bf3e7c___FREC_Scab 2959.JPG",
+          "true": "Apple___Apple_scab",
+          "predicted": "Pepper,_bell___healthy"
+        }
+      ],
+      "error_count": 3004
+    },
+    "random_forest": {
+      "correct": [
+        {
+          "relative_path": "Apple___Apple_scab/03eccb1a-0368-4ac7-9f48-7546037b775a___FREC_Scab 3334.JPG",
+          "true": "Apple___Apple_scab",
+          "predicted": "Apple___Apple_scab"
+        },
+        {
+          "relative_path": "Apple___Apple_scab/106aaa5f-c98d-482d-88ef-8e5170e9072d___FREC_Scab 3489.JPG",
+          "true": "Apple___Apple_scab",
+          "predicted": "Apple___Apple_scab"
+        },
+        {
+          "relative_path": "Apple___Apple_scab/1cb869ea-0a4c-47d7-9def-a88c16b72ddc___FREC_Scab 3350.JPG",
+          "true": "Apple___Apple_scab",
+          "predicted": "Apple___Apple_scab"
+        },
+        {
+          "relative_path": "Apple___Apple_scab/25aeb397-bc36-4fe5-affe-6b8195d4f282___FREC_Scab 3494.JPG",
+          "true": "Apple___Apple_scab",
+          "predicted": "Apple___Apple_scab"
+        }
+      ],
+      "incorrect": [
+        {
+          "relative_path": "Apple___Apple_scab/0395b847-2c73-4674-826f-33a6afb5b4fe___FREC_Scab 3287.JPG",
+          "true": "Apple___Apple_scab",
+          "predicted": "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+        },
+        {
+          "relative_path": "Apple___Apple_scab/0a14783a-838a-4d4f-a671-ff98011714c6___FREC_Scab 3288.JPG",
+          "true": "Apple___Apple_scab",
+          "predicted": "Orange___Haunglongbing_(Citrus_greening)"
+        },
+        {
+          "relative_path": "Apple___Apple_scab/0a5e9323-dbad-432d-ac58-d291718345d9___FREC_Scab 3417.JPG",
+          "true": "Apple___Apple_scab",
+          "predicted": "Orange___Haunglongbing_(Citrus_greening)"
+        },
+        {
+          "relative_path": "Apple___Apple_scab/0cbfa4fa-63d8-43ce-9385-ff140e524b69___FREC_Scab 3164.JPG",
+          "true": "Apple___Apple_scab",
+          "predicted": "Apple___healthy"
+        }
+      ],
+      "error_count": 2322
+    },
+    "knn": {
+      "correct": [
+        {
+          "relative_path": "Apple___Apple_scab/0395b847-2c73-4674-826f-33a6afb5b4fe___FREC_Scab 3287.JPG",
+          "true": "Apple___Apple_scab",
+          "predicted": "Apple___Apple_scab"
+        },
+        {
+          "relative_path": "Apple___Apple_scab/0cbfa4fa-63d8-43ce-9385-ff140e524b69___FREC_Scab 3164.JPG",
+          "true": "Apple___Apple_scab",
+          "predicted": "Apple___Apple_scab"
+        },
+        {
+          "relative_path": "Apple___Apple_scab/321c7135-853f-444d-9952-a893e660d966___FREC_Scab 2958.JPG",
+          "true": "Apple___Apple_scab",
+          "predicted": "Apple___Apple_scab"
+        },
+        {
+          "relative_path": "Apple___Apple_scab/376aaef3-8649-43aa-89f8-166bd349a3d3___FREC_Scab 3064.JPG",
+          "true": "Apple___Apple_scab",
+          "predicted": "Apple___Apple_scab"
+        }
+      ],
+      "incorrect": [
+        {
+          "relative_path": "Apple___Apple_scab/03eccb1a-0368-4ac7-9f48-7546037b775a___FREC_Scab 3334.JPG",
+          "true": "Apple___Apple_scab",
+          "predicted": "Soybean___healthy"
+        },
+        {
+          "relative_path": "Apple___Apple_scab/0a14783a-838a-4d4f-a671-ff98011714c6___FREC_Scab 3288.JPG",
+          "true": "Apple___Apple_scab",
+          "predicted": "Orange___Haunglongbing_(Citrus_greening)"
+        },
+        {
+          "relative_path": "Apple___Apple_scab/0a5e9323-dbad-432d-ac58-d291718345d9___FREC_Scab 3417.JPG",
+          "true": "Apple___Apple_scab",
+          "predicted": "Strawberry___Leaf_scorch"
+        },
+        {
+          "relative_path": "Apple___Apple_scab/0d3c0790-7833-470b-ac6e-94d0a3bf3e7c___FREC_Scab 2959.JPG",
+          "true": "Apple___Apple_scab",
+          "predicted": "Pepper,_bell___healthy"
+        }
+      ],
+      "error_count": 3371
+    }
+  },
+  "limitations": [
+    "Prior RF test exposure; no independent field validation.",
+    "Derived filename groups may leave residual same-leaf leakage."
+  ]
+}

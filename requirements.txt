@@ -1,0 +1,27 @@
+# EcoVision ML Platform - pinned dependencies (Python 3.11.x, CPU-only)
+# Verified as a mutually compatible set for the A4-CP01 FastAPI backend and ML stack.
+# Streamlit was removed after owner approval of the React + FastAPI architecture.
+# See docs/ENVIRONMENT.md for setup and verification notes.
+
+numpy==2.0.2
+pandas==2.2.3
+scipy==1.14.1
+scikit-learn==1.5.2
+matplotlib==3.9.2
+seaborn==0.13.2
+Pillow==10.4.0
+scikit-image==0.24.0
+joblib==1.4.2
+fastapi==0.115.6
+uvicorn==0.34.0
+pydantic==2.10.4
+python-multipart==0.0.20
+httpx==0.28.1
+jupyterlab==4.2.5
+ipykernel==6.29.5
+nbformat==5.10.4
+nbconvert==7.16.4
+pytest==8.3.3
+requests==2.32.3
+openpyxl==3.1.5
+datasets==3.1.0

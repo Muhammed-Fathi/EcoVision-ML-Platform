@@ -1,0 +1,18 @@
+model_family,model_display_name,candidate_index,params_json,cv_macro_f1_mean,cv_macro_f1_std,cv_fold_scores_json,cv_fold_seconds_json,cv_total_seconds,is_selected
+linear_svc,LinearSVC (StandardScaler -> PCA(256) -> LinearSVC),0,"{""C"": 0.005, ""class_weight"": null}",0.507964,0.004847,"[0.501416, 0.509481, 0.512994]","[12.2, 13.11, 13.66]",38.97,False
+linear_svc,LinearSVC (StandardScaler -> PCA(256) -> LinearSVC),1,"{""C"": 0.005, ""class_weight"": ""balanced""}",0.564114,0.01339,"[0.578492, 0.567596, 0.546254]","[13.26, 15.83, 12.19]",41.28,True
+linear_svc,LinearSVC (StandardScaler -> PCA(256) -> LinearSVC),2,"{""C"": 0.01, ""class_weight"": null}",0.541948,0.005677,"[0.534251, 0.54777, 0.543824]","[11.02, 11.68, 11.4]",34.1,False
+linear_svc,LinearSVC (StandardScaler -> PCA(256) -> LinearSVC),3,"{""C"": 0.01, ""class_weight"": ""balanced""}",0.562359,0.0128,"[0.576447, 0.565159, 0.545471]","[10.88, 11.41, 11.59]",33.87,False
+linear_svc,LinearSVC (StandardScaler -> PCA(256) -> LinearSVC),4,"{""C"": 0.02, ""class_weight"": null}",0.552104,0.008114,"[0.557317, 0.558351, 0.540645]","[10.73, 11.21, 11.01]",32.95,False
+linear_svc,LinearSVC (StandardScaler -> PCA(256) -> LinearSVC),5,"{""C"": 0.02, ""class_weight"": ""balanced""}",0.557095,0.013388,"[0.570039, 0.56259, 0.538658]","[10.58, 11.22, 10.93]",32.73,False
+random_forest,RandomForestClassifier (full 1808-d feature vector),0,"{""max_depth"": null, ""min_samples_leaf"": 1, ""n_estimators"": 100}",0.538811,0.016944,"[0.51763, 0.559107, 0.539695]","[36.18, 37.73, 37.75]",111.66,False
+random_forest,RandomForestClassifier (full 1808-d feature vector),1,"{""max_depth"": 24, ""min_samples_leaf"": 1, ""n_estimators"": 200}",0.55061,0.010124,"[0.541592, 0.56475, 0.545488]","[71.51, 75.04, 75.0]",221.54,True
+random_forest,RandomForestClassifier (full 1808-d feature vector),2,"{""max_depth"": 24, ""min_samples_leaf"": 1, ""n_estimators"": 100}",0.534674,0.009601,"[0.523699, 0.547084, 0.533237]","[34.93, 37.88, 39.13]",111.94,False
+random_forest,RandomForestClassifier (full 1808-d feature vector),3,"{""max_depth"": 16, ""min_samples_leaf"": 2, ""n_estimators"": 100}",0.520734,0.002712,"[0.522107, 0.52315, 0.516947]","[33.22, 33.49, 33.15]",99.86,False
+random_forest,RandomForestClassifier (full 1808-d feature vector),4,"{""max_depth"": 18, ""min_samples_leaf"": 5, ""n_estimators"": 200}",0.522342,0.012835,"[0.509021, 0.53968, 0.518325]","[59.22, 62.23, 60.57]",182.02,False
+random_forest,RandomForestClassifier (full 1808-d feature vector),5,"{""max_depth"": null, ""min_samples_leaf"": 3, ""n_estimators"": 100}",0.527699,0.007035,"[0.521697, 0.537571, 0.523828]","[32.08, 34.19, 32.77]",99.03,False
+knn,KNeighborsClassifier (StandardScaler -> KNN),0,"{""metric"": ""euclidean"", ""n_neighbors"": 3, ""weights"": ""distance""}",0.46067,0.014846,"[0.448122, 0.481522, 0.452365]","[2.13, 1.89, 1.87]",5.89,False
+knn,KNeighborsClassifier (StandardScaler -> KNN),1,"{""metric"": ""euclidean"", ""n_neighbors"": 5, ""weights"": ""distance""}",0.455624,0.019285,"[0.434893, 0.481336, 0.450644]","[1.99, 1.91, 1.88]",5.77,False
+knn,KNeighborsClassifier (StandardScaler -> KNN),2,"{""metric"": ""euclidean"", ""n_neighbors"": 9, ""weights"": ""distance""}",0.444157,0.022737,"[0.413728, 0.468373, 0.450369]","[2.02, 1.9, 1.88]",5.8,False
+knn,KNeighborsClassifier (StandardScaler -> KNN),3,"{""metric"": ""euclidean"", ""n_neighbors"": 5, ""weights"": ""uniform""}",0.450744,0.020641,"[0.425799, 0.476346, 0.450088]","[2.15, 2.04, 2.0]",6.19,False
+knn,KNeighborsClassifier (StandardScaler -> KNN),4,"{""metric"": ""manhattan"", ""n_neighbors"": 5, ""weights"": ""distance""}",0.519952,0.01651,"[0.504848, 0.542923, 0.512084]","[34.16, 32.01, 31.54]",97.71,True

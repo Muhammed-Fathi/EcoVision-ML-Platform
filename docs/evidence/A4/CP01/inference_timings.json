@@ -1,0 +1,32 @@
+{
+  "regression": {
+    "project": "regression",
+    "artifact_bytes": 50036225,
+    "joblib_load_first_ms": 1743.69,
+    "joblib_load_reload_ms": 947.22,
+    "src_predict_first_ms": 1032.99,
+    "src_predict_second_ms": 1025.68,
+    "estimated_feature_and_predict_ms": 78.46,
+    "caching_policy": "none (delegates directly to protected src.<project>.inference.predict)"
+  },
+  "classification": {
+    "project": "classification",
+    "artifact_bytes": 14088049,
+    "joblib_load_first_ms": 346.37,
+    "joblib_load_reload_ms": 371.17,
+    "src_predict_first_ms": 376.04,
+    "src_predict_second_ms": 369.7,
+    "estimated_feature_and_predict_ms": -1.47,
+    "caching_policy": "none (delegates directly to protected src.<project>.inference.predict)"
+  },
+  "images": {
+    "project": "images",
+    "artifact_bytes": 90406263,
+    "joblib_load_first_ms": 3474.84,
+    "joblib_load_reload_ms": 3252.26,
+    "src_predict_first_ms": 3583.65,
+    "src_predict_second_ms": 3423.33,
+    "estimated_feature_and_predict_ms": 171.07,
+    "caching_policy": "none (delegates directly to protected src.<project>.inference.predict)"
+  }
+}

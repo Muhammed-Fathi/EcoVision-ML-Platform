@@ -1,0 +1,6 @@
+=== PIP VERSION ===
+pip 26.3.1 from /home/user/EcoVision-ML-Platform-Dev/.venv/lib/python3.11/site-packages/pip (python 3.11)
+
+=== PIP CHECK (post-fix) ===
+No broken requirements found.
+PIP_CHECK_EXIT=0

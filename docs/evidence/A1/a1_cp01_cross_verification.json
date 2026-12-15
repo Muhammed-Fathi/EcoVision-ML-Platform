@@ -1,0 +1,575 @@
+{
+  "checkpoint": "A1-CP01",
+  "generated_at_utc": "2026-12-14T13:13:37+00:00",
+  "question_answered": "Is the imported archive content identical to independently held copies, and does it match the official UCI metadata record (id 501)?",
+  "official_uci_acquisition": {
+    "attempted": true,
+    "result": "BLOCKED (network restriction)",
+    "evidence_file": "docs/evidence/A1/a1_cp01_official_download_blocked.txt",
+    "note": "DNS resolved, TCP connect succeeded, TLS severed by the sandbox egress policy."
+  },
+  "official_uci_github_org_check": {
+    "org": "uci-ml-repo",
+    "payload_found": false,
+    "detail": "All 6 repositories of the official UCI ML GitHub organisation were enumerated. uci-ml-repo/ucimlrepo-data contains ONLY metadata JSON files (datasets/<id>.json), no dataset payloads. Metadata was NOT mistaken for data.",
+    "metadata_used": "https://github.com/uci-ml-repo/ucimlrepo-data/blob/master/datasets/501.json",
+    "metadata_content_sha1_blob": "c543de5a05acb2a7dcd4dada5531132775605c0e"
+  },
+  "transport": {
+    "role": "TRANSPORT_SOURCE (archive actually imported)",
+    "url": "https://github.com/Afkerian/Beijing-Multi-Site-Air-Quality-Data-Data-Set",
+    "commit": "c9dad8478b813eccbd5da904b66d8c71c6ee6e36",
+    "content": "PRSA2017_Data_20130301-20170228.zip (committed)"
+  },
+  "archive": {
+    "name": "PRSA2017_Data_20130301-20170228.zip",
+    "size_bytes": 7959991,
+    "sha256": "d1b9261c54132f04c374f762f1e5e512af19f95c95fd6bfa1e8ac7e927e3b0b8",
+    "imported_via": "scripts/download_air_quality.py --from-local-archive"
+  },
+  "independent_sources": {
+    "hfzdzakii/Dicoding-AirQualityAnalysisData": {
+      "role": "INDEPENDENT VERIFICATION SOURCE 1",
+      "url": "https://github.com/hfzdzakii/Dicoding-AirQualityAnalysisData",
+      "content": "git-LFS pointers (oid sha256 = file content hash)",
+      "commit": "006466143472d88f309303eae57b9666148e13ee"
+    },
+    "nfdlh/xai-air-quality": {
+      "role": "INDEPENDENT VERIFICATION SOURCE 2",
+      "url": "https://github.com/nfdlh/xai-air-quality",
+      "content": "git-LFS pointers (oid sha256 = file content hash)",
+      "commit": "065170b954fd6f2fa66f3978f71b48049be10a50"
+    },
+    "Hanishreddy53/air_quality_prediction": {
+      "role": "INDEPENDENT VERIFICATION SOURCE 3",
+      "url": "https://github.com/Hanishreddy53/air_quality_prediction",
+      "content": "git-LFS pointers (oid sha256 = file content hash)",
+      "commit": "89333c9272ab452336a8c174dcc37abcd639cd41"
+    },
+    "ojas-v/aqi-pipeline": {
+      "role": "INDEPENDENT VERIFICATION SOURCE 4",
+      "url": "https://github.com/ojas-v/aqi-pipeline",
+      "content": "git-LFS pointers (oid sha256 = file content hash)",
+      "commit": "33db65f61bb787df2fda9d38946016dc2155b4d6"
+    },
+    "KM-drago/Beijing-Multi-Site-Air-Quality-Data": {
+      "role": "INDEPENDENT VERIFICATION SOURCE 5",
+      "url": "https://github.com/KM-drago/Beijing-Multi-Site-Air-Quality-Data",
+      "commit": "baabc5fefd55343c24a6d2594156c66bd62cb385",
+      "content": "committed CSVs (LF line endings; compared after CRLF->LF normalization)"
+    }
+  },
+  "cross_verification": {
+    "per_file": {
+      "PRSA_Data_Aotizhongxin_20130301-20170228.csv": {
+        "zip_sha256": "a94fbcfc71708b6ffdc033360163d91efb7f675e496f6b5860929aa96b96351b",
+        "zip_size_bytes": 2835916,
+        "matches": {
+          "hfzdzakii/Dicoding-AirQualityAnalysisData": {
+            "ok": true,
+            "sha256": "a94fbcfc71708b6ffdc033360163d91efb7f675e496f6b5860929aa96b96351b",
+            "size_bytes": 2835916
+          },
+          "nfdlh/xai-air-quality": {
+            "ok": true,
+            "sha256": "a94fbcfc71708b6ffdc033360163d91efb7f675e496f6b5860929aa96b96351b",
+            "size_bytes": 2835916
+          },
+          "Hanishreddy53/air_quality_prediction": {
+            "ok": true,
+            "sha256": "a94fbcfc71708b6ffdc033360163d91efb7f675e496f6b5860929aa96b96351b",
+            "size_bytes": 2835916
+          },
+          "ojas-v/aqi-pipeline": {
+            "ok": true,
+            "sha256": "a94fbcfc71708b6ffdc033360163d91efb7f675e496f6b5860929aa96b96351b",
+            "size_bytes": 2835916
+          },
+          "KM-drago/Beijing-Multi-Site-Air-Quality-Data": {
+            "ok": true,
+            "sha256_raw": "8f8457efef51dea61dd3c38ebbccd9fa25f5a6ba2a23e90e5b500b25015f4f27",
+            "size_bytes": 2800851,
+            "comparison": "content identical after newline normalization"
+          }
+        },
+        "n_sources_matched": 5,
+        "n_sources_total": 5
+      },
+      "PRSA_Data_Changping_20130301-20170228.csv": {
+        "zip_sha256": "a2e21402a6d95fb7043f87959e6e3dcbecb957aac356a6f8028a85b047c772e7",
+        "zip_size_bytes": 2722295,
+        "matches": {
+          "hfzdzakii/Dicoding-AirQualityAnalysisData": {
+            "ok": true,
+            "sha256": "a2e21402a6d95fb7043f87959e6e3dcbecb957aac356a6f8028a85b047c772e7",
+            "size_bytes": 2722295
+          },
+          "nfdlh/xai-air-quality": {
+            "ok": true,
+            "sha256": "a2e21402a6d95fb7043f87959e6e3dcbecb957aac356a6f8028a85b047c772e7",
+            "size_bytes": 2722295
+          },
+          "Hanishreddy53/air_quality_prediction": {
+            "ok": true,
+            "sha256": "a2e21402a6d95fb7043f87959e6e3dcbecb957aac356a6f8028a85b047c772e7",
+            "size_bytes": 2722295
+          },
+          "ojas-v/aqi-pipeline": {
+            "ok": true,
+            "sha256": "a2e21402a6d95fb7043f87959e6e3dcbecb957aac356a6f8028a85b047c772e7",
+            "size_bytes": 2722295
+          },
+          "KM-drago/Beijing-Multi-Site-Air-Quality-Data": {
+            "ok": true,
+            "sha256_raw": "dbac77681385b631d093823afdeea3ec96d2d234442afd5f8fb91bcc526d5863",
+            "size_bytes": 2687230,
+            "comparison": "content identical after newline normalization"
+          }
+        },
+        "n_sources_matched": 5,
+        "n_sources_total": 5
+      },
+      "PRSA_Data_Dingling_20130301-20170228.csv": {
+        "zip_sha256": "3d8dff81f18a80d9f455876a785642bffe1e9b9924ec1e6b7ce8cca790432eeb",
+        "zip_size_bytes": 2675856,
+        "matches": {
+          "hfzdzakii/Dicoding-AirQualityAnalysisData": {
+            "ok": true,
+            "sha256": "3d8dff81f18a80d9f455876a785642bffe1e9b9924ec1e6b7ce8cca790432eeb",
+            "size_bytes": 2675856
+          },
+          "nfdlh/xai-air-quality": {
+            "ok": true,
+            "sha256": "3d8dff81f18a80d9f455876a785642bffe1e9b9924ec1e6b7ce8cca790432eeb",
+            "size_bytes": 2675856
+          },
+          "Hanishreddy53/air_quality_prediction": {
+            "ok": true,
+            "sha256": "3d8dff81f18a80d9f455876a785642bffe1e9b9924ec1e6b7ce8cca790432eeb",
+            "size_bytes": 2675856
+          },
+          "ojas-v/aqi-pipeline": {
+            "ok": true,
+            "sha256": "3d8dff81f18a80d9f455876a785642bffe1e9b9924ec1e6b7ce8cca790432eeb",
+            "size_bytes": 2675856
+          },
+          "KM-drago/Beijing-Multi-Site-Air-Quality-Data": {
+            "ok": true,
+            "sha256_raw": "bc2dcda191a790a5cbc1af71f142b7cdf96759e500c0dde07dbe5c826d54dfa0",
+            "size_bytes": 2640791,
+            "comparison": "content identical after newline normalization"
+          }
+        },
+        "n_sources_matched": 5,
+        "n_sources_total": 5
+      },
+      "PRSA_Data_Dongsi_20130301-20170228.csv": {
+        "zip_sha256": "9c0020214425e5ee2a64d42f97a1f632e1d8f6b53ad50edd85a686cc7999f27e",
+        "zip_size_bytes": 2636684,
+        "matches": {
+          "hfzdzakii/Dicoding-AirQualityAnalysisData": {
+            "ok": true,
+            "sha256": "9c0020214425e5ee2a64d42f97a1f632e1d8f6b53ad50edd85a686cc7999f27e",
+            "size_bytes": 2636684
+          },
+          "nfdlh/xai-air-quality": {
+            "ok": true,
+            "sha256": "9c0020214425e5ee2a64d42f97a1f632e1d8f6b53ad50edd85a686cc7999f27e",
+            "size_bytes": 2636684
+          },
+          "Hanishreddy53/air_quality_prediction": {
+            "ok": true,
+            "sha256": "9c0020214425e5ee2a64d42f97a1f632e1d8f6b53ad50edd85a686cc7999f27e",
+            "size_bytes": 2636684
+          },
+          "ojas-v/aqi-pipeline": {
+            "ok": true,
+            "sha256": "9c0020214425e5ee2a64d42f97a1f632e1d8f6b53ad50edd85a686cc7999f27e",
+            "size_bytes": 2636684
+          },
+          "KM-drago/Beijing-Multi-Site-Air-Quality-Data": {
+            "ok": true,
+            "sha256_raw": "f56e7cf80603f10d627bcd51f7f3a36b108ed6aec898dc92376ee4d30387f9ac",
+            "size_bytes": 2601619,
+            "comparison": "content identical after newline normalization"
+          }
+        },
+        "n_sources_matched": 5,
+        "n_sources_total": 5
+      },
+      "PRSA_Data_Guanyuan_20130301-20170228.csv": {
+        "zip_sha256": "59390fee3b032597b387491f5230e7edb90a8558e30217ebd6d9befbe669fbf9",
+        "zip_size_bytes": 2695860,
+        "matches": {
+          "hfzdzakii/Dicoding-AirQualityAnalysisData": {
+            "ok": true,
+            "sha256": "59390fee3b032597b387491f5230e7edb90a8558e30217ebd6d9befbe669fbf9",
+            "size_bytes": 2695860
+          },
+          "nfdlh/xai-air-quality": {
+            "ok": true,
+            "sha256": "59390fee3b032597b387491f5230e7edb90a8558e30217ebd6d9befbe669fbf9",
+            "size_bytes": 2695860
+          },
+          "Hanishreddy53/air_quality_prediction": {
+            "ok": true,
+            "sha256": "59390fee3b032597b387491f5230e7edb90a8558e30217ebd6d9befbe669fbf9",
+            "size_bytes": 2695860
+          },
+          "ojas-v/aqi-pipeline": {
+            "ok": true,
+            "sha256": "59390fee3b032597b387491f5230e7edb90a8558e30217ebd6d9befbe669fbf9",
+            "size_bytes": 2695860
+          },
+          "KM-drago/Beijing-Multi-Site-Air-Quality-Data": {
+            "ok": true,
+            "sha256_raw": "bbe31877c38679a71ba8df202ffb6c1f531f2aadf1d6180efd28fc25c112bb13",
+            "size_bytes": 2660795,
+            "comparison": "content identical after newline normalization"
+          }
+        },
+        "n_sources_matched": 5,
+        "n_sources_total": 5
+      },
+      "PRSA_Data_Gucheng_20130301-20170228.csv": {
+        "zip_sha256": "10ae48801ea55869fee56a48b885fb1127859c130551888d71673f34216ba951",
+        "zip_size_bytes": 2654625,
+        "matches": {
+          "hfzdzakii/Dicoding-AirQualityAnalysisData": {
+            "ok": true,
+            "sha256": "10ae48801ea55869fee56a48b885fb1127859c130551888d71673f34216ba951",
+            "size_bytes": 2654625
+          },
+          "nfdlh/xai-air-quality": {
+            "ok": true,
+            "sha256": "10ae48801ea55869fee56a48b885fb1127859c130551888d71673f34216ba951",
+            "size_bytes": 2654625
+          },
+          "Hanishreddy53/air_quality_prediction": {
+            "ok": true,
+            "sha256": "10ae48801ea55869fee56a48b885fb1127859c130551888d71673f34216ba951",
+            "size_bytes": 2654625
+          },
+          "ojas-v/aqi-pipeline": {
+            "ok": true,
+            "sha256": "10ae48801ea55869fee56a48b885fb1127859c130551888d71673f34216ba951",
+            "size_bytes": 2654625
+          },
+          "KM-drago/Beijing-Multi-Site-Air-Quality-Data": {
+            "ok": true,
+            "sha256_raw": "589cff73621c521a28557f4c093c8df47825606232f614d07b52970fc2e2b336",
+            "size_bytes": 2619560,
+            "comparison": "content identical after newline normalization"
+          }
+        },
+        "n_sources_matched": 5,
+        "n_sources_total": 5
+      },
+      "PRSA_Data_Huairou_20130301-20170228.csv": {
+        "zip_sha256": "812dcbe848b3ba2c2d25731064797bff803c46eb0c602156a1fa044df136dc26",
+        "zip_size_bytes": 2641027,
+        "matches": {
+          "hfzdzakii/Dicoding-AirQualityAnalysisData": {
+            "ok": true,
+            "sha256": "812dcbe848b3ba2c2d25731064797bff803c46eb0c602156a1fa044df136dc26",
+            "size_bytes": 2641027
+          },
+          "nfdlh/xai-air-quality": {
+            "ok": true,
+            "sha256": "812dcbe848b3ba2c2d25731064797bff803c46eb0c602156a1fa044df136dc26",
+            "size_bytes": 2641027
+          },
+          "Hanishreddy53/air_quality_prediction": {
+            "ok": true,
+            "sha256": "812dcbe848b3ba2c2d25731064797bff803c46eb0c602156a1fa044df136dc26",
+            "size_bytes": 2641027
+          },
+          "ojas-v/aqi-pipeline": {
+            "ok": true,
+            "sha256": "812dcbe848b3ba2c2d25731064797bff803c46eb0c602156a1fa044df136dc26",
+            "size_bytes": 2641027
+          },
+          "KM-drago/Beijing-Multi-Site-Air-Quality-Data": {
+            "ok": true,
+            "sha256_raw": "e0dd971c8b5d87cf0ebf548edd1b9e0c94ca6dc1af13ffee2e487732b4270544",
+            "size_bytes": 2605962,
+            "comparison": "content identical after newline normalization"
+          }
+        },
+        "n_sources_matched": 5,
+        "n_sources_total": 5
+      },
+      "PRSA_Data_Nongzhanguan_20130301-20170228.csv": {
+        "zip_sha256": "572cf87b65ef543cd55d3a711b28474def224a46b0ec3fc8add8aaf13b67a487",
+        "zip_size_bytes": 2839705,
+        "matches": {
+          "hfzdzakii/Dicoding-AirQualityAnalysisData": {
+            "ok": true,
+            "sha256": "572cf87b65ef543cd55d3a711b28474def224a46b0ec3fc8add8aaf13b67a487",
+            "size_bytes": 2839705
+          },
+          "nfdlh/xai-air-quality": {
+            "ok": true,
+            "sha256": "572cf87b65ef543cd55d3a711b28474def224a46b0ec3fc8add8aaf13b67a487",
+            "size_bytes": 2839705
+          },
+          "Hanishreddy53/air_quality_prediction": {
+            "ok": true,
+            "sha256": "572cf87b65ef543cd55d3a711b28474def224a46b0ec3fc8add8aaf13b67a487",
+            "size_bytes": 2839705
+          },
+          "ojas-v/aqi-pipeline": {
+            "ok": true,
+            "sha256": "572cf87b65ef543cd55d3a711b28474def224a46b0ec3fc8add8aaf13b67a487",
+            "size_bytes": 2839705
+          },
+          "KM-drago/Beijing-Multi-Site-Air-Quality-Data": {
+            "ok": true,
+            "sha256_raw": "0a348fe79a8923ab84fb093a50f61eb64cb083c70f5a934971c99de28fdba749",
+            "size_bytes": 2804640,
+            "comparison": "content identical after newline normalization"
+          }
+        },
+        "n_sources_matched": 5,
+        "n_sources_total": 5
+      },
+      "PRSA_Data_Shunyi_20130301-20170228.csv": {
+        "zip_sha256": "520b59e4ead3b0cfe7f1ed673e30275de8441e999db6f413d5172d2277b8c15a",
+        "zip_size_bytes": 2620654,
+        "matches": {
+          "hfzdzakii/Dicoding-AirQualityAnalysisData": {
+            "ok": true,
+            "sha256": "520b59e4ead3b0cfe7f1ed673e30275de8441e999db6f413d5172d2277b8c15a",
+            "size_bytes": 2620654
+          },
+          "nfdlh/xai-air-quality": {
+            "ok": true,
+            "sha256": "520b59e4ead3b0cfe7f1ed673e30275de8441e999db6f413d5172d2277b8c15a",
+            "size_bytes": 2620654
+          },
+          "Hanishreddy53/air_quality_prediction": {
+            "ok": true,
+            "sha256": "520b59e4ead3b0cfe7f1ed673e30275de8441e999db6f413d5172d2277b8c15a",
+            "size_bytes": 2620654
+          },
+          "ojas-v/aqi-pipeline": {
+            "ok": true,
+            "sha256": "520b59e4ead3b0cfe7f1ed673e30275de8441e999db6f413d5172d2277b8c15a",
+            "size_bytes": 2620654
+          },
+          "KM-drago/Beijing-Multi-Site-Air-Quality-Data": {
+            "ok": true,
+            "sha256_raw": "8d27b386d14db242a1dd0183809841685e34e1a7a354499238532c5e12f82949",
+            "size_bytes": 2585589,
+            "comparison": "content identical after newline normalization"
+          }
+        },
+        "n_sources_matched": 5,
+        "n_sources_total": 5
+      },
+      "PRSA_Data_Tiantan_20130301-20170228.csv": {
+        "zip_sha256": "0743e34799cf1ee36195b73321b91baa5625276532e7263c588f68cdef3b4daa",
+        "zip_size_bytes": 2655061,
+        "matches": {
+          "hfzdzakii/Dicoding-AirQualityAnalysisData": {
+            "ok": true,
+            "sha256": "0743e34799cf1ee36195b73321b91baa5625276532e7263c588f68cdef3b4daa",
+            "size_bytes": 2655061
+          },
+          "nfdlh/xai-air-quality": {
+            "ok": true,
+            "sha256": "0743e34799cf1ee36195b73321b91baa5625276532e7263c588f68cdef3b4daa",
+            "size_bytes": 2655061
+          },
+          "Hanishreddy53/air_quality_prediction": {
+            "ok": true,
+            "sha256": "0743e34799cf1ee36195b73321b91baa5625276532e7263c588f68cdef3b4daa",
+            "size_bytes": 2655061
+          },
+          "ojas-v/aqi-pipeline": {
+            "ok": true,
+            "sha256": "0743e34799cf1ee36195b73321b91baa5625276532e7263c588f68cdef3b4daa",
+            "size_bytes": 2655061
+          },
+          "KM-drago/Beijing-Multi-Site-Air-Quality-Data": {
+            "ok": true,
+            "sha256_raw": "1865d4b500b55e5d8587c233e68126e9af6cbebc800a951022c778da1c3a0e2c",
+            "size_bytes": 2619996,
+            "comparison": "content identical after newline normalization"
+          }
+        },
+        "n_sources_matched": 5,
+        "n_sources_total": 5
+      },
+      "PRSA_Data_Wanliu_20130301-20170228.csv": {
+        "zip_sha256": "0b1a6d754a07f0def2f55434ddfa3870dcd0063b7f766a6f66b6c11bb05a377a",
+        "zip_size_bytes": 2659544,
+        "matches": {
+          "hfzdzakii/Dicoding-AirQualityAnalysisData": {
+            "ok": true,
+            "sha256": "0b1a6d754a07f0def2f55434ddfa3870dcd0063b7f766a6f66b6c11bb05a377a",
+            "size_bytes": 2659544
+          },
+          "nfdlh/xai-air-quality": {
+            "ok": true,
+            "sha256": "0b1a6d754a07f0def2f55434ddfa3870dcd0063b7f766a6f66b6c11bb05a377a",
+            "size_bytes": 2659544
+          },
+          "Hanishreddy53/air_quality_prediction": {
+            "ok": true,
+            "sha256": "0b1a6d754a07f0def2f55434ddfa3870dcd0063b7f766a6f66b6c11bb05a377a",
+            "size_bytes": 2659544
+          },
+          "ojas-v/aqi-pipeline": {
+            "ok": true,
+            "sha256": "0b1a6d754a07f0def2f55434ddfa3870dcd0063b7f766a6f66b6c11bb05a377a",
+            "size_bytes": 2659544
+          },
+          "KM-drago/Beijing-Multi-Site-Air-Quality-Data": {
+            "ok": true,
+            "sha256_raw": "f3e0954a64c31937a86a0aa51e8df7f99626fc04ea46c09ae91c9a20317f47af",
+            "size_bytes": 2624479,
+            "comparison": "content identical after newline normalization"
+          }
+        },
+        "n_sources_matched": 5,
+        "n_sources_total": 5
+      },
+      "PRSA_Data_Wanshouxigong_20130301-20170228.csv": {
+        "zip_sha256": "ab1d6a356d6997a45f6d657ad47de1e05a4a08d4a7015b38a329a90665ab74d0",
+        "zip_size_bytes": 2871076,
+        "matches": {
+          "hfzdzakii/Dicoding-AirQualityAnalysisData": {
+            "ok": true,
+            "sha256": "ab1d6a356d6997a45f6d657ad47de1e05a4a08d4a7015b38a329a90665ab74d0",
+            "size_bytes": 2871076
+          },
+          "nfdlh/xai-air-quality": {
+            "ok": true,
+            "sha256": "ab1d6a356d6997a45f6d657ad47de1e05a4a08d4a7015b38a329a90665ab74d0",
+            "size_bytes": 2871076
+          },
+          "Hanishreddy53/air_quality_prediction": {
+            "ok": true,
+            "sha256": "ab1d6a356d6997a45f6d657ad47de1e05a4a08d4a7015b38a329a90665ab74d0",
+            "size_bytes": 2871076
+          },
+          "ojas-v/aqi-pipeline": {
+            "ok": true,
+            "sha256": "ab1d6a356d6997a45f6d657ad47de1e05a4a08d4a7015b38a329a90665ab74d0",
+            "size_bytes": 2871076
+          },
+          "KM-drago/Beijing-Multi-Site-Air-Quality-Data": {
+            "ok": true,
+            "sha256_raw": "f77c09bff941ce907aefd0281df52bffc25604f16205f55c65e00ca3d39e0800",
+            "size_bytes": 2836011,
+            "comparison": "content identical after newline normalization"
+          }
+        },
+        "n_sources_matched": 5,
+        "n_sources_total": 5
+      }
+    },
+    "sources": {},
+    "all_matched": true,
+    "summary": {
+      "transport_archive": "Afkerian/Beijing-Multi-Site-Air-Quality-Data-Data-Set",
+      "independent_sources": [
+        "hfzdzakii/Dicoding-AirQualityAnalysisData",
+        "nfdlh/xai-air-quality",
+        "Hanishreddy53/air_quality_prediction",
+        "ojas-v/aqi-pipeline",
+        "KM-drago/Beijing-Multi-Site-Air-Quality-Data",
+        "Afkerian/Beijing-Multi-Site-Air-Quality-Data-Data-Set"
+      ],
+      "all_files_match_all_sources": true
+    }
+  },
+  "official_metadata_match": {
+    "source": "https://github.com/uci-ml-repo/ucimlrepo-data/blob/master/datasets/501.json",
+    "NumInstances": {
+      "official": 420768,
+      "observed": 420768,
+      "match": true
+    },
+    "NumAttributes": {
+      "official": 18,
+      "observed": 18,
+      "match": true
+    },
+    "stations": {
+      "official": 12,
+      "observed": 12,
+      "match": true
+    },
+    "date_range": {
+      "official": "2013-03-01 to 2017-02-28",
+      "observed": [
+        "2013-03-01 00:00:00",
+        "2017-02-28 23:00:00"
+      ],
+      "match": true
+    },
+    "attribute_names": {
+      "official": [
+        "No",
+        "year",
+        "month",
+        "day",
+        "hour",
+        "PM2.5",
+        "PM10",
+        "SO2",
+        "NO2",
+        "CO",
+        "O3",
+        "TEMP",
+        "PRES",
+        "DEWP",
+        "RAIN",
+        "wd",
+        "WSPM",
+        "station"
+      ],
+      "observed": [
+        "No",
+        "year",
+        "month",
+        "day",
+        "hour",
+        "PM2.5",
+        "PM10",
+        "SO2",
+        "NO2",
+        "CO",
+        "O3",
+        "TEMP",
+        "PRES",
+        "DEWP",
+        "RAIN",
+        "wd",
+        "WSPM",
+        "station"
+      ],
+      "match": true
+    },
+    "units": {
+      "PM2.5/PM10/SO2/NO2/CO/O3": "ug/m^3",
+      "TEMP": "degree Celsius",
+      "PRES": "hPa",
+      "DEWP": "degree Celsius",
+      "RAIN": "mm",
+      "wd": "wind direction (categorical)",
+      "WSPM": "m/s"
+    }
+  },
+  "official_archive_byte_identity": "NOT VERIFIED: UCI does not publish an authoritative checksum for this archive and the official host is unreachable from this sandbox. Content identity was established instead by cross-verification against 5 independent copies (see cross_verification).",
+  "license_and_attribution": {
+    "dataset_citation": "S. Chen. Beijing Multi-Site Air-Quality Data [Dataset]. UCI Machine Learning Repository, 2019. https://doi.org/10.24432/C5RK5G",
+    "paper_citation": "Zhang, S., Guo, B., Dong, A., He, J., Xu, Z. and Chen, S.X. (2017). Cautionary Tales on Air-Quality Improvement in Beijing. Proceedings of the Royal Society A, 473(2205), 20170457.",
+    "data_origin": "Air-quality data from the Beijing Municipal Environmental Monitoring Center; meteorological data matched to the nearest China Meteorological Administration weather station.",
+    "license": "CC BY 4.0 (per UCI ML Repository dataset page)",
+    "license_verification": "SECONDARY: official page https://archive.ics.uci.edu/dataset/501 was unreachable from this sandbox (network restricted). License statement corroborated by multiple independent third-party copies of the dataset documentation. Independent re-verification against the official page is still required."
+  },
+  "verdict": "PASS - all 12 files match all 5 independent sources; official UCI metadata matches on record count, attribute count/names, station count and date range."
+}

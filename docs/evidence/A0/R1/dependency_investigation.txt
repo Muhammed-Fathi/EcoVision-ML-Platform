@@ -1,0 +1,69 @@
+=== C05 Dependency Investigation (R1) ===
+Timestamp (UTC): 2026-12-14 12:33:48 UTC
+
+--- Original A0 resolved chain (from docs/evidence/A0/pip_freeze.txt) ---
+datasets==3.1.0 -> huggingface_hub==2.7.0 (resolved by >=0.23.0, no upper bound)
+huggingface_hub==2.7.0 -> httpx2==2.18.1, httpcore2==2.18.1, hf-xet==1.8.2, truststore==0.10.5 (plus filelock/fsspec/packaging/pyyaml/tqdm/typing-extensions/click)
+httpx2==2.18.1 (PyPI, pydantic/httpx2, Tom Christie) -> httpcore2==2.18.1
+pyarrow==26.0.1 (transitive of datasets>=15.0.0 and streamlit) required numpy>=2.0 at runtime (caused initial A0 fix)
+
+--- Provenance check (PyPI metadata, observed) ---
+httpx2 2.18.1: homepage/source https://github.com/pydantic/httpx2 (Pydantic). Author: Tom Christie. License: BSD-3-Clause.
+httpcore2 2.18.1: homepage/source https://github.com/pydantic/httpx2. Same author/license.
+huggingface_hub 2.7.0: official Hugging Face package (https://github.com/huggingface/huggingface_hub). Declares httpx2>=2.0.0,<3 as dependency.
+datasets 3.1.0: official Hugging Face package. Declares huggingface-hub>=0.23.0 (no upper bound).
+Conclusion: no evidence of malicious package. httpx2/httpcore2 are legitimate Pydantic-published packages; the surprise was an unbounded major-version transitive resolution.
+
+--- Correction (reproducibility) ---
+Added constraints.txt pinning huggingface_hub==0.26.2 (0.x line, contemporary with datasets 3.1.0, uses requests not httpx2, no hf-xet).
+Rationale: satisfies datasets 3.1.0 (>=0.23.0), removes httpx2/httpcore2/hf-xet/truststore from resolution, keeps dependency chain minimal and reproducible.
+
+--- Fresh venv verification (requirements.txt + constraints.txt) ---
+See: docs/evidence/A0/R1/fresh_venv_install.txt
+See: docs/evidence/A0/R1/fresh_venv_pip_check.txt
+See: docs/evidence/A0/R1/fresh_venv_pip_freeze.txt
+See: docs/evidence/A0/R1/fresh_venv_import_check.txt
+See: docs/evidence/A0/R1/fresh_venv_datasets_smoke.txt
+See: docs/evidence/A0/R1/fresh_venv_pytest.txt
+See: docs/evidence/A0/R1/fresh_venv_check_environment.txt
+
+--- Fresh venv key package versions ---
+Name: datasets
+Version: 3.1.0
+Summary: HuggingFace community-driven open-source library of datasets
+Home-page: https://github.com/huggingface/datasets
+Requires: aiohttp, dill, filelock, fsspec, huggingface-hub, multiprocess, numpy, packaging, pandas, pyarrow, pyyaml, requests, tqdm, xxhash
+Required-by: 
+Name: huggingface-hub
+Version: 0.26.2
+Summary: Client library to download and publish models, datasets and other repos on the huggingface.co hub
+Home-page: https://github.com/huggingface/huggingface_hub
+Requires: filelock, fsspec, packaging, pyyaml, requests, tqdm, typing-extensions
+Required-by: datasets
+Name: pyarrow
+Version: 26.0.1
+Summary: Python library for Apache Arrow
+Home-page: https://arrow.apache.org/
+Requires: 
+Required-by: datasets, streamlit
+Name: httpx
+Version: 0.29.0
+Summary: The next generation HTTP client.
+Home-page: https://github.com/encode/httpx
+Requires: anyio, certifi, httpcore, idna
+Required-by: jupyterlab
+Name: httpcore
+Version: 1.0.9
+Summary: A minimal low-level HTTP client.
+Home-page: https://www.encode.io/httpcore/
+Requires: certifi, h11
+Required-by: httpx
+Name: requests
+Version: 2.32.3
+Summary: Python HTTP for Humans.
+Home-page: https://requests.readthedocs.io
+Requires: certifi, charset-normalizer, idna, urllib3
+Required-by: datasets, huggingface-hub, jupyterlab_server, streamlit
+
+--- httpx2/httpcore2/hf-xet presence in fresh venv ---
+WARNING: Package(s) not found: hf-xet, httpcore2, httpx2, truststore

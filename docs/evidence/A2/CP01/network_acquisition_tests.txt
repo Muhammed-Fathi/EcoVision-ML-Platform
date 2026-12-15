@@ -1,0 +1,36 @@
+=== A2 CP01 — Network / acquisition route investigation ===
+Captured: 2026-12-14 12:57:51 UTC
+
+--- Test 1: official UCI page ---
+curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to archive.ics.uci.edu:443 
+http_code=000
+
+--- Test 2: official UCI static archive (covertype.zip) ---
+curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to archive.ics.uci.edu:443 
+http_code=000
+
+--- Test 3: scikit-learn fetch_covtype official transport (figshare ndownloader) ---
+curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to ndownloader.figshare.com:443 
+http_code=000
+
+--- Test 4: figshare.com landing ---
+curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to figshare.com:443 
+http_code=000
+
+--- Test 5: github.com api (allowed host) ---
+http_code=200
+
+--- Test 6: raw.githubusercontent.com ---
+curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to raw.githubusercontent.com:443 
+http_code=000
+
+--- Test 7: codeload.github.com ---
+http_code=200
+
+--- Test 8: openml.org (sklearn fetch_openml route) ---
+curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to www.openml.org:443 
+http_code=000
+
+CONCLUSION: official UCI and sklearn figshare transports are blocked by the sandbox
+network allowlist. Allowed hosts: github.com, api.github.com, codeload.github.com,
+registry.npmjs.org, pypi.org, files.pythonhosted.org.

@@ -1,0 +1,48 @@
+=== A0 ENVIRONMENT RECORD ===
+Date (UTC): 2026-12-14 12:06:18 UTC
+Hostname: e2b.local
+OS: Linux e2b.local 6.1.158+ #1 SMP PREEMPT_DYNAMIC Mon May 11 18:48:24 UTC 2026 x86_64 GNU/Linux
+
+--- /etc/os-release ---
+PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+NAME="Debian GNU/Linux"
+VERSION_ID="12"
+VERSION="12 (bookworm)"
+VERSION_CODENAME=bookworm
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+
+--- CPU ---
+2
+Architecture:                            x86_64
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Model name:                              Intel(R) Xeon(R) Processor @ 2.60GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      1
+Socket(s):                               1
+NUMA node0 CPU(s):                       0,1
+
+--- Memory ---
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       252Mi       3.6Gi       1.0Mi       166Mi       3.6Gi
+Swap:             0B          0B          0B
+
+--- Disk (workspace) ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        21G  839M   20G   5% /
+
+--- Python (system) ---
+/usr/bin/python3.11
+Python 3.11.2
+
+--- Python (venv) ---
+Python 3.11.2
+/home/user/EcoVision-ML-Platform-Dev/.venv/bin/python
+3.11.2
+Linux-6.1.158+-x86_64-with-glibc2.36
+
+--- pip (venv, before upgrade) ---
+pip 23.0.1 from /home/user/EcoVision-ML-Platform-Dev/.venv/lib/python3.11/site-packages/pip (python 3.11)

@@ -1,0 +1,17 @@
+# Node dependencies and build outputs (never commit)
+node_modules/
+dist/
+dist-ssr/
+.vite/
+coverage/
+*.tsbuildinfo
+*.local
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# Playwright local outputs (never commit)
+playwright-report/
+test-results/

@@ -1,0 +1,193 @@
+# EcoVision ML Platform
+
+EcoVision is an end-to-end supervised machine learning platform that integrates three environmental
+ML systems into a single English web application: a **Python 3.11 + FastAPI + Uvicorn** backend
+serving a compiled **React 18 + Vite 5 + TypeScript + Tailwind CSS + Recharts + Framer Motion**
+frontend from one local port (`http://127.0.0.1:8000`).
+
+1. **A1 — Air Pollution Forecasting** (Beijing Multi-Site Air Quality Dataset, UCI 501 — next-hour PM2.5 regression, 6 evaluated ML families + separate Persistence baseline)
+2. **A2 — Forest Cover Classification** (UCI Covertype Dataset, UCI 31 — 7-class classification, 6 evaluated ML families + separate Majority reference baseline)
+3. **A3 — Plant Disease Image Classification** (PlantVillage `raw/color`, 14 crops / 38 classes — classical feature-extraction image classification, 3 evaluated ML families)
+
+> **Release Status (December 15, 2026):**
+> - Clean release exported from integrated source commit `1e34c3cdb07519451c894020c3438028adce4b60`; all 342 original release files were SHA-256 verified before publication documentation changes.
+> - Windows clean-release qualification at initial commit `b866a8f7b996ec7781461b3302f30272b4c22710`: environment 72/72, Python 318 passed / 17 expected raw-data skips, frontend 33/33, integrated verification 18 passed / 1 browser-runtime check not run by the verifier, separate real Chrome Mode A E2E 9 passed / 1 intentional Mode B skip. Experimental Mode B was separately qualified on the engineering candidate (4 passed); it was not rerun on the clean release.
+> - All three approved model artifacts remain unmodified. Experimental uncertainty is disabled by default; production policy activation and internet-facing deployment are not authorized by these tests.
+> - Scope and attribution: [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+---
+
+## Key Features
+
+- **Air Quality Intelligence (`/air-quality`):** 1-hour-ahead PM2.5 forecasting (`µg/m³`) across 12 Beijing sites using **exact 168 consecutive trailing hourly records** (`t-168h..t-1h`, Beijing local time UTC+8). Supports demo replay, opt-in local historical archive browsing (with actual-vs-predicted `Abs Error` held outside model input), target-free CSV/JSON templates, custom CSV/JSON import with strict leakage rejection, and JSON/CSV prediction exports.
+- **Forest Cover Intelligence (`/forest-cover`):** 7-class UCI Covertype classification from 54 cartographic features (10 continuous, 4 wilderness area flags, 40 soil types). Supports curated examples, opt-in local `covtype.data` random/class-filtered browsing (`Split: unknown`), automatic clearing of ground truth on manual edit (`Not Scored`), target-free CSV/JSON templates, automatic `Cover_Type` stripping on custom imports, and JSON/CSV exports.
+- **AI Plant Scanner (`/plant-disease`):** 38-class PlantVillage leaf image classification (`1808-d` classical HOG/color/texture features -> `RandomForestClassifier`). Supports drag-and-drop custom image upload (default tab), opt-in local PlantVillage browsing with paginated server-side JPEG thumbnails (`160 px` LRU cache) and random selection, verified split provenance (`split_manifest.csv`), Scientific Limitations disclosure panel, abstention-safe JSON/CSV exports & local browser history (suppressed predicted class, plant, disease, healthy/diseased status, and `raw_backend_*` fields when abstained), and opt-in experimental uncertainty mode.
+- **Model Analytics (`/performance`):** Leaderboards, validation-vs-test comparisons, sortable metric table across all 15 evaluated ML families (reference baselines kept strictly separate).
+- **Data Explorer (`/datasets`):** Quality reports, exact split counts, lazy-loaded figures, and dataset attribution.
+- **Security & Locality:** Opt-in local dataset endpoints under `/api/v1/local-datasets/*` are strictly restricted to loopback clients (non-loopback `client.host` and `x-forwarded-for` hops return HTTP `403 LOCAL_ACCESS_ONLY`), use SHA-256 allowlisted IDs with symlink/traversal containment, and never leak absolute host paths.
+
+---
+
+## Models & Held-Out Partition Results
+
+All 15 required supervised ML families were trained with validation-based selection and separate reference baselines.
+
+| Project | Dataset & Verified Split Counts | Evaluated Families (15) | Reference Baseline (separate) | Selected Winner (SHA-256 prefix) | Held-Out Partition Metrics |
+|---|---|---|---|---|---|
+| **A1 — Air Pollution** | Beijing Multi-Site Air Quality (`286,840 / 61,449 / 61,711`; `410,000` eligible) | Linear Regression, Ridge, Linear SVR, Decision Tree, **Random Forest**, Hist Gradient Boosting (6) | Persistence (1) | **Random Forest** (`50,036,225` B, `28b84ba9...`) | RMSE `20.1194`, MAE `10.1441`, R² `0.952953` |
+| **A2 — Forest Cover** | UCI Covertype (`406,708 / 87,152 / 87,152`; `581,012` total) | Logistic Regression, Gaussian NB, LinearSVC, Decision Tree, Random Forest, **HistGradientBoosting** (6) | Majority Baseline (1) | **HistGradientBoosting** (`14,088,049` B, `f208b980...`) | Accuracy `0.946909`, Macro-F1 `0.933206` |
+| **A3 — Plant Disease** | PlantVillage `raw/color` (`38,513 / 4,239 / 11,532`; `54,284` eligible) | PCA(256)+LinearSVC, **RandomForestClassifier (1808-d)**, StandardScaler+KNN (3) | None (0) | **RandomForestClassifier** (`90,406,263` B, `fa520eff...`) | Accuracy `0.798647`, Macro-F1 `0.704608` |
+
+---
+
+## Scientific Limitations & Uncertainty Policy
+
+- **`91.78%` Plant Disease Scope Caveat:** On the CP02 PlantVillage validation partition (`n=4,239`) with candidate global threshold `t=0.20`, baseline accuracy is **`80.92%`**. At `t=0.20`, `3,163` samples are accepted (**`74.62%` coverage**) and `1,076` are abstained (**`25.38%` abstention**). The **`91.78%`** accuracy figure (`2,903 / 3,163`, `8.22%` error rate / `260` errors) applies **ONLY** to that `74.62%` accepted subset of the laboratory PlantVillage validation partition — it is **NOT** universal plant disease accuracy, **NOT** guaranteed on accepted samples, and **NOT** field-validated.
+- **No Calibrated Probabilities / No Validated OOD Detection:** Displayed scores are raw Random Forest vote fractions (uncalibrated), not calibrated disease probabilities. Out-of-scope crops, non-leaf images, and real-world cluttered field photographs are **NOT** reliably detected as out-of-distribution.
+- **Preserved Real Misclassification:** Verified PlantVillage fixture `sample_2` (`Tomato___Tomato_Yellow_Leaf_Curl_Virus`, raw score `0.1225`) is a preserved real misclassification and is never overridden.
+- **Abstained Export Guarantee:** When experimental mode abstains, user-facing JSON/CSV exports and local browser history suppress `class_id`, `class_name`, `plant`, `disease`, `is_healthy`, `raw_backend_*`, and `dataset_ground_truth_class` while retaining uncertainty decision metadata, raw numeric score (`confidence_raw`), threshold, `score_status`, and non-diagnostic provenance. The underlying diagnostic REST API response remains unchanged internally.
+- **Default Mode & Authorization:** `ECOVISION_EXPERIMENTAL_IMAGE_UNCERTAINTY_ENABLED` defaults to `false`. Enabling it is strictly for bounded qualification testing; production policy activation is **NOT authorized**.
+- **Historical Evaluation & Provenance Disclosures:** Full limitations for all three models (mirror provenance, prior test exposure, incomplete physical-leaf identity mappings, Beijing UTC+8 168h requirement, no spatial/block generalization on Covertype) are served via `/api/v1/models/{project}/schema` and shown inside the app's **Methodology** and **Supported Plant Scope & Validation Limitations** panels.
+
+---
+
+## Configuration Environment Variables
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `ECOVISION_HOST` | `127.0.0.1` | Bind host for `scripts/run_web.*` |
+| `ECOVISION_PORT` | `8000` | Single-port server port |
+| `ECOVISION_EXPERIMENTAL_IMAGE_UNCERTAINTY_ENABLED` | `false` | Opt-in CP02 experimental `t=0.20` abstention mode (`true`/`false`; malformed values fail closed to `false`). **Production activation NOT authorized.** |
+| `ECOVISION_IMAGE_UNCERTAINTY_POLICY_PATH` | `docs/evidence/A5/CP02/local_qualification/uncertainty_policy_candidate.json` | Optional override for read-only SHA-256-bound CP02 policy candidate |
+| `ECOVISION_ENABLE_LOCAL_DATASET_BROWSER` | `true` | Global kill-switch for loopback-only `/api/v1/local-datasets/*` routes (set `false` to disable all local browsing) |
+| `ECOVISION_LOCAL_PLANT_DATASET_DIR` | *(unset / `None`)* | Path to local PlantVillage `raw/color` directory |
+| `ECOVISION_LOCAL_AIR_QUALITY_DIR` | *(unset / `None`)* | Path to local Beijing Air Quality raw CSV directory |
+| `ECOVISION_LOCAL_FOREST_DATA_PATH` | *(unset / `None`)* | Path to local Covertype `covtype.data` file (or its parent directory) |
+| `ECOVISION_FRONTEND_DIST_DIR` | `frontend/dist` | Override compiled SPA build directory |
+| `ECOVISION_VERIFY_HASHES_ON_STARTUP` | `true` | SHA-256 + byte-size verification of all 3 models on API startup |
+| `ECOVISION_MAX_IMAGE_UPLOAD_BYTES` | `10485760` (10 MiB) | Max image upload size (bounded by inference cap of 64 MiB) |
+| `ECOVISION_MAX_JSON_BODY_BYTES` | `1048576` (1 MiB) | Max JSON request payload size |
+| `ECOVISION_MAX_CONCURRENT_INFERENCES` | `1` | Concurrency semaphore for Joblib model inference |
+| `ECOVISION_INFERENCE_TIMEOUT_SECONDS` | `60.0` | Inference timeout |
+| `ECOVISION_CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Allowed dev-mode CORS origins |
+
+Playwright acceptance env vars (`frontend/e2e/cp04_acceptance.spec.ts`):
+- `PLAYWRIGHT_CHANNEL`: `chrome` or `msedge` (Windows built-in browser; avoids browser downloads)
+- `PLAYWRIGHT_BASE_URL`: default `http://127.0.0.1:8000`
+- `ECOVISION_EXPECT_EXPERIMENTAL_UNCERTAINTY`: `false` (Mode A) or `true` (Mode B)
+- `ECOVISION_REQUIRE_LOCAL_DATASETS`: set `true` to fail if any of the 3 local datasets is unavailable (prevents silent fallback passes)
+- `ECOVISION_REQUIRE_ACCEPTED_SAMPLE`: set `true` in Mode B to require `ECOVISION_ACCEPTED_PLANT_SAMPLE`
+- `ECOVISION_ACCEPTED_PLANT_SAMPLE`: path to a verified PlantVillage image with raw score `>= 0.20`
+
+---
+
+## Fresh-Clone Setup, Dataset Acquisition & Startup
+
+Prerequisites: **Python 3.11.x** and **Node.js 20 LTS+ / npm 10+**. Windows CMD works without PowerShell.
+
+### 1. Windows (CMD) — Automated Setup & Startup
+
+```cmd
+:: One-time setup: creates .venv, installs Python & npm deps, builds frontend\dist, verifies 3 models
+scripts\setup_web.bat
+
+:: Optional: download the 2 SHA-256-pinned PlantVillage fixture images for parity/E2E tests
+.venv\Scripts\python.exe scripts\fetch_verified_image_samples.py
+
+:: Launch single-port production server (default: experimental uncertainty DISABLED)
+scripts\run_web.bat
+```
+
+Open `http://127.0.0.1:8000/` (API docs: `http://127.0.0.1:8000/docs`).
+
+### 2. Manual Setup (Windows CMD or Linux/macOS)
+
+```cmd
+:: Windows CMD (replace .venv\Scripts\ with .venv/bin/ on Linux/macOS)
+py -3.11 -m venv .venv
+.venv\Scripts\python.exe -m pip install --upgrade pip
+.venv\Scripts\python.exe -m pip install -r requirements.txt -c constraints.txt
+cd frontend
+npm ci
+npm run build
+cd ..
+```
+
+Linux/macOS launchers: `./scripts/setup_web.sh` and `./scripts/run_web.sh`.
+
+### 3. Optional Full Dataset Acquisition & Verification
+
+Raw datasets are gitignored and never redistributed in Git.
+
+```cmd
+.venv\Scripts\python.exe scripts\download_air_quality.py
+.venv\Scripts\python.exe scripts\download_forest_cover.py
+.venv\Scripts\python.exe scripts\download_plant_disease.py
+```
+
+`scripts/download_forest_cover.py` supports both internal (`data/forest_cover`) and external `--data-dir <PATH>` directories, stores portable relative paths (`repo_root` or `data_dir` scope) with zero host absolute paths in `manifest.json`, and reuses existing verified `covtype.data` files without redownloading.
+
+To enable all 3 local dataset browsers at startup (Windows CMD example):
+
+```cmd
+set ECOVISION_ENABLE_LOCAL_DATASET_BROWSER=true
+set ECOVISION_LOCAL_PLANT_DATASET_DIR=<PATH_TO_PLANTVILLAGE_RAW_COLOR>
+set ECOVISION_LOCAL_AIR_QUALITY_DIR=<PATH_TO_AIR_QUALITY_RAW>
+set ECOVISION_LOCAL_FOREST_DATA_PATH=<PATH_TO_COVERTYPE_DATA>
+set ECOVISION_EXPERIMENTAL_IMAGE_UNCERTAINTY_ENABLED=false
+scripts\run_web.bat
+```
+
+---
+
+## Automated Testing & Verification
+
+```cmd
+:: Python environment, model integrity & full pytest suite
+.venv\Scripts\python.exe -m pip check
+.venv\Scripts\python.exe scripts\check_environment.py
+.venv\Scripts\python.exe -m pytest -ra
+.venv\Scripts\python.exe scripts\verify_system.py --require-images
+
+:: Frontend checks
+cd frontend
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npm run test:e2e:list
+```
+
+*(Expected skips when raw datasets are not inside `data/`: 17 raw-data pytest checks — 8 Covertype + 9 Beijing Air Quality.)*
+
+### Real-Browser Playwright Acceptance (Run on Windows CMD)
+
+See `docs/evidence/A5/A5_2/WINDOWS_REMAINING_ACCEPTANCE.md` for the Mode A and Mode B commands.
+
+- **Mode A** (`ECOVISION_EXPERIMENTAL_IMAGE_UNCERTAINTY_ENABLED=false`, `ECOVISION_REQUIRE_LOCAL_DATASETS=true`): runs `npm run test:e2e` across both `ecovision.spec.ts` (6 tests) and `cp04_acceptance.spec.ts` (3 active + 1 Mode B skip).
+- **Mode B** (`ECOVISION_EXPERIMENTAL_IMAGE_UNCERTAINTY_ENABLED=true`, `ECOVISION_EXPECT_EXPERIMENTAL_UNCERTAINTY=true`, `ECOVISION_REQUIRE_LOCAL_DATASETS=true`, `ECOVISION_REQUIRE_ACCEPTED_SAMPLE=true`, `ECOVISION_ACCEPTED_PLANT_SAMPLE=<PATH>`): runs `npx playwright test e2e/cp04_acceptance.spec.ts` (4 active, 0 skipped). Return the server to Mode A afterwards.
+
+---
+
+## Dataset Citations, Attribution & Redistribution
+
+No raw datasets are committed to or redistributed by this repository. See `data/DATA_SOURCES.md` and `docs/evidence/A5/A5_2/LICENSING_AND_REDISTRIBUTION.md` for full details.
+
+| Project | Dataset | Source / DOI | Declared License | Raw Payload in Git? |
+|---|---|---|---|---|
+| **A1** | Beijing Multi-Site Air-Quality Data (UCI ID 501) — S. Chen (2019); Zhang et al. (2017), *Proc. R. Soc. A* 473(2205) | https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data · DOI `10.24432/C5RK5G` | **CC BY 4.0** | No |
+| **A2** | Covertype (UCI ID 31) | https://archive.ics.uci.edu/dataset/31/covertype · DOI `10.24432/C50K5N` | **CC BY 4.0** | No |
+| **A3** | PlantVillage (`raw/color`) — Mohanty, Hughes & Salathé (2016), *Front. Plant Sci.* 7:1419 | https://huggingface.co/datasets/mohanty/PlantVillage · DOI `10.3389/fpls.2016.01419` | **CC BY-SA 3.0** (declared on HF dataset card; no `LICENSE` file in GitHub author repo) | No |
+
+- **License and redistribution:** Original independent software is licensed under the scoped MIT grant. PlantVillage-derived models and materials use CC BY-SA 3.0, consistent with the original dataset release statement; UCI dataset-derived artifacts carry CC BY 4.0 attribution. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for scope, source citations and modifications.
+- **Known dependency advisories:** `npm audit --omit=dev` (2026-12-15) reports 2 transitive advisories (`react-router` high, `react-router-dom` moderate) whose automatic fix requires a breaking upgrade to `react-router-dom@7.18.7`. EcoVision uses client-side static routing only (no SSR/action endpoints); evaluate before any non-local deployment.
+
+---
+
+## Documentation & Evidence
+
+- `docs/PROJECT_REQUIREMENTS.md` · `docs/ENGINEERING_PLAN.md` · `docs/INTERFACE_CONTRACT.md` · `docs/ACCEPTANCE_CRITERIA.md`
+- `docs/WEB_ARCHITECTURE.md` · `docs/API_CONTRACT.md` · `docs/ENVIRONMENT.md`
+- `docs/evidence/A0/` .. `docs/evidence/A4/` — foundation, ML, web app, and UX evidence (includes runtime-referenced `A4/CP01/direct_inference_parity.json`)
+- `docs/evidence/A5/CP02/local_qualification/` — SHA-256-bound uncertainty qualification evidence
+- `docs/evidence/A5/A5_2/` — historical Windows acceptance runbook and licensing review; current licensing scope is in `THIRD_PARTY_NOTICES.md`. The full engineering archive and original release manifest remain preserved in the development repository.

@@ -1,0 +1,61 @@
+......................ssssss.......................................ss... [ 25%]
+........................................................................ [ 51%]
+............F................ssss.........ss............................ [ 76%]
+...s.s.............s.............................................        [100%]
+=================================== FAILURES ===================================
+________ test_qualification_preparation_and_execution_input_fail_closed ________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_qualification_preparation0')
+
+    def test_qualification_preparation_and_execution_input_fail_closed(tmp_path):
+        import shutil
+        import nbformat
+        from src.images.local_qualification import make_execution_input, verify_preparation
+        root=Path(__file__).resolve().parents[2]
+        work=tmp_path/'work'; (work/'preparation').mkdir(parents=True)
+        shutil.copy2(root/'results/images/r2_preparation/grouping_policy.json',work/'preparation/grouping_policy.json')
+        verify_preparation(root,work)
+        policy_path=work/'preparation/grouping_policy.json'
+        policy=json.loads(policy_path.read_text());policy['split_assignment_sha256']='wrong';policy_path.write_text(json.dumps(policy))
+        with pytest.raises(ValueError,match='split_assignment_sha256'): verify_preparation(root,work)
+>       dest=tmp_path/'authorized.ipynb';make_execution_input(root,dest)
+
+tests/images/test_r2_portability.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/home/user/EcoVision-ML-Platform-Dev')
+destination = PosixPath('/tmp/pytest-of-user/pytest-2/test_qualification_preparation0/authorized.ipynb')
+
+    def make_execution_input(root: Path, destination: Path):
+        """Before execution only, replace the source notebook's honest lifecycle marker.
+    
+        The executable code and all outputs remain unmodified. The prepared input is
+        retained beside the real executed notebook so this transformation is auditable.
+        """
+        import nbformat
+        nb=nbformat.read(root/'notebooks/03_plant_disease_classification.ipynb',as_version=4)
+        old='**Status: production execution pending central authorization.** No fabricated results: this R2 candidate has not been executed on the production data.'
+        new='**Status: authorized local execution.** This notebook records the actual local run; results require central review.'
+>       if old not in nb.cells[0].source: raise ValueError('Expected source notebook lifecycle marker not found')
+E       ValueError: Expected source notebook lifecycle marker not found
+
+src/images/local_qualification.py:80: ValueError
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/starlette/testclient.py:40
+  /home/user/EcoVision-ML-Platform-Dev/.venv/lib/python3.11/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+tests/images/test_r2_portability.py::test_synthetic_sequential_workflow_captures_winner_before_parity
+tests/images/test_r2_portability.py::test_synthetic_sequential_workflow_captures_winner_before_parity
+tests/images/test_r2_portability.py::test_synthetic_sequential_workflow_captures_winner_before_parity
+  /home/user/EcoVision-ML-Platform-Dev/.venv/lib/python3.11/site-packages/sklearn/metrics/_classification.py:409: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+    warnings.warn(
+
+tests/regression/test_leakage_guards.py::test_one_hot_encoder_ignores_unseen_categories_in_validation
+  /home/user/EcoVision-ML-Platform-Dev/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:242: UserWarning: Found unknown categories in columns [0] during transform. These unknown categories will be encoded as all zeros
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/images/test_r2_portability.py::test_qualification_preparation_and_execution_input_fail_closed
+1 failed, 263 passed, 17 skipped, 5 warnings in 32.63s

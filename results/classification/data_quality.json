@@ -1,0 +1,260 @@
+{
+  "project": "classification",
+  "dataset_name": "UCI Covertype (Forest Cover Type)",
+  "source_url": "https://archive.ics.uci.edu/dataset/31/covertype",
+  "record_count_before": 581012,
+  "record_count_after": 581012,
+  "missing_values_before": 0,
+  "missing_values_after": 0,
+  "duplicate_count_before": 0,
+  "duplicate_count_after": 0,
+  "duplicate_feature_groups": 0,
+  "conflicting_label_groups": 0,
+  "excluded_records": 0,
+  "steps": [
+    {
+      "step": "load_verified_raw",
+      "decision": "Load verified payload (581,012 x 55); no rows removed.",
+      "records_before": 581012,
+      "records_after": 581012
+    },
+    {
+      "step": "missing_values_check",
+      "decision": "No missing values found; no imputation performed (inventing values is prohibited).",
+      "missing_before": 0,
+      "missing_after": 0
+    },
+    {
+      "step": "duplicate_feature_rows_check",
+      "decision": "0 rows involved in exact feature duplicates (0 groups, 0 with conflicting labels). No deduplication required; partitioning still uses group-aware assignment so identical vectors can never cross evaluation partitions.",
+      "duplicate_rows_before": 0,
+      "duplicate_rows_after": 0
+    },
+    {
+      "step": "indicator_group_validation",
+      "decision": "Wilderness (4) and soil (40) one-hot groups validated: every row has exactly one active column per group; values are strictly binary. Groups kept as-is (already correctly encoded)."
+    },
+    {
+      "step": "unusual_values_review",
+      "decision": "All continuous values fall within physically plausible ranges documented by UCI; no removals (unusual values are legitimate observations, e.g. zero hydrology distance)."
+    }
+  ],
+  "continuous_feature_stats": {
+    "Elevation": {
+      "min": 1859.0,
+      "max": 3858.0,
+      "mean": 2959.365300544567,
+      "std": 279.98449330479303,
+      "zeros": 0
+    },
+    "Aspect": {
+      "min": 0.0,
+      "max": 360.0,
+      "mean": 155.65680743254873,
+      "std": 111.91362469395143,
+      "zeros": 4914
+    },
+    "Slope": {
+      "min": 0.0,
+      "max": 66.0,
+      "mean": 14.103703537964792,
+      "std": 7.488235370340397,
+      "zeros": 656
+    },
+    "Horizontal_Distance_To_Hydrology": {
+      "min": 0.0,
+      "max": 1397.0,
+      "mean": 269.42821662891646,
+      "std": 212.54917268195098,
+      "zeros": 24603
+    },
+    "Vertical_Distance_To_Hydrology": {
+      "min": -173.0,
+      "max": 601.0,
+      "mean": 46.418855376481034,
+      "std": 58.29518145988836,
+      "zeros": 38665
+    },
+    "Horizontal_Distance_To_Roadways": {
+      "min": 0.0,
+      "max": 7117.0,
+      "mean": 2350.1466114297123,
+      "std": 1559.2535280530851,
+      "zeros": 124
+    },
+    "Hillshade_9am": {
+      "min": 0.0,
+      "max": 254.0,
+      "mean": 212.14604861861716,
+      "std": 26.769865767977976,
+      "zeros": 13
+    },
+    "Hillshade_Noon": {
+      "min": 0.0,
+      "max": 254.0,
+      "mean": 223.31871630878535,
+      "std": 19.768680141362314,
+      "zeros": 5
+    },
+    "Hillshade_3pm": {
+      "min": 0.0,
+      "max": 254.0,
+      "mean": 142.52826275533036,
+      "std": 38.27449629358343,
+      "zeros": 1338
+    },
+    "Horizontal_Distance_To_Fire_Points": {
+      "min": 0.0,
+      "max": 7173.0,
+      "mean": 1980.2912263430014,
+      "std": 1324.1940702203592,
+      "zeros": 51
+    }
+  },
+  "feature_scale_spread": {
+    "max_std": 1559.2535280530851,
+    "min_std": 7.488235370340397,
+    "note": "Continuous features are on very different scales (e.g. Roadways std ~1559 vs Hillshade_Noon std ~20); scaling is required for distance/gradient-based models."
+  },
+  "indicator_groups": {
+    "wilderness_area": {
+      "columns": 4,
+      "binary_values_only": true,
+      "rows_with_exactly_one_active": 581012,
+      "rows_with_zero_active": 0,
+      "rows_with_multiple_active": 0,
+      "column_sums": {
+        "Wilderness_Area_1": 260796,
+        "Wilderness_Area_2": 29884,
+        "Wilderness_Area_3": 253364,
+        "Wilderness_Area_4": 36968
+      }
+    },
+    "soil_type": {
+      "columns": 40,
+      "binary_values_only": true,
+      "rows_with_exactly_one_active": 581012,
+      "rows_with_zero_active": 0,
+      "rows_with_multiple_active": 0,
+      "unused_columns": [],
+      "column_sums": {
+        "Soil_Type_1": 3031,
+        "Soil_Type_2": 7525,
+        "Soil_Type_3": 4823,
+        "Soil_Type_4": 12396,
+        "Soil_Type_5": 1597,
+        "Soil_Type_6": 6575,
+        "Soil_Type_7": 105,
+        "Soil_Type_8": 179,
+        "Soil_Type_9": 1147,
+        "Soil_Type_10": 32634,
+        "Soil_Type_11": 12410,
+        "Soil_Type_12": 29971,
+        "Soil_Type_13": 17431,
+        "Soil_Type_14": 599,
+        "Soil_Type_15": 3,
+        "Soil_Type_16": 2845,
+        "Soil_Type_17": 3422,
+        "Soil_Type_18": 1899,
+        "Soil_Type_19": 4021,
+        "Soil_Type_20": 9259,
+        "Soil_Type_21": 838,
+        "Soil_Type_22": 33373,
+        "Soil_Type_23": 57752,
+        "Soil_Type_24": 21278,
+        "Soil_Type_25": 474,
+        "Soil_Type_26": 2589,
+        "Soil_Type_27": 1086,
+        "Soil_Type_28": 946,
+        "Soil_Type_29": 115247,
+        "Soil_Type_30": 30170,
+        "Soil_Type_31": 25666,
+        "Soil_Type_32": 52519,
+        "Soil_Type_33": 45154,
+        "Soil_Type_34": 1611,
+        "Soil_Type_35": 1891,
+        "Soil_Type_36": 119,
+        "Soil_Type_37": 298,
+        "Soil_Type_38": 15573,
+        "Soil_Type_39": 13806,
+        "Soil_Type_40": 8750
+      }
+    }
+  },
+  "class_distribution": {
+    "1": {
+      "count": 211840,
+      "fraction": 0.36460520608868663
+    },
+    "2": {
+      "count": 283301,
+      "fraction": 0.48759922342395684
+    },
+    "3": {
+      "count": 35754,
+      "fraction": 0.06153745533655071
+    },
+    "4": {
+      "count": 2747,
+      "fraction": 0.004727957426008413
+    },
+    "5": {
+      "count": 9493,
+      "fraction": 0.016338733107061472
+    },
+    "6": {
+      "count": 17367,
+      "fraction": 0.02989094889606411
+    },
+    "7": {
+      "count": 20510,
+      "fraction": 0.03530047572167184
+    }
+  },
+  "class_imbalance": {
+    "majority_fraction": 0.48759922342395684,
+    "minority_fraction": 0.004727957426008413,
+    "imbalance_ratio_majority_to_minority": 103.13105205678923
+  },
+  "high_correlations_abs_ge_0_5": [
+    {
+      "left": "Hillshade_9am",
+      "right": "Hillshade_3pm",
+      "pearson_r": -0.7803
+    },
+    {
+      "left": "Aspect",
+      "right": "Hillshade_3pm",
+      "pearson_r": 0.6469
+    },
+    {
+      "left": "Horizontal_Distance_To_Hydrology",
+      "right": "Vertical_Distance_To_Hydrology",
+      "pearson_r": 0.6062
+    },
+    {
+      "left": "Hillshade_Noon",
+      "right": "Hillshade_3pm",
+      "pearson_r": 0.5943
+    },
+    {
+      "left": "Aspect",
+      "right": "Hillshade_9am",
+      "pearson_r": -0.5793
+    },
+    {
+      "left": "Slope",
+      "right": "Hillshade_Noon",
+      "pearson_r": -0.5269
+    }
+  ],
+  "constant_features": [],
+  "cleaning_decisions": [
+    "Load verified payload (581,012 x 55); no rows removed.",
+    "No missing values found; no imputation performed (inventing values is prohibited).",
+    "0 rows involved in exact feature duplicates (0 groups, 0 with conflicting labels). No deduplication required; partitioning still uses group-aware assignment so identical vectors can never cross evaluation partitions.",
+    "Wilderness (4) and soil (40) one-hot groups validated: every row has exactly one active column per group; values are strictly binary. Groups kept as-is (already correctly encoded).",
+    "All continuous values fall within physically plausible ranges documented by UCI; no removals (unusual values are legitimate observations, e.g. zero hydrology distance)."
+  ],
+  "notes": "Computed from the actual verified payload. No values were invented, no rows dropped, no unusual values removed without justification."
+}

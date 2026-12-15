@@ -1,0 +1,7 @@
+=== FRESH VENV (requirements.txt + constraints.txt) ===
+python=Python 3.11.2
+pip=pip 26.3.1 from /tmp/ev_fresh_venv/lib/python3.11/site-packages/pip (python 3.11)
+
+=== PIP CHECK ===
+No broken requirements found.
+PIP_CHECK_EXIT=0

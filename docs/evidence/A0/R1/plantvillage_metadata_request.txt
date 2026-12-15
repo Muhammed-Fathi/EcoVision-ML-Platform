@@ -1,0 +1,13 @@
+=== PlantVillage lightweight metadata request ===
+Timestamp (UTC): 2026-12-14 12:30:20 UTC
+Target: https://huggingface.co/api/datasets/mohanty/PlantVillage
+Sandbox allowed hosts: github.com, codeload.github.com, api.github.com, registry.npmjs.org, pypi.org, files.pythonhosted.org
+huggingface.co is NOT in the sandbox allowlist.
+
+--- curl attempt (max-time 15s) ---
+curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to huggingface.co:443 
+
+curl_exit_code=0
+
+RESULT: BLOCKED (network allowlist does not permit huggingface.co in this sandbox).
+No dataset payload was downloaded.

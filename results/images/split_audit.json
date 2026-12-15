@@ -1,0 +1,567 @@
+{
+  "all_r2_test_added_vs_official": 988,
+  "class_coverage": {
+    "test": 38,
+    "train": 38,
+    "tuning": 38,
+    "validation": 38
+  },
+  "counts": {
+    "eligible": 54284,
+    "excluded": 21,
+    "raw": 54305,
+    "test": 11532,
+    "train": 38513,
+    "tuning": 10859,
+    "validation": 4239
+  },
+  "coverage_per_class_and_partition": {
+    "Apple___Apple_scab": {
+      "test": {
+        "verified_leaf_map": 110
+      },
+      "train": {
+        "verified_leaf_map": 479
+      },
+      "validation": {
+        "verified_leaf_map": 41
+      }
+    },
+    "Apple___Black_rot": {
+      "test": {
+        "verified_alias_apple_frogeye_spot": 85
+      },
+      "train": {
+        "verified_alias_apple_frogeye_spot": 471
+      },
+      "validation": {
+        "verified_alias_apple_frogeye_spot": 65
+      }
+    },
+    "Apple___Cedar_apple_rust": {
+      "test": {
+        "verified_leaf_map": 60
+      },
+      "train": {
+        "verified_leaf_map": 191
+      },
+      "validation": {
+        "verified_leaf_map": 24
+      }
+    },
+    "Apple___healthy": {
+      "test": {
+        "verified_leaf_map": 266
+      },
+      "train": {
+        "verified_leaf_map": 1232
+      },
+      "validation": {
+        "verified_leaf_map": 140
+      }
+    },
+    "Blueberry___healthy": {
+      "test": {
+        "verified_leaf_map": 229
+      },
+      "train": {
+        "verified_leaf_map": 1142
+      },
+      "validation": {
+        "verified_leaf_map": 131
+      }
+    },
+    "Cherry_(including_sour)___Powdery_mildew": {
+      "test": {
+        "verified_leaf_map": 228
+      },
+      "train": {
+        "verified_leaf_map": 778
+      },
+      "validation": {
+        "verified_leaf_map": 46
+      }
+    },
+    "Cherry_(including_sour)___healthy": {
+      "test": {
+        "verified_leaf_map": 202
+      },
+      "train": {
+        "verified_leaf_map": 577
+      },
+      "validation": {
+        "verified_leaf_map": 75
+      }
+    },
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+      "test": {
+        "derived_filename_key": 135
+      },
+      "train": {
+        "derived_filename_key": 344
+      },
+      "validation": {
+        "derived_filename_key": 34
+      }
+    },
+    "Corn_(maize)___Common_rust_": {
+      "test": {
+        "derived_filename_key": 233
+      },
+      "train": {
+        "derived_filename_key": 857
+      },
+      "validation": {
+        "derived_filename_key": 102
+      }
+    },
+    "Corn_(maize)___Northern_Leaf_Blight": {
+      "test": {
+        "derived_filename_key": 251
+      },
+      "train": {
+        "derived_filename_key": 658
+      },
+      "validation": {
+        "derived_filename_key": 76
+      }
+    },
+    "Corn_(maize)___healthy": {
+      "test": {
+        "derived_filename_key": 428
+      },
+      "train": {
+        "derived_filename_key": 669
+      },
+      "validation": {
+        "derived_filename_key": 65
+      }
+    },
+    "Grape___Black_rot": {
+      "test": {
+        "verified_leaf_map": 220
+      },
+      "train": {
+        "verified_leaf_map": 864
+      },
+      "validation": {
+        "verified_leaf_map": 96
+      }
+    },
+    "Grape___Esca_(Black_Measles)": {
+      "test": {
+        "verified_leaf_map": 232
+      },
+      "train": {
+        "verified_leaf_map": 1031
+      },
+      "validation": {
+        "verified_leaf_map": 120
+      }
+    },
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+      "test": {
+        "verified_leaf_map": 220
+      },
+      "train": {
+        "verified_leaf_map": 764
+      },
+      "validation": {
+        "verified_leaf_map": 92
+      }
+    },
+    "Grape___healthy": {
+      "test": {
+        "derived_filename_key": 79
+      },
+      "train": {
+        "derived_filename_key": 313
+      },
+      "validation": {
+        "derived_filename_key": 31
+      }
+    },
+    "Orange___Haunglongbing_(Citrus_greening)": {
+      "test": {
+        "verified_leaf_map": 1166
+      },
+      "train": {
+        "verified_leaf_map": 3936
+      },
+      "validation": {
+        "verified_leaf_map": 405
+      }
+    },
+    "Peach___Bacterial_spot": {
+      "test": {
+        "verified_leaf_map": 440
+      },
+      "train": {
+        "verified_leaf_map": 1688
+      },
+      "validation": {
+        "verified_leaf_map": 169
+      }
+    },
+    "Peach___healthy": {
+      "test": {
+        "verified_leaf_map": 21
+      },
+      "train": {
+        "verified_leaf_map": 312
+      },
+      "validation": {
+        "verified_leaf_map": 27
+      }
+    },
+    "Pepper,_bell___Bacterial_spot": {
+      "test": {
+        "verified_leaf_map": 129
+      },
+      "train": {
+        "verified_leaf_map": 768
+      },
+      "validation": {
+        "verified_leaf_map": 100
+      }
+    },
+    "Pepper,_bell___healthy": {
+      "test": {
+        "derived_filename_key": 1,
+        "verified_leaf_map": 302
+      },
+      "train": {
+        "derived_filename_key": 1,
+        "verified_leaf_map": 1050
+      },
+      "validation": {
+        "verified_leaf_map": 124
+      }
+    },
+    "Potato___Early_blight": {
+      "test": {
+        "verified_leaf_map": 224
+      },
+      "train": {
+        "verified_leaf_map": 696
+      },
+      "validation": {
+        "verified_leaf_map": 80
+      }
+    },
+    "Potato___Late_blight": {
+      "test": {
+        "verified_leaf_map": 204
+      },
+      "train": {
+        "verified_leaf_map": 716
+      },
+      "validation": {
+        "verified_leaf_map": 80
+      }
+    },
+    "Potato___healthy": {
+      "test": {
+        "verified_leaf_map": 16
+      },
+      "train": {
+        "verified_leaf_map": 124
+      },
+      "validation": {
+        "verified_leaf_map": 12
+      }
+    },
+    "Raspberry___healthy": {
+      "test": {
+        "verified_leaf_map": 180
+      },
+      "train": {
+        "verified_leaf_map": 183
+      },
+      "validation": {
+        "verified_leaf_map": 8
+      }
+    },
+    "Soybean___healthy": {
+      "test": {
+        "verified_leaf_map": 899
+      },
+      "train": {
+        "verified_leaf_map": 3752
+      },
+      "validation": {
+        "verified_leaf_map": 439
+      }
+    },
+    "Squash___Powdery_mildew": {
+      "test": {
+        "derived_filename_key": 383
+      },
+      "train": {
+        "derived_filename_key": 1302
+      },
+      "validation": {
+        "derived_filename_key": 150
+      }
+    },
+    "Strawberry___Leaf_scorch": {
+      "test": {
+        "derived_filename_key": 70,
+        "verified_leaf_map": 123
+      },
+      "train": {
+        "derived_filename_key": 237,
+        "verified_leaf_map": 582
+      },
+      "validation": {
+        "derived_filename_key": 26,
+        "verified_leaf_map": 71
+      }
+    },
+    "Strawberry___healthy": {
+      "test": {
+        "verified_leaf_map": 100
+      },
+      "train": {
+        "verified_leaf_map": 316
+      },
+      "validation": {
+        "verified_leaf_map": 40
+      }
+    },
+    "Tomato___Bacterial_spot": {
+      "test": {
+        "verified_leaf_map": 463
+      },
+      "train": {
+        "verified_leaf_map": 1500
+      },
+      "validation": {
+        "verified_leaf_map": 164
+      }
+    },
+    "Tomato___Early_blight": {
+      "test": {
+        "verified_leaf_map": 184
+      },
+      "train": {
+        "derived_filename_key": 1,
+        "verified_leaf_map": 743
+      },
+      "validation": {
+        "verified_leaf_map": 72
+      }
+    },
+    "Tomato___Late_blight": {
+      "test": {
+        "conservative_inferred_sequence": 326,
+        "verified_leaf_map": 184
+      },
+      "train": {
+        "conservative_inferred_sequence": 593,
+        "derived_filename_key": 2,
+        "verified_leaf_map": 664
+      },
+      "validation": {
+        "conservative_inferred_sequence": 60,
+        "verified_leaf_map": 72
+      }
+    },
+    "Tomato___Leaf_Mold": {
+      "test": {
+        "verified_leaf_map": 140
+      },
+      "train": {
+        "verified_leaf_map": 720
+      },
+      "validation": {
+        "verified_leaf_map": 92
+      }
+    },
+    "Tomato___Septoria_leaf_spot": {
+      "test": {
+        "derived_filename_key": 140,
+        "verified_leaf_map": 172
+      },
+      "train": {
+        "derived_filename_key": 565,
+        "verified_leaf_map": 740
+      },
+      "validation": {
+        "derived_filename_key": 66,
+        "verified_leaf_map": 88
+      }
+    },
+    "Tomato___Spider_mites Two-spotted_spider_mite": {
+      "test": {
+        "verified_leaf_map": 340
+      },
+      "train": {
+        "verified_leaf_map": 1212
+      },
+      "validation": {
+        "verified_leaf_map": 124
+      }
+    },
+    "Tomato___Target_Spot": {
+      "test": {
+        "verified_alias_target_spot": 748
+      },
+      "train": {
+        "verified_alias_target_spot": 600
+      },
+      "validation": {
+        "verified_alias_target_spot": 56
+      }
+    },
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+      "test": {
+        "derived_filename_key": 547,
+        "verified_leaf_map": 556
+      },
+      "train": {
+        "derived_filename_key": 1870,
+        "verified_leaf_map": 1950
+      },
+      "validation": {
+        "derived_filename_key": 202,
+        "verified_leaf_map": 232
+      }
+    },
+    "Tomato___Tomato_mosaic_virus": {
+      "test": {
+        "derived_filename_key": 78
+      },
+      "train": {
+        "derived_filename_key": 264
+      },
+      "validation": {
+        "derived_filename_key": 31
+      }
+    },
+    "Tomato___healthy": {
+      "test": {
+        "conservative_inferred_sequence": 193,
+        "derived_filename_key": 1,
+        "verified_leaf_map": 224
+      },
+      "train": {
+        "conservative_inferred_sequence": 355,
+        "derived_filename_key": 1,
+        "verified_leaf_map": 700
+      },
+      "validation": {
+        "conservative_inferred_sequence": 36,
+        "verified_leaf_map": 75
+      }
+    }
+  },
+  "cross_class_ambiguous_candidates": [
+    {
+      "counterparts": [
+        {
+          "cv_fold": -1,
+          "path": "Tomato___healthy/1479f22a-c0d6-4dac-a752-578f575f276d___GH_HL Leaf 173.5.JPG",
+          "split": "test"
+        }
+      ],
+      "cv_fold": 1,
+      "path": "Tomato___Late_blight/cb3bd866-dd84-4f7e-9226-b4a2a2c7f2ae___GH_HL Leaf 173.2.JPG",
+      "reason": "Same apparent series/number but conflicting class labels; physical identity not verified, cross-class union is not authorized without further evidence.",
+      "split": "train"
+    },
+    {
+      "counterparts": [
+        {
+          "cv_fold": 2,
+          "path": "Tomato___healthy/883b7c13-7aef-4ae9-bd70-065a16226e9d___GH_HL Leaf 170.1.JPG",
+          "split": "train"
+        }
+      ],
+      "cv_fold": 2,
+      "path": "Tomato___Late_blight/d674cbf6-0cdc-407a-97ea-c3f53f2c51e4___GH_HL Leaf 170.JPG",
+      "reason": "Same apparent series/number but conflicting class labels; physical identity not verified, cross-class union is not authorized without further evidence.",
+      "split": "train"
+    }
+  ],
+  "previous_digest_reconstructed": "fdae0a093938dcc6c0436a7cc20a45a6aeb0e78587aa315c601040308d4670e3",
+  "previous_test_added_vs_official": 864,
+  "previous_test_membership": {
+    "added_vs_r1": 124,
+    "cp03_moved_out": 0,
+    "cp03_retained": 11306,
+    "previous_cp03": 11306,
+    "previous_r1": 11408,
+    "r1_moved_out": 0,
+    "r1_retained": 11408
+  },
+  "r1_new_series_including_doubled_extension": {
+    "any": 236,
+    "cv": 129,
+    "test_vs_other": 98,
+    "train_validation": 33
+  },
+  "r1_reported_235_crossings": {
+    "any": 235,
+    "cv": 129,
+    "test_vs_other": 97,
+    "train_validation": 33
+  },
+  "r1_sequence_crossings": {
+    "any": 236,
+    "cv": 129,
+    "test_vs_other": 98,
+    "train_validation": 33
+  },
+  "r2_sequence_crossings": {},
+  "remaining_unverified_non_singleton_images": 1344,
+  "remaining_unverified_singleton_images": 8869,
+  "repeated_digest": "63878c9fc1f62e5a5f55e531e76140152eeceb009df8b9d1c7216b78c0fd9f87",
+  "sequence_link_counts": {
+    "derived_filename_key": 1577
+  },
+  "source_counts": {
+    "conservative_inferred_sequence": 1563,
+    "derived_filename_key": 10213,
+    "verified_alias_apple_frogeye_spot": 621,
+    "verified_alias_target_spot": 1404,
+    "verified_leaf_map": 40483
+  },
+  "split_digest": "63878c9fc1f62e5a5f55e531e76140152eeceb009df8b9d1c7216b78c0fd9f87",
+  "unaccepted_examples": {
+    "Tomato___Late_blight | gh_hl leaf #.#.jpg": [
+      "Tomato___Late_blight/cb3bd866-dd84-4f7e-9226-b4a2a2c7f2ae___GH_HL Leaf 173.2.JPG"
+    ],
+    "Tomato___Late_blight | gh_hl leaf #.jpg": [
+      "Tomato___Late_blight/d674cbf6-0cdc-407a-97ea-c3f53f2c51e4___GH_HL Leaf 170.JPG"
+    ]
+  },
+  "unaccepted_leaf_filename_patterns": {
+    "Tomato___Late_blight | gh_hl leaf #.#.jpg": 1,
+    "Tomato___Late_blight | gh_hl leaf #.jpg": 1
+  },
+  "unresolved_note": "Two GH_HL leaf-number names are in Tomato late blight while the documented GH_HL rule is scoped to Tomato healthy. Class labels conflict, so no cross-class edge is inferred without further evidence. Other unverified filename keys cannot establish physical independence.",
+  "verification": {
+    "accepted_sequence_crossings": 0,
+    "author_group_crossings": 0,
+    "classes_in_test": 38,
+    "classes_in_train_fit": 38,
+    "classes_in_train_pool": 38,
+    "classes_in_tuning_subset": 38,
+    "classes_in_validation": 38,
+    "cp03_test_moved_out": 0,
+    "exact_duplicate_clusters": 21,
+    "exact_duplicate_excluded_count": 21,
+    "groups_crossing_cv_folds": 0,
+    "groups_crossing_test_train": 0,
+    "groups_crossing_tuning_validation": 0,
+    "groups_crossing_validation_train_fit": 0,
+    "official_test_retained_fraction": 0.999715558926709,
+    "previous_test_moved_out": 0,
+    "previous_test_retained": 11408,
+    "r1_235_sequence_crossings_before": 235,
+    "r1_235_sequence_crossings_remaining": 0,
+    "tuning_groups_outside_train_fit": 0,
+    "verified_alias_crossings": 0
+  }
+}

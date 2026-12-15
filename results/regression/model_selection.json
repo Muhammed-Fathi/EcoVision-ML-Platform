@@ -1,0 +1,61 @@
+{
+  "project": "regression",
+  "selected_model": "random_forest",
+  "selected_model_title": "Random Forest",
+  "selection_metric": "validation RMSE (lower is better)",
+  "validation_metrics": {
+    "linear_regression": {
+      "fit_seconds_full_train": 1.284,
+      "MAE": 10.725201450606088,
+      "MSE": 441.0395090130479,
+      "RMSE": 21.000940669718773,
+      "R2": 0.9340965534513576
+    },
+    "ridge": {
+      "fit_seconds_full_train": 1.021,
+      "MAE": 10.73129714271528,
+      "MSE": 441.35660957475477,
+      "RMSE": 21.008488988376932,
+      "R2": 0.9340491698961615
+    },
+    "linear_svr": {
+      "fit_seconds_full_train": 4.61,
+      "MAE": 10.729090530358024,
+      "MSE": 441.10762874747473,
+      "RMSE": 21.002562432890773,
+      "R2": 0.934086374487376
+    },
+    "decision_tree": {
+      "fit_seconds_full_train": 4.417,
+      "MAE": 10.433488836076847,
+      "MSE": 442.3939991190121,
+      "RMSE": 21.033164267865455,
+      "R2": 0.9338941553340124
+    },
+    "random_forest": {
+      "fit_seconds_full_train": 268.743,
+      "MAE": 9.752103314176422,
+      "MSE": 399.24698085920073,
+      "RMSE": 19.9811656531645,
+      "R2": 0.9403415079033594
+    },
+    "hist_gradient_boosting": {
+      "fit_seconds_full_train": 12.882,
+      "MAE": 9.962066695670062,
+      "MSE": 448.9010948716179,
+      "RMSE": 21.18728616108297,
+      "R2": 0.9329218160574737
+    }
+  },
+  "candidate_validation_rmse": {
+    "linear_regression": 21.000941,
+    "ridge": 21.008489,
+    "linear_svr": 21.002562,
+    "decision_tree": 21.033164,
+    "random_forest": 19.981166,
+    "hist_gradient_boosting": 21.187286
+  },
+  "test_partition_evaluated_at_selection_time": false,
+  "frozen_at_utc": "2026-12-14T18:47:54.984890+00:00",
+  "note": "Model selection is frozen here; the held-out test partition is evaluated only afterwards."
+}

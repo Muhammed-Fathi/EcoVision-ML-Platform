@@ -1,0 +1,105 @@
+CP02 — LEAF-GROUP-AWARE DATA PREPARATION, QUALITY AUDIT, FEATURE EXTRACTION & MODEL BENCHMARK EVIDENCE
+Generated (UTC): 2026-12-14T15:40:36Z
+Repo: https://github.com/Muhammed-Fathi/EcoVision-ML-Platform-Dev.git
+HEAD (parent of this checkpoint commit): 7a87f6263bc32b0643c45916f7d31a331d13d6b6
+Tree: f98a0a9c5bf3987284f58c3c122b609c8111e743
+Branch: arena/0fe305ab-ecovision-ml-platform-dev
+Python: 3.11.2
+Platform: Linux-6.1.158+-x86_64-with-glibc2.36
+
+== Acquired dataset (pinned, CP01) ==
+source_revision           : 7f7ecc7e1eaca78107e3affe7cb5abd9427e139a
+inventory_digest_sha256   : 2ffd30e9502df7518ccf0481c6f6aa82ac8f478a538c8a27e48967abef7300ae
+images / classes / species: 54305 / 38 / 14
+total_bytes               : 850785369
+leaf-map sha256           : 3b4b253683c6911744959a3870a92509b1faa1ee34e9f8585e21d0fe6337a25b keys=40328
+official test mapping rows: 10547 sha256=3a75ebb9a0e8ffb805f10734a45303dc5d5bcef94d949e9243a9af1a426026b2
+
+== New reusable modules (included in this checkpoint) ==
+  src/images/features.py        523 lines
+  src/images/dataset.py         554 lines
+  src/images/quality.py         456 lines
+  src/images/cache.py           104 lines
+  src/images/pipeline.py        129 lines
+  src/images/models.py          251 lines
+  src/images/reports.py         315 lines
+
+== Data quality scan (all 54,305 color images, streamed decode) ==
+total_files=54305 unreadable=0 formats={'JPEG': 54304, 'PNG': 1} modes={'RGB': 54304, 'RGBA': 1} dimensions={'256x256': 54305}
+exact_duplicate_clusters=21 images_involved=42 extra_copies_excluded=21
+near-dup dHash<=6 candidates total=39271 same_class=16425 same_group=996 crossing_official_test=5210
+full-res checked (Hamming<=2)=237 true near-identical (MAE<2)=21
+full-res MAE quantiles (close pairs): {'min': 0.0, 'p25': 20.7636775970459, 'p50': 31.108041763305664, 'p75': 42.038944244384766, 'max': 64.4667739868164}
+full-res MAE quantiles (sampled d=3..6): {'min': 8.370025634765625, 'p25': 25.61843776702881, 'p50': 32.921295166015625, 'p75': 41.40755271911621, 'max': 99.7956314086914}
+conclusion: 21 near-identical pairs (full-resolution MAE < 2.0) were found; they coincide with the exact-duplicate clusters and their extra copies are excluded from all partitions. All other dHash<=6 candidates are distinct photographs (full-resolution MAE well above the near-identical threshold), so no additional near-duplicate exclusions are applied; dHash-only candidates crossing the test boundary are reported as a residual similarity caveat.
+
+== Leaf-group-aware split (src.images.dataset.build_splits, random_state=42) ==
+split_assignment_digest_sha256: 46444eeb69afd6903d175ca74d19c2abe0de789505aa4ec41a1dbebc1efc58d6
+  total_images_on_disk    : 54305
+  excluded_images         : 21
+  eligible_images         : 54284
+  test                    : 11306
+  train_pool              : 42978
+  validation              : 4322
+  train_fit               : 38656
+  tuning_subset           : 10890
+official_test_images=10547 official_test_eligible=10544 retained_fraction=0.999716 added_by_group_completion=762
+group_count=18962 images_by_group_source={'derived_filename_key': 11776, 'verified_alias_apple_frogeye_spot': 621, 'verified_alias_target_spot': 1404, 'verified_leaf_map': 40483}
+groups_by_group_source={'derived_filename_key': 11018, 'verified_alias_apple_frogeye_spot': 71, 'verified_alias_target_spot': 351, 'verified_leaf_map': 7522}
+cv_fold_sizes={'0': 12912, '1': 12907, '2': 12837} tuning_subset_groups=3767
+verification (all must be zero):
+  groups_crossing_test_train                  : 0
+  groups_crossing_validation_train_fit        : 0
+  groups_crossing_cv_folds                    : 0
+  groups_crossing_tuning_validation           : 0
+  tuning_groups_outside_train_fit             : 0
+  exact_duplicate_excluded_count              : 21
+  exact_duplicate_clusters                    : 21
+  classes_in_test                             : 38
+  classes_in_train_pool                       : 38
+  classes_in_validation                       : 38
+  classes_in_train_fit                        : 38
+  classes_in_tuning_subset                    : 38
+  official_test_retained_fraction             : 0.999715558926709
+
+== Feature extraction configuration & cache ==
+feature_extraction=hog_color_texture version=v1 dim=1808 image_size=[64, 64] config_sha256=395274c56cadd26f2535297c7ae7af870c1633e6a634757dc9583e66bf198f02
+feature groups: [('hog', 0, 1764), ('hsv_h', 1764, 1776), ('hsv_s', 1776, 1784), ('hsv_v', 1784, 1792), ('lbp', 1792, 1802), ('gray_stats', 1802, 1808)]
+cache npy: data/plant_disease/feature_cache/features_df26e9b15d4e5bd3.npy (392582016 bytes)
+cache binding: {"cache_format_version": "a3-feature-cache-v1", "feature_config_sha256": "395274c56cadd26f2535297c7ae7af870c1633e6a634757dc9583e66bf198f02", "feature_extraction": "hog_color_texture", "feature_extraction_version": "v1", "inventory_digest_sha256": "2ffd30e9502df7518ccf0481c6f6aa82ac8f478a538c8a27e48967abef7300ae", "source_revision": "7f7ecc7e1eaca78107e3affe7cb5abd9427e139a", "split_assignment_sha256": "46444eeb69afd6903d175ca74d19c2abe0de789505aa4ec41a1dbebc1efc58d6"}
+cache meta: rows=None cols=None extraction_seconds=171.7
+cache validity: bound to manifest inventory digest + FeatureConfig digest + split assignment digest; any change invalidates the cache.
+fit preprocessing (StandardScaler, PCA) is fitted inside each sklearn Pipeline on training rows only.
+
+== Bounded model runtime benchmarks (2 vCPU / 3.8 GiB sandbox) ==
+Tuning-subset CV fold 0: train=7,215 rows (cv_fold!=0), validation=3,675 rows (cv_fold=0), 38 classes, 1,808 features.
+All timings measured with .venv/bin/python -u on the cached float32 matrix (n_jobs=2).
+
+LinearSVC (liblinear) feasibility probe:
+  full-dim dual max_iter=300 : fit 755 s -> acc 0.688 / macroF1 0.567 (impractical on 38,656 rows)
+  full-dim dual default     : >600 s without convergence (abandoned)
+  Pipeline StandardScaler->PCA(256, randomized)->LinearSVC(tol=1e-3, max_iter=1000):
+    PCA(256) evr=0.795, PCA fit 2.4 s, LinearSVC fit ~8-9 s per fold-fit, 6-10 iterations
+    C=0.005 balanced: acc 0.679 / macroF1 0.568 ; C=0.01 balanced: 0.675 / 0.566 ; C=0.005 none: 0.673/0.516
+  full train_fit (38,656 rows) scale+PCA256 fit 8 s; LinearSVC(C=0.005, balanced) fit 70 s, 9 iterations; artifact 0.1 MB
+RandomForest:
+  full-dim n=100 depth=None on 7,215 rows: fit 30.5 s acc 0.704 / macroF1 0.540
+  n=50 depth=None: 14.7 s acc 0.682/0.507 size 65.4 MB; depth=18 msl=5: 13.0 s 0.674/0.500 size 21.5 MB; depth=12 msl=5: 11.4 s 0.656/0.426 13.0 MB
+  on full train_fit (38,656 rows): n=100 depth=18 msl=5 fit 182 s (compressed 24.0 MB); n=100 depth=16 msl=10 fit 164 s (compressed 16.4 MB)
+KNeighborsClassifier feasibility benchmark (bounded, full-dim standardized):
+  fit 2.32 s; predict 3,675 rows in 2.3 s (0.63 ms/row); acc 0.589-0.597 / macroF1 0.455-0.460
+  metric=manhattan: predict 3,675 rows in 61.4 s (slow; grid bounded accordingly)
+  PCA128/256 + KNN (euclidean): predict 0.3-0.4 s; acc 0.568-0.597 (not better than full-dim)
+  => KNN is PRACTICAL within sandbox bounds; substitute LogisticRegression NOT requested.
+
+== Determinism / reproducibility ==
+build_splits is deterministic: split_assignment_digest unchanged across repeated builds (verified in tests).
+Feature extraction deterministic: extract_features(path)==extract_features(PIL)==extract_features(ndarray)==extract_features(bytes).
+Tuning/validation configuration: random_state=42, group-safe 3-fold CV on tuning subset only, macro-F1 selection.
+Held-out test (11,306 images) has NOT been used for any selection/tuning; it will be opened once after freezing.
+
+== Tests & environment (this checkpoint) ==
+pip check: No broken requirements found.
+Summary: 58/58 checks passed, 0 failed.
+109 passed in 4.81s
+

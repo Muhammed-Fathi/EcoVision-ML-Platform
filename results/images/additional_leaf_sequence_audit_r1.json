@@ -1,0 +1,298 @@
+{
+  "scope": "Additional explicit series/Leaf N[.photo] names; filename-derived candidates, not verified physical identifiers",
+  "matched_images": 1352,
+  "groups": 1011,
+  "crossings": {
+    "crossing_groups": 235,
+    "images_in_crossing_groups": 529,
+    "test_vs_other": 97,
+    "train_vs_validation": 33,
+    "cv_folds": 129
+  },
+  "examples": [
+    {
+      "sequence": [
+        "Tomato___Late_blight",
+        "ghlb2es",
+        69
+      ],
+      "records": [
+        {
+          "path": "Tomato___Late_blight/014eee0c-8000-4762-b4b8-63ecc2fadc13___GHLB2ES Leaf 69.1.JPG",
+          "split": "train",
+          "cv_fold": 1
+        },
+        {
+          "path": "Tomato___Late_blight/0dc24e61-c636-49e4-9a3d-3aa9a0efb429___GHLB2ES Leaf 69.JPG",
+          "split": "train",
+          "cv_fold": 1
+        },
+        {
+          "path": "Tomato___Late_blight/4648b0c8-1c09-4cb9-b0dc-67515432d802___GHLB2ES Leaf 69.3.JPG",
+          "split": "test",
+          "cv_fold": -1
+        }
+      ]
+    },
+    {
+      "sequence": [
+        "Tomato___Late_blight",
+        "ghlb2",
+        121
+      ],
+      "records": [
+        {
+          "path": "Tomato___Late_blight/01cd2d73-c741-45a5-9610-a2cea2266b80___GHLB2 Leaf 121.JPG",
+          "split": "train",
+          "cv_fold": 2
+        },
+        {
+          "path": "Tomato___Late_blight/1f38b254-2338-4e4a-b772-2a8e60ca8bc0___GHLB2 Leaf 121.3.JPG",
+          "split": "train",
+          "cv_fold": 0
+        },
+        {
+          "path": "Tomato___Late_blight/231be16a-304a-48ce-a243-0b4d95c59681___GHLB2 Leaf 121.2.JPG",
+          "split": "train",
+          "cv_fold": 2
+        },
+        {
+          "path": "Tomato___Late_blight/673d1b55-7e61-4a3c-9d2d-edc4307f7a42___GHLB2 Leaf 121.1.JPG",
+          "split": "train",
+          "cv_fold": 2
+        },
+        {
+          "path": "Tomato___Late_blight/fabaa5c5-3180-49b7-b538-d1a31316afd8___GHLB2 Leaf 121.4.JPG",
+          "split": "train",
+          "cv_fold": 1
+        }
+      ]
+    },
+    {
+      "sequence": [
+        "Tomato___Late_blight",
+        "ghlb2",
+        113
+      ],
+      "records": [
+        {
+          "path": "Tomato___Late_blight/04d8f472-b6ba-4bf7-82eb-a643937af9aa___GHLB2 Leaf 113.3.JPG",
+          "split": "train",
+          "cv_fold": 2
+        },
+        {
+          "path": "Tomato___Late_blight/46ac1a7f-6529-4812-9d11-996a288a907b___GHLB2 Leaf 113.4.JPG",
+          "split": "test",
+          "cv_fold": -1
+        },
+        {
+          "path": "Tomato___Late_blight/a8e0a1e2-02c7-4177-8ee6-e0c80743d6a8___GHLB2 Leaf 113.1.JPG",
+          "split": "train",
+          "cv_fold": 2
+        },
+        {
+          "path": "Tomato___Late_blight/e58ca54a-9a89-4a92-9869-dc3273e769d9___GHLB2 Leaf 113.2.JPG",
+          "split": "train",
+          "cv_fold": 0
+        }
+      ]
+    },
+    {
+      "sequence": [
+        "Tomato___Late_blight",
+        "ghlb2",
+        161
+      ],
+      "records": [
+        {
+          "path": "Tomato___Late_blight/0566e4e3-675b-4289-9e36-ad199448975b___GHLB2 Leaf 161.2.JPG",
+          "split": "train",
+          "cv_fold": 1
+        },
+        {
+          "path": "Tomato___Late_blight/909832a0-b9f8-4624-894f-16b200489acb___GHLB2 Leaf 161.JPG",
+          "split": "train",
+          "cv_fold": 1
+        },
+        {
+          "path": "Tomato___Late_blight/be5c294b-38cc-44b8-b404-ab7d899cb717___GHLB2 Leaf 161.1.JPG",
+          "split": "train",
+          "cv_fold": 2
+        }
+      ]
+    },
+    {
+      "sequence": [
+        "Tomato___Late_blight",
+        "ghlb2",
+        155
+      ],
+      "records": [
+        {
+          "path": "Tomato___Late_blight/05b90bad-941f-499f-a2f6-a88e54c1da85___GHLB2 Leaf 155.2.JPG",
+          "split": "train",
+          "cv_fold": 2
+        },
+        {
+          "path": "Tomato___Late_blight/33e05db1-0a59-49f4-b4e3-52b52ca31a14___GHLB2 Leaf 155.1.JPG",
+          "split": "train",
+          "cv_fold": 1
+        },
+        {
+          "path": "Tomato___Late_blight/90b93808-6b41-4539-9a76-ebe75ba61202___GHLB2 Leaf 155.JPG",
+          "split": "test",
+          "cv_fold": -1
+        }
+      ]
+    },
+    {
+      "sequence": [
+        "Tomato___Late_blight",
+        "ghlb2",
+        131
+      ],
+      "records": [
+        {
+          "path": "Tomato___Late_blight/06a7cfd9-0992-4020-8a11-79249d657c0c___GHLB2 Leaf 131.JPG",
+          "split": "train",
+          "cv_fold": 1
+        },
+        {
+          "path": "Tomato___Late_blight/3fb24ffc-0f4f-4990-99e9-d8170fc9f6cc___GHLB2 Leaf 131.2.JPG",
+          "split": "train",
+          "cv_fold": 2
+        },
+        {
+          "path": "Tomato___Late_blight/c92709f9-fb16-4c49-8651-8081edbc502d___GHLB2 Leaf 131.1.JPG",
+          "split": "train",
+          "cv_fold": 2
+        }
+      ]
+    },
+    {
+      "sequence": [
+        "Tomato___Late_blight",
+        "ghlb2",
+        86
+      ],
+      "records": [
+        {
+          "path": "Tomato___Late_blight/06f654df-cf43-4fd6-b30f-78425136bc35___GHLB2 Leaf 86.2.JPG",
+          "split": "train",
+          "cv_fold": 0
+        },
+        {
+          "path": "Tomato___Late_blight/7ae76b22-7563-4fd9-a859-50b7ad906f64___GHLB2 Leaf 86.1.JPG",
+          "split": "test",
+          "cv_fold": -1
+        }
+      ]
+    },
+    {
+      "sequence": [
+        "Tomato___Late_blight",
+        "ghlb2",
+        64
+      ],
+      "records": [
+        {
+          "path": "Tomato___Late_blight/0736fe9f-bd15-4a85-ab6e-2b570b10f377___GHLB2 Leaf 64.1.JPG",
+          "split": "train",
+          "cv_fold": 1
+        },
+        {
+          "path": "Tomato___Late_blight/a6154a52-2013-4b02-9682-f8c5b0b6c17a___GHLB2 Leaf 64.JPG",
+          "split": "train",
+          "cv_fold": 0
+        }
+      ]
+    },
+    {
+      "sequence": [
+        "Tomato___Late_blight",
+        "ghlb2",
+        101
+      ],
+      "records": [
+        {
+          "path": "Tomato___Late_blight/07c7f8bf-5f9c-4b94-bea8-c549866e206e___GHLB2 Leaf 101.2.JPG",
+          "split": "validation",
+          "cv_fold": -1
+        },
+        {
+          "path": "Tomato___Late_blight/914e1c39-d7e1-4b6e-83be-254ab705746b___GHLB2 Leaf 101.3.JPG",
+          "split": "test",
+          "cv_fold": -1
+        },
+        {
+          "path": "Tomato___Late_blight/b58ed525-764b-471e-adc6-c9986674a812___GHLB2 Leaf 101.1.JPG",
+          "split": "train",
+          "cv_fold": 1
+        }
+      ]
+    },
+    {
+      "sequence": [
+        "Tomato___Late_blight",
+        "ghlb2",
+        152
+      ],
+      "records": [
+        {
+          "path": "Tomato___Late_blight/08816f81-65f4-4372-84e8-d27b67a193d5___GHLB2 Leaf 152.JPG",
+          "split": "train",
+          "cv_fold": 1
+        },
+        {
+          "path": "Tomato___Late_blight/3521d97f-cc36-4581-a2fa-f999f34a6558___GHLB2 Leaf 152.1.JPG",
+          "split": "train",
+          "cv_fold": 0
+        }
+      ]
+    },
+    {
+      "sequence": [
+        "Tomato___Late_blight",
+        "ghlb2",
+        88
+      ],
+      "records": [
+        {
+          "path": "Tomato___Late_blight/0920260a-69be-47bb-bb71-8a2c2cab149b___GHLB2 Leaf 88.1.JPG",
+          "split": "test",
+          "cv_fold": -1
+        },
+        {
+          "path": "Tomato___Late_blight/804a100c-1ef1-4178-9c2f-7468bcb484f3___GHLB2 Leaf 88.JPG",
+          "split": "validation",
+          "cv_fold": -1
+        }
+      ]
+    },
+    {
+      "sequence": [
+        "Tomato___Late_blight",
+        "ghlb2",
+        107
+      ],
+      "records": [
+        {
+          "path": "Tomato___Late_blight/0c9ff8e1-b610-43e3-b914-5e9576dd8083___GHLB2 Leaf 107.1.JPG",
+          "split": "train",
+          "cv_fold": 2
+        },
+        {
+          "path": "Tomato___Late_blight/9309c2d7-07ea-4dfb-a79e-2e9128d38a75___GHLB2 Leaf 107.3.JPG",
+          "split": "train",
+          "cv_fold": 0
+        },
+        {
+          "path": "Tomato___Late_blight/f4aa3db8-2ad1-4abc-bb2e-4b63ed4d966a___GHLB2 Leaf 107.2.JPG",
+          "split": "train",
+          "cv_fold": 0
+        }
+      ]
+    }
+  ],
+  "note": "These are plausible same-leaf sequences; similarity/label inspection needed. Results of the current R1 evaluation are qualified until resolved."
+}

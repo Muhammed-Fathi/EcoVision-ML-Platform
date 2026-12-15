@@ -1,0 +1,119 @@
+{
+  "test_count": 11306,
+  "errors": 2300,
+  "test_metrics": {
+    "accuracy": 0.7965681938793561,
+    "balanced_accuracy": 0.678543357993643,
+    "macro_precision": 0.8007576989669545,
+    "macro_recall": 0.678543357993643,
+    "macro_f1": 0.7042276385731742,
+    "weighted_f1": 0.7786136565040325
+  },
+  "top_confusions": [
+    {
+      "true_class": "Tomato___Target_Spot",
+      "predicted_class": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "count": 117
+    },
+    {
+      "true_class": "Raspberry___healthy",
+      "predicted_class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "count": 81
+    },
+    {
+      "true_class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "predicted_class": "Corn_(maize)___Northern_Leaf_Blight",
+      "count": 78
+    },
+    {
+      "true_class": "Tomato___Bacterial_spot",
+      "predicted_class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "count": 78
+    },
+    {
+      "true_class": "Tomato___Target_Spot",
+      "predicted_class": "Tomato___healthy",
+      "count": 68
+    },
+    {
+      "true_class": "Pepper,_bell___healthy",
+      "predicted_class": "Soybean___healthy",
+      "count": 67
+    },
+    {
+      "true_class": "Tomato___Target_Spot",
+      "predicted_class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "count": 58
+    },
+    {
+      "true_class": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "predicted_class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "count": 49
+    },
+    {
+      "true_class": "Cherry_(including_sour)___healthy",
+      "predicted_class": "Soybean___healthy",
+      "count": 45
+    },
+    {
+      "true_class": "Grape___Black_rot",
+      "predicted_class": "Grape___Esca_(Black_Measles)",
+      "count": 43
+    },
+    {
+      "true_class": "Raspberry___healthy",
+      "predicted_class": "Soybean___healthy",
+      "count": 33
+    },
+    {
+      "true_class": "Tomato___Late_blight",
+      "predicted_class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "count": 33
+    },
+    {
+      "true_class": "Tomato___Target_Spot",
+      "predicted_class": "Soybean___healthy",
+      "count": 30
+    },
+    {
+      "true_class": "Tomato___Early_blight",
+      "predicted_class": "Tomato___Late_blight",
+      "count": 30
+    },
+    {
+      "true_class": "Tomato___Target_Spot",
+      "predicted_class": "Tomato___Bacterial_spot",
+      "count": 29
+    },
+    {
+      "true_class": "Apple___Apple_scab",
+      "predicted_class": "Apple___healthy",
+      "count": 28
+    },
+    {
+      "true_class": "Potato___Late_blight",
+      "predicted_class": "Soybean___healthy",
+      "count": 27
+    },
+    {
+      "true_class": "Apple___healthy",
+      "predicted_class": "Soybean___healthy",
+      "count": 25
+    },
+    {
+      "true_class": "Cherry_(including_sour)___Powdery_mildew",
+      "predicted_class": "Apple___healthy",
+      "count": 25
+    },
+    {
+      "true_class": "Cherry_(including_sour)___Powdery_mildew",
+      "predicted_class": "Orange___Haunglongbing_(Citrus_greening)",
+      "count": 24
+    }
+  ],
+  "limitations": [
+    "Laboratory PlantVillage images do not establish field generalisation.",
+    "Background and acquisition cues may influence predictions.",
+    "Small classes have less stable per-class estimates."
+  ]
+}

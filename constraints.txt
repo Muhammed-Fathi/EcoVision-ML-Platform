@@ -1,0 +1,13 @@
+# EcoVision transitive dependency constraints (A0 R1 correction)
+# ---------------------------------------------------------------
+# datasets==3.1.0 requires huggingface-hub>=0.23.0 with no upper bound.
+# Unconstrained resolution (2026-12) pulled huggingface_hub==2.7.0,
+# which introduced a major-version jump and transitive deps (httpx2,
+# httpcore2, hf-xet) outside the datasets 3.1.0 era. We constrain to a
+# tested 0.x release compatible with datasets 3.1.0 to keep resolution
+# reproducible and the dependency chain minimal.
+huggingface_hub==0.26.2
+
+# FastAPI 0.115.6 declares starlette<0.42.0,>=0.40.0; pin the verified release
+# used by A4-CP01 for reproducible REST API and TestClient behavior.
+starlette==0.41.3

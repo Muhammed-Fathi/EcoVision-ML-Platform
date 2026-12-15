@@ -1,0 +1,407 @@
+{
+  "project": "regression",
+  "task_type": "regression",
+  "model_name": "Random Forest",
+  "model_library": "scikit-learn",
+  "model_class": "sklearn.ensemble._forest.RandomForestRegressor",
+  "artifact_path": "models/regression/best_model.joblib",
+  "artifact_sha256": "28b84ba98069bedff7afc48112ae1762ef94310027d80ce55a3048737518b002",
+  "artifact_size_bytes": 50036225,
+  "training_notebook": "notebooks/01_air_pollution_regression.ipynb",
+  "random_state": 42,
+  "target": "PM2.5 concentration (ug/m^3) at the same station exactly one hour after the forecast issuance timestamp t",
+  "target_definition": {
+    "issuance_timestamp": "t",
+    "label": "PM2.5(station, t + 1 hour)",
+    "horizon_hours": 1,
+    "units": "ug/m^3",
+    "target_timestamp": "target_timestamp = issuance_ts + 1h, maintained explicitly and asserted on every labelled row",
+    "label_missing_policy": "rows without an observed t+1h measurement are excluded; targets are never imputed"
+  },
+  "partition_isolation": {
+    "rule": "a row may belong to a partition only when its target timestamp (issuance_ts + 1h) lies strictly before that partition's declared cutoff; crossing rows are purged, never reassigned",
+    "train_boundary_cutoff": "2015-12-20 08:00:00",
+    "validation_boundary_cutoff": "2016-07-25 07:00:00",
+    "rows_purged_at_train_boundary": 12,
+    "rows_purged_at_validation_boundary": 11,
+    "purged_issuance_hours": {
+      "train": [
+        "2015-12-20 07:00:00"
+      ],
+      "validation": [
+        "2016-07-25 06:00:00"
+      ]
+    },
+    "max_train_target_timestamp": "2015-12-20 07:00:00",
+    "max_validation_target_timestamp": "2016-07-25 06:00:00",
+    "cv_folds": [
+      {
+        "fold": 0,
+        "n_target_time_purged_rows": 12,
+        "max_train_target_timestamp": "2013-11-16 20:00:00",
+        "validation_start": "2013-11-16 21:00:00"
+      },
+      {
+        "fold": 1,
+        "n_target_time_purged_rows": 12,
+        "max_train_target_timestamp": "2014-07-29 11:00:00",
+        "validation_start": "2014-07-29 12:00:00"
+      },
+      {
+        "fold": 2,
+        "n_target_time_purged_rows": 12,
+        "max_train_target_timestamp": "2015-04-09 20:00:00",
+        "validation_start": "2015-04-09 21:00:00"
+      }
+    ],
+    "invariants": {
+      "max_train_target_lt_train_end": true,
+      "max_train_target_lt_min_validation_issuance": true,
+      "max_train_target_lt_min_test_issuance": true,
+      "max_validation_target_lt_validation_end": true,
+      "max_validation_target_lt_min_test_issuance": true,
+      "target_timestamp_equals_issuance_plus_1h": true
+    }
+  },
+  "feature_names": [
+    "pm25_t",
+    "pm10_t",
+    "so2_t",
+    "no2_t",
+    "co_t",
+    "o3_t",
+    "temp_t",
+    "pres_t",
+    "dewp_t",
+    "rain_t",
+    "wspm_t",
+    "hour_sin",
+    "hour_cos",
+    "month_sin",
+    "month_cos",
+    "is_weekend",
+    "pm25_lag1",
+    "pm25_lag2",
+    "pm25_lag3",
+    "pm25_lag6",
+    "pm25_lag12",
+    "pm25_lag24",
+    "pm25_lag48",
+    "pm25_lag72",
+    "pm25_lag168",
+    "pm25_rollmean6",
+    "pm25_rollmean24",
+    "pm25_rollmean168",
+    "pm25_rollstd24",
+    "pm25_rollstd168",
+    "pm25_rollmin24",
+    "pm25_rollmax24",
+    "pm10_lag1",
+    "pm10_rollmean24",
+    "station",
+    "wd",
+    "season"
+  ],
+  "input_schema": {
+    "schema_name": "a1_raw_observation_record_v1",
+    "description": "One raw forecast record for station s issued at time t. It contains the observations available at issuance plus the trailing hourly history needed to reproduce the engineered training features. The model target is the PM2.5 observation for the same station at t + 1 hour.",
+    "fields": {
+      "station": {
+        "type": "string",
+        "required": true,
+        "allowed_values": [
+          "Aotizhongxin",
+          "Changping",
+          "Dingling",
+          "Dongsi",
+          "Guanyuan",
+          "Gucheng",
+          "Huairou",
+          "Nongzhanguan",
+          "Shunyi",
+          "Tiantan",
+          "Wanliu",
+          "Wanshouxigong"
+        ],
+        "description": "Monitoring station identifier (leakage-free categorical feature)."
+      },
+      "timestamp": {
+        "type": "string",
+        "format": "YYYY-MM-DD HH:MM:SS (or ISO-8601)",
+        "required": true,
+        "description": "Forecast issuance timestamp t (Beijing local time, UTC+8)."
+      },
+      "pm25": {
+        "type": "number|null",
+        "unit": "ug/m3",
+        "required": true,
+        "description": "PM2.5 at t (missing observations may be null)."
+      },
+      "pm10": {
+        "type": "number|null",
+        "unit": "ug/m3",
+        "required": true
+      },
+      "so2": {
+        "type": "number|null",
+        "unit": "ug/m3",
+        "required": true
+      },
+      "no2": {
+        "type": "number|null",
+        "unit": "ug/m3",
+        "required": true
+      },
+      "co": {
+        "type": "number|null",
+        "unit": "ug/m3",
+        "required": true
+      },
+      "o3": {
+        "type": "number|null",
+        "unit": "ug/m3",
+        "required": true
+      },
+      "temp": {
+        "type": "number|null",
+        "unit": "degree Celsius",
+        "required": true
+      },
+      "pres": {
+        "type": "number|null",
+        "unit": "hPa",
+        "required": true
+      },
+      "dewp": {
+        "type": "number|null",
+        "unit": "degree Celsius",
+        "required": true
+      },
+      "rain": {
+        "type": "number|null",
+        "unit": "mm",
+        "required": true
+      },
+      "wspm": {
+        "type": "number|null",
+        "unit": "m/s",
+        "required": true
+      },
+      "wd": {
+        "type": "string|null",
+        "required": true,
+        "allowed_values": [
+          "N",
+          "NNE",
+          "NE",
+          "ENE",
+          "E",
+          "ESE",
+          "SE",
+          "SSE",
+          "S",
+          "SSW",
+          "SW",
+          "WSW",
+          "W",
+          "WNW",
+          "NW",
+          "NNW",
+          null
+        ],
+        "description": "Wind direction category at t."
+      },
+      "history": {
+        "type": "list[object]",
+        "required": true,
+        "min_items": 168,
+        "max_items": 168,
+        "description": "Exactly 168 consecutive hourly records strictly before t, oldest first, ending at t - 1h. Each item: {timestamp, pm25, pm10} with null allowed for missing observations. Missing history must never be fabricated by the caller or the service.",
+        "item_fields": {
+          "timestamp": {
+            "type": "string",
+            "format": "YYYY-MM-DD HH:MM:SS"
+          },
+          "pm25": {
+            "type": "number|null",
+            "unit": "ug/m3"
+          },
+          "pm10": {
+            "type": "number|null",
+            "unit": "ug/m3"
+          }
+        }
+      }
+    },
+    "target_definition": "target = PM2.5(station, t + 1 hour), units ug/m3",
+    "engineered_feature_schema": {
+      "location": "metadata.json -> feature_names",
+      "description": "Exact ordered list of engineered features consumed by the saved model pipeline. Produced from this raw record by src/regression/features.build_feature_frame(); never invented."
+    },
+    "example_file": "results/regression/demo_inputs.json",
+    "notes": "This is the RAW user-facing schema. metadata.feature_names is the separate, engineered feature schema consumed by the saved pipeline."
+  },
+  "output_schema": {
+    "project": "regression",
+    "model_name": "Random Forest",
+    "predictions": "list[float] \u2014 one-hour-ahead PM2.5 in ug/m^3, same order as the inputs",
+    "n": "int \u2014 number of input records"
+  },
+  "metrics": {
+    "selection_metric": "validation RMSE",
+    "validation": {
+      "fit_seconds_full_train": 268.743,
+      "MAE": 9.752103314176422,
+      "MSE": 399.24698085920073,
+      "RMSE": 19.9811656531645,
+      "R2": 0.9403415079033594
+    },
+    "test": {
+      "MAE": 10.144122799593944,
+      "MSE": 404.7907135403766,
+      "RMSE": 20.119411361676978,
+      "R2": 0.9529531516123045
+    },
+    "persistence_test_matched": {
+      "MAE": 10.731179986283028,
+      "MSE": 458.1509193637937,
+      "RMSE": 21.404460267986057,
+      "R2": 0.9469301002482713
+    },
+    "matched_test_records": 61238,
+    "all_models_validation": {
+      "linear_regression": {
+        "fit_seconds_full_train": 1.284,
+        "MAE": 10.725201450606088,
+        "MSE": 441.0395090130479,
+        "RMSE": 21.000940669718773,
+        "R2": 0.9340965534513576
+      },
+      "ridge": {
+        "fit_seconds_full_train": 1.021,
+        "MAE": 10.73129714271528,
+        "MSE": 441.35660957475477,
+        "RMSE": 21.008488988376932,
+        "R2": 0.9340491698961615
+      },
+      "linear_svr": {
+        "fit_seconds_full_train": 4.61,
+        "MAE": 10.729090530358024,
+        "MSE": 441.10762874747473,
+        "RMSE": 21.002562432890773,
+        "R2": 0.934086374487376
+      },
+      "decision_tree": {
+        "fit_seconds_full_train": 4.417,
+        "MAE": 10.433488836076847,
+        "MSE": 442.3939991190121,
+        "RMSE": 21.033164267865455,
+        "R2": 0.9338941553340124
+      },
+      "random_forest": {
+        "fit_seconds_full_train": 268.743,
+        "MAE": 9.752103314176422,
+        "MSE": 399.24698085920073,
+        "RMSE": 19.9811656531645,
+        "R2": 0.9403415079033594
+      },
+      "hist_gradient_boosting": {
+        "fit_seconds_full_train": 12.882,
+        "MAE": 9.962066695670062,
+        "MSE": 448.9010948716179,
+        "RMSE": 21.18728616108297,
+        "R2": 0.9329218160574737
+      }
+    },
+    "all_models_test": {
+      "linear_regression": {
+        "MAE": 10.965730103820375,
+        "MSE": 443.94858151750856,
+        "RMSE": 21.070087363784435,
+        "R2": 0.9484020237917258
+      },
+      "ridge": {
+        "MAE": 10.971998797796529,
+        "MSE": 444.22790839411,
+        "RMSE": 21.076714838752977,
+        "R2": 0.9483695589925728
+      },
+      "linear_svr": {
+        "MAE": 10.96890457826683,
+        "MSE": 443.9799559900548,
+        "RMSE": 21.070831877029793,
+        "R2": 0.9483983772899565
+      },
+      "decision_tree": {
+        "MAE": 10.880580019373497,
+        "MSE": 456.0129622252832,
+        "RMSE": 21.354460007812964,
+        "R2": 0.9469998397221214
+      },
+      "random_forest": {
+        "MAE": 10.144122799593944,
+        "MSE": 404.7907135403766,
+        "RMSE": 20.119411361676978,
+        "R2": 0.9529531516123045
+      },
+      "hist_gradient_boosting": {
+        "MAE": 10.270459075130653,
+        "MSE": 431.232176875136,
+        "RMSE": 20.766130522442932,
+        "R2": 0.9498799894199729
+      }
+    },
+    "evaluation_populations": {
+      "full_test": {
+        "n": 61711,
+        "definition": "every eligible row of the held-out test partition",
+        "methods": [
+          "Linear Regression",
+          "Ridge Regression",
+          "Linear SVR",
+          "Decision Tree",
+          "Random Forest",
+          "Hist Gradient Boosting"
+        ],
+        "note": "persistence is undefined here (PM2.5(t) may be missing)"
+      },
+      "matched_test": {
+        "n": 61238,
+        "definition": "test rows where PM2.5(t) is observed, so persistence is defined",
+        "methods": [
+          "Linear Regression",
+          "Ridge Regression",
+          "Linear SVR",
+          "Decision Tree",
+          "Random Forest",
+          "Hist Gradient Boosting",
+          "Persistence (PM2.5 at t carried forward)"
+        ]
+      },
+      "rule": "the two populations are reported and plotted separately and never mixed",
+      "columns": "model_comparison.csv test_* = full, test_matched_* = matched"
+    },
+    "disclosure": "Test metrics from an earlier revision of this notebook were observed before the strict target-time partition rules (C01) were corrected. These figures come from a fixed protocol re-run end to end and must not be presented as a previously unseen, independent external test."
+  },
+  "training_dataset": {
+    "name": "Beijing Multi-Site Air-Quality Data",
+    "source_url": "https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data",
+    "manifest": "data/air_quality/manifest.json",
+    "raw_records": 420768,
+    "eligible_records": 410000,
+    "train_records": 286840,
+    "validation_records": 61449,
+    "test_records": 61711,
+    "acquisition_transport": "verified third-party mirror (approved conditionally at A1-CP01)",
+    "official_archive_byte_identity": "NOT_VERIFIED: no authoritative checksum is published by UCI for this archive, so byte identity with the official asset could not be confirmed. Content identity was instead cross-verified against independent copies (see docs/evidence/A1/).",
+    "license": "CC BY 4.0",
+    "license_source": "https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data",
+    "license_verification": "CONFIRMED BY CENTRAL ENGINEERING REVIEW against the official UCI dataset page https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data (disposition A1-CP04-R1). The official page is unreachable from this sandbox (network restricted), so this session records central's independent confirmation instead of claiming a first-hand fetch; before that confirmation the same statement had been corroborated by multiple independent third-party copies of the dataset documentation.",
+    "dataset_citation": "S. Chen. Beijing Multi-Site Air-Quality Data [Dataset]. UCI Machine Learning Repository, 2019. https://doi.org/10.24432/C5RK5G"
+  },
+  "trained_at": "2026-12-14T18:48:00.543663+00:00",
+  "training_source_revision": "202171f7af48fa2db262b103b079ffec9bf576d6",
+  "artifact_publication_revision": null,
+  "dataset_manifest": "data/air_quality/manifest.json",
+  "notes": "One-hour-ahead PM2.5 regression for 12 Beijing stations. Features are causal (current observations + trailing history only); preprocessing is fitted inside the pipeline on training data only; splits are global and chronological with timestamp-aware CV inside the training partition. The test partition was evaluated only after model selection was frozen. Official UCI archive byte identity is NOT verified (network-restricted acquisition, checksum-verified mirror). Persistence is reported as a reference baseline and is not one of the six algorithms. Partition boundaries are enforced on target time (target_timestamp = issuance_ts + 1h) with explicit purging at both outer boundaries and inside every CV fold. Full-test and matched-test metrics are kept as separate, explicitly labelled populations."
+}

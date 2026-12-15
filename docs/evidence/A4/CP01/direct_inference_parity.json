@@ -1,0 +1,49 @@
+{
+  "regression": {
+    "station": "Aotizhongxin",
+    "timestamp": "2015-06-01 12:00:00",
+    "direct_prediction": 127.08629585102739,
+    "api_prediction": 127.08629585102739,
+    "abs_diff": 0.0,
+    "match": true,
+    "direct_elapsed_ms": 1858.13,
+    "api_inference_elapsed_ms": 1704.743,
+    "api_http_elapsed_ms": 1741.88
+  },
+  "classification": {
+    "direct_label": "Aspen",
+    "api_label": "Aspen",
+    "api_class_id": 5,
+    "label_match": true,
+    "max_prob_abs_diff": 0.0,
+    "direct_elapsed_ms": 474.77,
+    "api_inference_elapsed_ms": 401.806,
+    "api_http_elapsed_ms": 432.33
+  },
+  "images_sample_1": {
+    "dataset_relative_path": "Apple___Apple_scab/03eccb1a-0368-4ac7-9f48-7546037b775a___FREC_Scab 3334.JPG",
+    "sha256_verified_against_manifest": "56062f3b489873d48b772df7b6bd893aeaee75db9f73c0cfdcdaed8fa2c28e09",
+    "direct_class_name": "Apple___Apple_scab",
+    "api_class_name": "Apple___Apple_scab",
+    "direct_confidence": 0.14556820512820512,
+    "api_confidence": 0.14556820512820512,
+    "class_match": true,
+    "confidence_abs_diff": 0.0,
+    "direct_elapsed_ms": 3849.92,
+    "api_inference_elapsed_ms": 3342.759,
+    "api_http_elapsed_ms": 3378.04
+  },
+  "images_sample_2": {
+    "dataset_relative_path": "Apple___Apple_scab/0395b847-2c73-4674-826f-33a6afb5b4fe___FREC_Scab 3287.JPG",
+    "sha256_verified_against_manifest": "a671f0e6e8195847c34e26cdde6ae579a04a70d06e804ba0513173dc8f7743b8",
+    "direct_class_name": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "api_class_name": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "direct_confidence": 0.12246415808481054,
+    "api_confidence": 0.12246415808481054,
+    "class_match": true,
+    "confidence_abs_diff": 0.0,
+    "direct_elapsed_ms": 3696.26,
+    "api_inference_elapsed_ms": 3270.713,
+    "api_http_elapsed_ms": 3305.57
+  }
+}

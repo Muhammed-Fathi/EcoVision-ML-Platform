@@ -1,0 +1,45 @@
+=== A0-CP01-R1 ENTRY VERIFICATION ===
+Captured (UTC): 2026-12-14 12:19:25 UTC
+
+--- Identity ---
+pwd=/home/user/EcoVision-ML-Platform-Dev
+remote_fetch=https://github.com/Muhammed-Fathi/EcoVision-ML-Platform-Dev.git
+remote_push=https://github.com/Muhammed-Fathi/EcoVision-ML-Platform-Dev.git
+branch=arena/4d5c304a-ecovision-ml-platform-dev
+head=bad4270f1e000d675e1f953df7bf274354b5e725
+tree=b22daa79559cfdbaf1a98db8e5784a97e091da1d
+parent=4f4469984de97db6e78be642b6a2268d8ee5db14
+
+--- Expected values ---
+expected_branch=arena/4d5c304a-ecovision-ml-platform-dev
+expected_entry_head=bad4270f1e000d675e1f953df7bf274354b5e725
+expected_entry_tree=b22daa79559cfdbaf1a98db8e5784a97e091da1d
+original_base_sha=4f4469984de97db6e78be642b6a2268d8ee5db14
+
+--- Checks ---
+branch_match=YES
+head_match=YES
+tree_match=YES
+base_ancestry=YES
+
+--- Working tree ---
+On branch arena/4d5c304a-ecovision-ml-platform-dev
+Your branch is up to date with 'origin/arena/4d5c304a-ecovision-ml-platform-dev'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	docs/evidence/A0/R1/
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+--- Remote heads ---
+bad4270f1e000d675e1f953df7bf274354b5e725	refs/heads/arena/4d5c304a-ecovision-ml-platform-dev
+4f4469984de97db6e78be642b6a2268d8ee5db14	refs/heads/central/integration
+4f4469984de97db6e78be642b6a2268d8ee5db14	refs/heads/main
+
+--- PR #1 ---
+{"baseRefName":"central/integration","closedAt":null,"headRefName":"arena/4d5c304a-ecovision-ml-platform-dev","headRefOid":"bad4270f1e000d675e1f953df7bf274354b5e725","isDraft":true,"mergeStateStatus":"CLEAN","mergedAt":null,"number":1,"state":"OPEN","title":"A0: establish EcoVision ML platform foundation","url":"https://github.com/Muhammed-Fathi/EcoVision-ML-Platform-Dev/pull/1"}
+
+--- Recent log ---
+bad4270 chore: establish EcoVision ML platform foundation
+4f44699 Initial commit

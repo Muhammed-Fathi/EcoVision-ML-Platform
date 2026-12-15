@@ -1,0 +1,127 @@
+{
+  "generated_at_utc": "2026-12-14T18:50:19.477378+00:00",
+  "source": "results/regression/split_summary.json (written by the executed notebook)",
+  "rule": "a row may belong to a partition only when its target timestamp (issuance_ts + 1h) lies strictly before that partition's declared cutoff; crossing rows are purged, never reassigned",
+  "declared_cutoffs": {
+    "train_end": "2015-12-20 08:00:00",
+    "validation_end": "2016-07-25 07:00:00"
+  },
+  "train_boundary": {
+    "label": "train -> validation",
+    "cutoff": "2015-12-20 08:00:00",
+    "cutoff_field": "declared partition cutoff",
+    "rows_in_partition_before_purge": 286852,
+    "rows_purged": 12,
+    "purged_issuance_hours": [
+      "2015-12-20 07:00:00"
+    ],
+    "purged_target_timestamps": [
+      "2015-12-20 08:00:00"
+    ],
+    "max_target_timestamp_before_purge": "2015-12-20 08:00:00",
+    "max_target_timestamp_kept": "2015-12-20 07:00:00",
+    "last_issuance_kept": "2015-12-20 06:00:00",
+    "first_issuance_in_partition": "2013-03-08 00:00:00",
+    "min_later_partition_issuance_ts": "2015-12-20 08:00:00",
+    "invariant": "max(target_timestamp kept) < cutoff and < min(later partition issuance_ts)"
+  },
+  "validation_boundary": {
+    "label": "validation -> test",
+    "cutoff": "2016-07-25 07:00:00",
+    "cutoff_field": "declared partition cutoff",
+    "rows_in_partition_before_purge": 61460,
+    "rows_purged": 11,
+    "purged_issuance_hours": [
+      "2016-07-25 06:00:00"
+    ],
+    "purged_target_timestamps": [
+      "2016-07-25 07:00:00"
+    ],
+    "max_target_timestamp_before_purge": "2016-07-25 07:00:00",
+    "max_target_timestamp_kept": "2016-07-25 06:00:00",
+    "last_issuance_kept": "2016-07-25 05:00:00",
+    "first_issuance_in_partition": "2015-12-20 08:00:00",
+    "min_later_partition_issuance_ts": "2016-07-25 07:00:00",
+    "invariant": "max(target_timestamp kept) < cutoff and < min(later partition issuance_ts)"
+  },
+  "total_purged_rows": 23,
+  "purged_rows_by_partition": {
+    "train": 12,
+    "validation": 11,
+    "test": 0
+  },
+  "post_condition_checks": {
+    "max_train_target_lt_train_end": true,
+    "max_train_target_lt_min_validation_issuance": true,
+    "max_validation_target_lt_validation_end": true,
+    "max_validation_target_lt_min_test_issuance": true,
+    "max_train_target_lt_min_test_issuance": true
+  },
+  "invariants": {
+    "max_train_target_lt_train_end": true,
+    "max_train_target_lt_min_validation_issuance": true,
+    "max_train_target_lt_min_test_issuance": true,
+    "max_validation_target_lt_validation_end": true,
+    "max_validation_target_lt_min_test_issuance": true,
+    "target_timestamp_equals_issuance_plus_1h": true
+  },
+  "partitions": {
+    "train": {
+      "rows": 286840,
+      "first_issuance_ts": "2013-03-08 00:00:00",
+      "last_issuance_ts": "2015-12-20 06:00:00",
+      "max_target_timestamp": "2015-12-20 07:00:00",
+      "min_target_timestamp": "2013-03-08 01:00:00"
+    },
+    "validation": {
+      "rows": 61449,
+      "first_issuance_ts": "2015-12-20 08:00:00",
+      "last_issuance_ts": "2016-07-25 05:00:00",
+      "max_target_timestamp": "2016-07-25 06:00:00",
+      "min_target_timestamp": "2015-12-20 09:00:00"
+    },
+    "test": {
+      "rows": 61711,
+      "first_issuance_ts": "2016-07-25 07:00:00",
+      "last_issuance_ts": "2017-02-28 22:00:00",
+      "max_target_timestamp": "2017-02-28 23:00:00",
+      "min_target_timestamp": "2016-07-25 08:00:00"
+    }
+  },
+  "reconciliation": {
+    "raw_records": 420768,
+    "minus_excluded_insufficient_history": 2016,
+    "minus_excluded_missing_label": 8729,
+    "eligible_records": 410023,
+    "minus_purged_at_train_boundary": 12,
+    "minus_purged_at_validation_boundary": 11,
+    "partition_total": 410000,
+    "identity_holds": true
+  },
+  "cv_folds": [
+    {
+      "fold": 0,
+      "n_target_time_purged_rows": 12,
+      "max_train_target_timestamp": "2013-11-16 20:00:00",
+      "validation_start": "2013-11-16 21:00:00"
+    },
+    {
+      "fold": 1,
+      "n_target_time_purged_rows": 12,
+      "max_train_target_timestamp": "2014-07-29 11:00:00",
+      "validation_start": "2014-07-29 12:00:00"
+    },
+    {
+      "fold": 2,
+      "n_target_time_purged_rows": 12,
+      "max_train_target_timestamp": "2015-04-09 20:00:00",
+      "validation_start": "2015-04-09 21:00:00"
+    }
+  ],
+  "counts": {
+    "train": 286840,
+    "validation": 61449,
+    "test": 61711,
+    "total": 410000
+  }
+}

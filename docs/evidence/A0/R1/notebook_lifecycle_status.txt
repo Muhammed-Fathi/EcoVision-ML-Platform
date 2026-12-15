@@ -1,0 +1,4 @@
+=== Notebook lifecycle status (R1 evidence) ===
+{"path": "notebooks/01_air_pollution_regression.ipynb", "status": "scaffold (honest)", "is_scaffold_marker": true, "has_honesty_marker": true, "code_cells": 9, "executed_code_cells": 9}
+{"path": "notebooks/02_forest_cover_classification.ipynb", "status": "scaffold (honest)", "is_scaffold_marker": true, "has_honesty_marker": true, "code_cells": 9, "executed_code_cells": 9}
+{"path": "notebooks/03_plant_disease_classification.ipynb", "status": "scaffold (honest)", "is_scaffold_marker": true, "has_honesty_marker": true, "code_cells": 9, "executed_code_cells": 9}

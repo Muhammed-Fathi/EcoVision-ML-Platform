@@ -1,0 +1,26 @@
+{
+  "timestamp_utc": "2026-12-14T13:12:57+00:00",
+  "route": "local_archive_import",
+  "archive": {
+    "name": "PRSA2017_Data_20130301-20170228.zip",
+    "size_bytes": 7959991,
+    "sha256": "d1b9261c54132f04c374f762f1e5e512af19f95c95fd6bfa1e8ac7e927e3b0b8"
+  },
+  "records": 420768,
+  "stations": [
+    "Aotizhongxin",
+    "Changping",
+    "Dingling",
+    "Dongsi",
+    "Guanyuan",
+    "Gucheng",
+    "Huairou",
+    "Nongzhanguan",
+    "Shunyi",
+    "Tiantan",
+    "Wanliu",
+    "Wanshouxigong"
+  ],
+  "files": 12,
+  "all_checks_passed": true
+}

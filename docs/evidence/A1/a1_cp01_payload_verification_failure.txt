@@ -1,0 +1,3 @@
+timestamp_utc: 2026-12-14T13:11:33+00:00
+archive: /home/user/EcoVision-ML-Platform-Dev/data/air_quality/raw/PRSA2017_Data_20130301-20170228.zip
+error: payload verification failed [columns:PRSA_Data_Aotizhongxin_20130301-20170228.csv]: header mismatch in PRSA_Data_Aotizhongxin_20130301-20170228.csv: ['"No"', '"year"', '"month"', '"day"', '"hour"', '"PM2.5"', '"PM10"', '"SO2"', '"NO2"', '"CO"', '"O3"', '"TEMP"', '"PRES"', '"DEWP"', '"RAIN"', '"wd"', '"WSPM"', '"station"']

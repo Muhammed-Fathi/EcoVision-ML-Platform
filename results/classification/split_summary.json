@@ -1,0 +1,56 @@
+{
+  "project": "classification",
+  "strategy": "stratified_group_70_15_15 (group-aware: identical feature vectors co-located in a single partition; groups are singletons for this dataset because it contains no duplicate feature rows)",
+  "random_state": 42,
+  "train_count": 406708,
+  "validation_count": 87152,
+  "test_count": 87152,
+  "total_count": 581012,
+  "train_fraction": 0.699999311546061,
+  "validation_fraction": 0.1500003442269695,
+  "test_fraction": 0.1500003442269695,
+  "target_distribution": {
+    "train": {
+      "1": 148266,
+      "2": 198333,
+      "3": 25033,
+      "4": 1923,
+      "5": 6638,
+      "6": 12163,
+      "7": 14352
+    },
+    "validation": {
+      "1": 31787,
+      "2": 42484,
+      "3": 5361,
+      "4": 412,
+      "5": 1427,
+      "6": 2602,
+      "7": 3079
+    },
+    "test": {
+      "1": 31787,
+      "2": 42484,
+      "3": 5360,
+      "4": 412,
+      "5": 1428,
+      "6": 2602,
+      "7": 3079
+    }
+  },
+  "partition_isolation": {
+    "groups_total": 581012,
+    "groups_per_split": {
+      "train": 406708,
+      "validation": 87152,
+      "test": 87152
+    },
+    "cross_partition_groups": 0,
+    "isolated": true
+  },
+  "limitations": [
+    "Random stratified split over 30x30 m cells; the dataset provides no coordinates or geographic group identifiers, so spatial/block generalization cannot be evaluated and is not claimed.",
+    "Identical feature vectors are kept in one partition (group-aware assignment); with zero duplicates in this dataset the groups are singletons.",
+    "Class weighting (where used) is applied inside the estimator during training only; validation/test partitions are never resampled or re-weighted."
+  ]
+}

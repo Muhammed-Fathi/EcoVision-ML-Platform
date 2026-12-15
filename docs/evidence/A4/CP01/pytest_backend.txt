@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-8.3.3, pluggy-1.7.0 -- /home/user/EcoVision-ML-Platform-Dev/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/user/EcoVision-ML-Platform-Dev
+plugins: platformdirs-4.15.0, anyio-4.16.0
+collecting ... collected 22 items
+
+tests/backend/test_health_and_artifacts.py::test_liveness_and_readiness_real_artifacts PASSED [  4%]
+tests/backend/test_health_and_artifacts.py::test_liveness_independent_and_missing_artifacts_return_503 PASSED [  9%]
+tests/backend/test_health_and_artifacts.py::test_corrupted_artifact_detected_by_hash PASSED [ 13%]
+tests/backend/test_health_and_artifacts.py::test_invalid_metadata_malformed_json_and_wrong_project PASSED [ 18%]
+tests/backend/test_health_and_artifacts.py::test_registry_resolves_repo_root_regardless_of_cwd PASSED [ 22%]
+tests/backend/test_health_and_artifacts.py::test_openapi_schema_and_docs_available PASSED [ 27%]
+tests/backend/test_inference_endpoints.py::test_real_regression_prediction_and_direct_parity PASSED [ 31%]
+tests/backend/test_inference_endpoints.py::test_invalid_regression_inputs_rejected_with_422 PASSED [ 36%]
+tests/backend/test_inference_endpoints.py::test_real_classification_prediction_and_direct_parity PASSED [ 40%]
+tests/backend/test_inference_endpoints.py::test_invalid_classification_inputs_rejected_with_422 PASSED [ 45%]
+tests/backend/test_inference_endpoints.py::test_real_image_prediction_and_direct_parity PASSED [ 50%]
+tests/backend/test_inference_endpoints.py::test_image_rejections_corrupt_empty_unsupported_oversized_and_pixels PASSED [ 54%]
+tests/backend/test_inference_endpoints.py::test_decision_function_only_image_model_returns_null_confidence PASSED [ 59%]
+tests/backend/test_reporting_and_security.py::test_models_list_and_15_required_model_families PASSED [ 63%]
+tests/backend/test_reporting_and_security.py::test_comparison_separates_baselines_and_selects_expected_winners PASSED [ 68%]
+tests/backend/test_reporting_and_security.py::test_metrics_parity_and_cross_checks PASSED [ 72%]
+tests/backend/test_reporting_and_security.py::test_model_detail_and_schemas_expose_choices_and_qualifications PASSED [ 77%]
+tests/backend/test_reporting_and_security.py::test_datasets_reporting_and_scientific_qualifications PASSED [ 81%]
+tests/backend/test_reporting_and_security.py::test_unknown_project_identifier_returns_structured_404 PASSED [ 86%]
+tests/backend/test_reporting_and_security.py::test_allowlisted_figure_serving_and_path_traversal_rejection PASSED [ 90%]
+tests/backend/test_reporting_and_security.py::test_symlink_escape_rejected_by_figure_resolver PASSED [ 95%]
+tests/backend/test_reporting_and_security.py::test_unhandled_internal_error_hides_stack_trace PASSED [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/starlette/testclient.py:40
+  /home/user/EcoVision-ML-Platform-Dev/.venv/lib/python3.11/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 22 passed, 1 warning in 18.27s ========================

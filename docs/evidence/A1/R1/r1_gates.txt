@@ -1,0 +1,95 @@
+# A1-CP04-R1 verification gates — executed 2026-12-14T18:48:39Z
+
+## python -m pip check
+No broken requirements found.
+exit=0
+
+## python scripts/check_environment.py
+=== EcoVision Environment Check ===
+Repo root: /home/user/EcoVision-ML-Platform-Dev
+Platform: Linux-6.1.158+-x86_64-with-glibc2.36
+Executable: /home/user/EcoVision-ML-Platform-Dev/.venv/bin/python
+
+[Python]
+  PASS  Python 3.11.2 (OK)
+
+[Packages]
+  PASS  numpy: 2.0.2
+  PASS  pandas: 2.2.3
+  PASS  scipy: 1.14.1
+  PASS  scikit-learn: 1.5.2
+  PASS  matplotlib: 3.9.2
+  PASS  seaborn: 0.13.2
+  PASS  Pillow: 10.4.0
+  PASS  scikit-image: 0.24.0
+  PASS  joblib: 1.4.2
+  PASS  streamlit: 1.40.1
+  PASS  jupyterlab: 4.2.5
+  PASS  ipykernel: 6.29.5
+  PASS  nbformat: 5.10.4
+  PASS  nbconvert: 7.16.4
+  PASS  pytest: 8.3.3
+  PASS  requests: 2.32.3
+  PASS  openpyxl: 3.1.5
+  PASS  datasets: 3.1.0
+
+[Contract Paths]
+  PASS  OK  README.md
+  PASS  OK  requirements.txt
+  PASS  OK  constraints.txt
+  PASS  OK  .gitignore
+  PASS  OK  .gitattributes
+  PASS  OK  .python-version
+  PASS  OK  data/air_quality
+  PASS  OK  data/forest_cover
+  PASS  OK  data/plant_disease
+  PASS  OK  data/DATA_SOURCES.md
+  PASS  OK  notebooks/01_air_pollution_regression.ipynb
+  PASS  OK  notebooks/02_forest_cover_classification.ipynb
+  PASS  OK  notebooks/03_plant_disease_classification.ipynb
+  PASS  OK  src/__init__.py
+  PASS  OK  src/regression/__init__.py
+  PASS  OK  src/regression/inference.py
+  PASS  OK  src/classification/__init__.py
+  PASS  OK  src/classification/inference.py
+  PASS  OK  src/images/__init__.py
+  PASS  OK  src/images/inference.py
+  PASS  OK  models/regression
+  PASS  OK  models/classification
+  PASS  OK  models/images
+  PASS  OK  results/regression
+  PASS  OK  results/classification
+  PASS  OK  results/images
+  PASS  OK  scripts/check_environment.py
+  PASS  OK  tests/regression
+  PASS  OK  tests/classification
+  PASS  OK  tests/images
+  PASS  OK  frontend/pages
+  PASS  OK  frontend/assets
+  PASS  OK  presentation
+  PASS  OK  docs/PROJECT_REQUIREMENTS.md
+  PASS  OK  docs/ENGINEERING_PLAN.md
+  PASS  OK  docs/INTERFACE_CONTRACT.md
+  PASS  OK  docs/ACCEPTANCE_CRITERIA.md
+  PASS  OK  docs/ENVIRONMENT.md
+  PASS  OK  docs/evidence/A0
+
+Summary: 58/58 checks passed, 0 failed.
+exit=0
+
+## python scripts/download_air_quality.py --verify-only
+[download_air_quality] VERIFY OK — payload matches manifest checksums.
+exit=0
+
+## python -m pytest -q
+........................................................................ [ 46%]
+........................................................................ [ 93%]
+..........                                                               [100%]
+=============================== warnings summary ===============================
+tests/regression/test_leakage_guards.py::test_one_hot_encoder_ignores_unseen_categories_in_validation
+  /home/user/EcoVision-ML-Platform-Dev/.venv/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:242: UserWarning: Found unknown categories in columns [0] during transform. These unknown categories will be encoded as all zeros
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+154 passed, 1 warning in 14.57s
+exit=0

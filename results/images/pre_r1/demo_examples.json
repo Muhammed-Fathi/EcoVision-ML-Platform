@@ -1,0 +1,76 @@
+{
+  "examples": [
+    {
+      "relative_path": "Apple___Apple_scab/0395b847-2c73-4674-826f-33a6afb5b4fe___FREC_Scab 3287.JPG",
+      "true_class": "Apple___Apple_scab",
+      "prediction": {
+        "label": "Apple | Apple scab",
+        "confidence": 0.1349058677461595,
+        "class_id": 0,
+        "class_name": "Apple___Apple_scab",
+        "plant": "Apple",
+        "disease": "Apple scab",
+        "is_healthy": false
+      }
+    },
+    {
+      "relative_path": "Tomato___healthy/ffd8aa68-138f-4114-96c7-21eef72e1e13___RS_HL 9881.JPG",
+      "true_class": "Tomato___healthy",
+      "prediction": {
+        "label": "Tomato | healthy",
+        "confidence": 0.3567123754759297,
+        "class_id": 37,
+        "class_name": "Tomato___healthy",
+        "plant": "Tomato",
+        "disease": "healthy",
+        "is_healthy": true
+      }
+    }
+  ],
+  "fresh_process_parity": {
+    "n_images": 2,
+    "in_process_predictions": [
+      {
+        "label": "Apple | Apple scab",
+        "confidence": 0.1349058677461595,
+        "class_id": 0,
+        "class_name": "Apple___Apple_scab",
+        "plant": "Apple",
+        "disease": "Apple scab",
+        "is_healthy": false
+      },
+      {
+        "label": "Tomato | healthy",
+        "confidence": 0.3567123754759297,
+        "class_id": 37,
+        "class_name": "Tomato___healthy",
+        "plant": "Tomato",
+        "disease": "healthy",
+        "is_healthy": true
+      }
+    ],
+    "fresh_process_predictions": [
+      {
+        "class_id": 0,
+        "class_name": "Apple___Apple_scab",
+        "confidence": 0.1349058677461595,
+        "disease": "Apple scab",
+        "is_healthy": false,
+        "label": "Apple | Apple scab",
+        "plant": "Apple"
+      },
+      {
+        "class_id": 37,
+        "class_name": "Tomato___healthy",
+        "confidence": 0.3567123754759297,
+        "disease": "healthy",
+        "is_healthy": true,
+        "label": "Tomato | healthy",
+        "plant": "Tomato"
+      }
+    ],
+    "labels_match": true,
+    "full_match": true,
+    "fresh_process_seconds": 4.523
+  }
+}

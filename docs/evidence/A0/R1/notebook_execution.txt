@@ -1,0 +1,23 @@
+=== Executing notebooks/01_air_pollution_regression.ipynb ===
+  status: PASS
+  code_cells: 9
+  cells_with_outputs: 9
+  errors: 0
+
+=== Executing notebooks/02_forest_cover_classification.ipynb ===
+  status: PASS
+  code_cells: 9
+  cells_with_outputs: 9
+  errors: 0
+
+=== Executing notebooks/03_plant_disease_classification.ipynb ===
+  status: PASS
+  code_cells: 9
+  cells_with_outputs: 9
+  errors: 0
+
+=== SUMMARY ===
+PASS  notebooks/01_air_pollution_regression.ipynb  (code_cells=9, with_outputs=9, errors=0)
+PASS  notebooks/02_forest_cover_classification.ipynb  (code_cells=9, with_outputs=9, errors=0)
+PASS  notebooks/03_plant_disease_classification.ipynb  (code_cells=9, with_outputs=9, errors=0)
+OVERALL: PASS (3/3)

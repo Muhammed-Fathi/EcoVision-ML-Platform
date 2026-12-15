@@ -1,0 +1,30 @@
+{
+  "generated_at_utc": "2026-12-14T18:50:01.351044+00:00",
+  "review": "A1-CP04-R1 bounded corrections",
+  "repository": "https://github.com/Muhammed-Fathi/EcoVision-ML-Platform-Dev.git",
+  "branch": "arena/4103a930-ecovision-ml-platform-dev",
+  "expected_entry_head": "202171f7af48fa2db262b103b079ffec9bf576d6",
+  "entry_head_at_start": "202171f7af48fa2db262b103b079ffec9bf576d6",
+  "approved_base_sha": "59796baab6d58ab2446d5c07f5fc2b4db4c29fa4",
+  "entry_tree": "442e5afd753b6177672e5df985efd8e599f00722",
+  "ancestry_base_is_ancestor_of_entry": true,
+  "workspace_restoration_note": "The sandbox workspace was reset between revisions: local HEAD had fallen back to the approved base while the working tree still held the full A1 state. Verified byte-identical (git diff --cached vs 202171f7 was empty) and restored the branch pointer with 'git reset --soft 202171f7' so no work was lost; no force-push, no rewrite of published history.",
+  "environment_restoration": {
+    "venv": "recreated with python3 -m venv .venv && pip install -r requirements.txt -c constraints.txt",
+    "payload": "re-acquired from the recorded mirror revision and re-imported with --from-local-archive",
+    "archive_sha256_matches_committed_manifest": true,
+    "archive_sha256": "d1b9261c54132f04c374f762f1e5e512af19f95c95fd6bfa1e8ac7e927e3b0b8",
+    "mirror_source_revision": "c9dad8478b813eccbd5da904b66d8c71c6ee6e36",
+    "records": 420768
+  },
+  "pull_request": {
+    "number": 3,
+    "url": "https://github.com/Muhammed-Fathi/EcoVision-ML-Platform-Dev/pull/3",
+    "is_draft": true,
+    "merged": false
+  },
+  "protected_refs_untouched": {
+    "central/integration": "origin/central/integration",
+    "main": "4f4469984de97db6e78be642b6a2268d8ee5db14"
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "project": "regression",
+  "strategy": "global chronological train/validation/test on the shared hourly timeline (all stations share the same boundaries); timestamp-aware TimeSeriesSplit cross-validation inside the training partition",
+  "random_state": 42,
+  "train_count": 286840,
+  "validation_count": 61449,
+  "test_count": 61711,
+  "total_count": 410000,
+  "boundaries": {
+    "first_hour": "2013-03-08 00:00:00",
+    "last_hour": "2017-02-28 22:00:00",
+    "train_end": "2015-12-20 08:00:00",
+    "validation_end": "2016-07-25 07:00:00",
+    "train_end_exclusive": true,
+    "validation_end_exclusive": true
+  },
+  "hours_per_partition": {
+    "train": 24370,
+    "validation": 5222,
+    "test": 5222,
+    "unique_total": 34814
+  },
+  "target_distribution": {
+    "test": {
+      "count": 61711,
+      "mean": 84.76940901946169,
+      "std": 92.75845816953348,
+      "min": 2.0,
+      "p50": 53.0,
+      "max": 835.0
+    },
+    "train": {
+      "count": 286840,
+      "mean": 80.27888160647052,
+      "std": 77.49928459848422,
+      "min": 2.0,
+      "p50": 57.0,
+      "max": 844.0
+    },
+    "validation": {
+      "count": 61449,
+      "mean": 71.73851486598643,
+      "std": 81.8065764432766,
+      "min": 3.0,
+      "p50": 47.0,
+      "max": 999.0
+    }
+  },
+  "rows_per_station": {
+    "test": {
+      "Aotizhongxin": 5161,
+      "Changping": 5189,
+      "Dingling": 5033,
+      "Dongsi": 5082,
+      "Guanyuan": 5147,
+      "Gucheng": 5148,
+      "Huairou": 5170,
+      "Nongzhanguan": 5160,
+      "Shunyi": 5101,
+      "Tiantan": 5173,
+      "Wanliu": 5183,
+      "Wanshouxigong": 5164
+    },
+    "train": {
+      "Aotizhongxin": 23685,
+      "Changping": 23771,
+      "Dingling": 23954,
+      "Dongsi": 24050,
+      "Guanyuan": 23993,
+      "Gucheng": 23936,
+      "Huairou": 23662,
+      "Nongzhanguan": 23938,
+      "Shunyi": 23843,
+      "Tiantan": 23886,
+      "Wanliu": 24156,
+      "Wanshouxigong": 23966
+    },
+    "validation": {
+      "Aotizhongxin": 5122,
+      "Changping": 5159,
+      "Dingling": 5127,
+      "Dongsi": 5012,
+      "Guanyuan": 5137,
+      "Gucheng": 5163,
+      "Huairou": 5130,
+      "Nongzhanguan": 5167,
+      "Shunyi": 5036,
+      "Tiantan": 5157,
+      "Wanliu": 5172,
+      "Wanshouxigong": 5067
+    }
+  },
+  "target_time_isolation": {
+    "rule": "target_timestamp = issuance_ts + 1h is maintained explicitly and every partition boundary is enforced on target time",
+    "invariants": {
+      "max_train_target_lt_train_end": true,
+      "max_train_target_lt_min_validation_issuance": true,
+      "max_train_target_lt_min_test_issuance": true,
+      "max_validation_target_lt_validation_end": true,
+      "max_validation_target_lt_min_test_issuance": true,
+      "target_timestamp_equals_issuance_plus_1h": true
+    },
+    "all_invariants_hold": true,
+    "declared_cutoffs": {
+      "train_end": "2015-12-20 08:00:00",
+      "validation_end": "2016-07-25 07:00:00"
+    },
+    "partitions": {
+      "train": {
+        "rows": 286840,
+        "first_issuance_ts": "2013-03-08 00:00:00",
+        "last_issuance_ts": "2015-12-20 06:00:00",
+        "max_target_timestamp": "2015-12-20 07:00:00",
+        "min_target_timestamp": "2013-03-08 01:00:00"
+      },
+      "validation": {
+        "rows": 61449,
+        "first_issuance_ts": "2015-12-20 08:00:00",
+        "last_issuance_ts": "2016-07-25 05:00:00",
+        "max_target_timestamp": "2016-07-25 06:00:00",
+        "min_target_timestamp": "2015-12-20 09:00:00"
+      },
+      "test": {
+        "rows": 61711,
+        "first_issuance_ts": "2016-07-25 07:00:00",
+        "last_issuance_ts": "2017-02-28 22:00:00",
+        "max_target_timestamp": "2017-02-28 23:00:00",
+        "min_target_timestamp": "2016-07-25 08:00:00"
+      }
+    }
+  },
+  "target_time_purging": {
+    "rule": "a row may belong to a partition only when its target timestamp (issuance_ts + 1h) lies strictly before that partition's declared cutoff; crossing rows are purged, never reassigned",
+    "time_column": "issuance_ts",
+    "target_column": "target_timestamp",
+    "cutoff_semantics": "target_timestamp < cutoff (strict)",
+    "train_boundary": {
+      "label": "train -> validation",
+      "cutoff": "2015-12-20 08:00:00",
+      "cutoff_field": "declared partition cutoff",
+      "rows_in_partition_before_purge": 286852,
+      "rows_purged": 12,
+      "purged_issuance_hours": [
+        "2015-12-20 07:00:00"
+      ],
+      "purged_target_timestamps": [
+        "2015-12-20 08:00:00"
+      ],
+      "max_target_timestamp_before_purge": "2015-12-20 08:00:00",
+      "max_target_timestamp_kept": "2015-12-20 07:00:00",
+      "last_issuance_kept": "2015-12-20 06:00:00",
+      "first_issuance_in_partition": "2013-03-08 00:00:00",
+      "min_later_partition_issuance_ts": "2015-12-20 08:00:00",
+      "invariant": "max(target_timestamp kept) < cutoff and < min(later partition issuance_ts)"
+    },
+    "validation_boundary": {
+      "label": "validation -> test",
+      "cutoff": "2016-07-25 07:00:00",
+      "cutoff_field": "declared partition cutoff",
+      "rows_in_partition_before_purge": 61460,
+      "rows_purged": 11,
+      "purged_issuance_hours": [
+        "2016-07-25 06:00:00"
+      ],
+      "purged_target_timestamps": [
+        "2016-07-25 07:00:00"
+      ],
+      "max_target_timestamp_before_purge": "2016-07-25 07:00:00",
+      "max_target_timestamp_kept": "2016-07-25 06:00:00",
+      "last_issuance_kept": "2016-07-25 05:00:00",
+      "first_issuance_in_partition": "2015-12-20 08:00:00",
+      "min_later_partition_issuance_ts": "2016-07-25 07:00:00",
+      "invariant": "max(target_timestamp kept) < cutoff and < min(later partition issuance_ts)"
+    },
+    "total_purged_rows": 23,
+    "purged_rows_by_partition": {
+      "train": 12,
+      "validation": 11,
+      "test": 0
+    },
+    "post_condition_checks": {
+      "max_train_target_lt_train_end": true,
+      "max_train_target_lt_min_validation_issuance": true,
+      "max_validation_target_lt_validation_end": true,
+      "max_validation_target_lt_min_test_issuance": true,
+      "max_train_target_lt_min_test_issuance": true
+    },
+    "post_condition_checks_passed": true
+  },
+  "eligibility": {
+    "rule_1": "at least 168 prior hourly observations within the station",
+    "rule_2": "observed PM2.5 label at t+1h (never imputed)",
+    "exclusions": {
+      "raw_records": 420768,
+      "excluded_insufficient_history": 2016,
+      "excluded_missing_label_after_history_filter": 8729,
+      "eligible_records": 410023
+    }
+  },
+  "verification": [
+    {
+      "partition": "train",
+      "rows": 286840,
+      "first_hour": "2013-03-08 00:00:00",
+      "last_hour": "2015-12-20 06:00:00",
+      "max_target_timestamp": "2015-12-20 07:00:00",
+      "stations": 12
+    },
+    {
+      "partition": "validation",
+      "rows": 61449,
+      "first_hour": "2015-12-20 08:00:00",
+      "last_hour": "2016-07-25 05:00:00",
+      "max_target_timestamp": "2016-07-25 06:00:00",
+      "stations": 12
+    },
+    {
+      "partition": "test",
+      "rows": 61711,
+      "first_hour": "2016-07-25 07:00:00",
+      "last_hour": "2017-02-28 22:00:00",
+      "max_target_timestamp": "2017-02-28 23:00:00",
+      "stations": 12
+    }
+  ],
+  "cv_strategy": "TimeSeriesSplit(n_splits=3) restricted to the training partition, with an independent target-time purge inside every CV training fold",
+  "reconciliation": {
+    "raw_records": 420768,
+    "minus_excluded_insufficient_history": 2016,
+    "minus_excluded_missing_label": 8729,
+    "eligible_records": 410023,
+    "minus_purged_at_train_boundary": 12,
+    "minus_purged_at_validation_boundary": 11,
+    "partition_total": 410000,
+    "identity_holds": true
+  }
+}

@@ -1,0 +1,711 @@
+{
+  "project": "images",
+  "task_type": "image_classification",
+  "model_name": "RandomForestClassifier (full 1808-d feature vector)",
+  "model_family": "random_forest",
+  "model_library": "scikit-learn",
+  "model_class": "sklearn.ensemble._forest.RandomForestClassifier",
+  "model_description": {
+    "model_class": "sklearn.ensemble._forest.RandomForestClassifier",
+    "is_pipeline": true,
+    "pipeline_steps": [
+      {
+        "step": "clf",
+        "estimator_class": "sklearn.ensemble._forest.RandomForestClassifier",
+        "params": {
+          "bootstrap": true,
+          "ccp_alpha": 0.0,
+          "class_weight": null,
+          "criterion": "gini",
+          "max_depth": 24,
+          "max_features": "sqrt",
+          "max_leaf_nodes": null,
+          "max_samples": null,
+          "min_impurity_decrease": 0.0,
+          "min_samples_leaf": 1,
+          "min_samples_split": 2,
+          "min_weight_fraction_leaf": 0.0,
+          "monotonic_cst": null,
+          "n_estimators": 200,
+          "n_jobs": 2,
+          "oob_score": false,
+          "random_state": 42,
+          "verbose": 0,
+          "warm_start": false
+        }
+      }
+    ]
+  },
+  "artifact_path": "models/images/best_model.joblib",
+  "artifact_sha256": "fa520efffc1e9f701a4572f822b594e9c6c03812885b47767652c971ff7e7f13",
+  "artifact_size_bytes": 90406263,
+  "training_notebook": "notebooks/03_plant_disease_classification.ipynb",
+  "random_state": 42,
+  "target": "plant_disease_class",
+  "class_names": [
+    "Apple___Apple_scab",
+    "Apple___Black_rot",
+    "Apple___Cedar_apple_rust",
+    "Apple___healthy",
+    "Blueberry___healthy",
+    "Cherry_(including_sour)___Powdery_mildew",
+    "Cherry_(including_sour)___healthy",
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+    "Corn_(maize)___Common_rust_",
+    "Corn_(maize)___Northern_Leaf_Blight",
+    "Corn_(maize)___healthy",
+    "Grape___Black_rot",
+    "Grape___Esca_(Black_Measles)",
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+    "Grape___healthy",
+    "Orange___Haunglongbing_(Citrus_greening)",
+    "Peach___Bacterial_spot",
+    "Peach___healthy",
+    "Pepper,_bell___Bacterial_spot",
+    "Pepper,_bell___healthy",
+    "Potato___Early_blight",
+    "Potato___Late_blight",
+    "Potato___healthy",
+    "Raspberry___healthy",
+    "Soybean___healthy",
+    "Squash___Powdery_mildew",
+    "Strawberry___Leaf_scorch",
+    "Strawberry___healthy",
+    "Tomato___Bacterial_spot",
+    "Tomato___Early_blight",
+    "Tomato___Late_blight",
+    "Tomato___Leaf_Mold",
+    "Tomato___Septoria_leaf_spot",
+    "Tomato___Spider_mites Two-spotted_spider_mite",
+    "Tomato___Target_Spot",
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "Tomato___Tomato_mosaic_virus",
+    "Tomato___healthy"
+  ],
+  "class_label_map": {
+    "Apple___Apple_scab": "Apple | Apple scab",
+    "Apple___Black_rot": "Apple | Black rot",
+    "Apple___Cedar_apple_rust": "Apple | Cedar apple rust",
+    "Apple___healthy": "Apple | healthy",
+    "Blueberry___healthy": "Blueberry | healthy",
+    "Cherry_(including_sour)___Powdery_mildew": "Cherry_(including_sour) | Powdery mildew",
+    "Cherry_(including_sour)___healthy": "Cherry_(including_sour) | healthy",
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": "Corn_(maize) | Cercospora leaf spot Gray leaf spot",
+    "Corn_(maize)___Common_rust_": "Corn_(maize) | Common rust",
+    "Corn_(maize)___Northern_Leaf_Blight": "Corn_(maize) | Northern Leaf Blight",
+    "Corn_(maize)___healthy": "Corn_(maize) | healthy",
+    "Grape___Black_rot": "Grape | Black rot",
+    "Grape___Esca_(Black_Measles)": "Grape | Esca (Black Measles)",
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": "Grape | Leaf blight (Isariopsis Leaf Spot)",
+    "Grape___healthy": "Grape | healthy",
+    "Orange___Haunglongbing_(Citrus_greening)": "Orange | Haunglongbing (Citrus greening)",
+    "Peach___Bacterial_spot": "Peach | Bacterial spot",
+    "Peach___healthy": "Peach | healthy",
+    "Pepper,_bell___Bacterial_spot": "Pepper,_bell | Bacterial spot",
+    "Pepper,_bell___healthy": "Pepper,_bell | healthy",
+    "Potato___Early_blight": "Potato | Early blight",
+    "Potato___Late_blight": "Potato | Late blight",
+    "Potato___healthy": "Potato | healthy",
+    "Raspberry___healthy": "Raspberry | healthy",
+    "Soybean___healthy": "Soybean | healthy",
+    "Squash___Powdery_mildew": "Squash | Powdery mildew",
+    "Strawberry___Leaf_scorch": "Strawberry | Leaf scorch",
+    "Strawberry___healthy": "Strawberry | healthy",
+    "Tomato___Bacterial_spot": "Tomato | Bacterial spot",
+    "Tomato___Early_blight": "Tomato | Early blight",
+    "Tomato___Late_blight": "Tomato | Late blight",
+    "Tomato___Leaf_Mold": "Tomato | Leaf Mold",
+    "Tomato___Septoria_leaf_spot": "Tomato | Septoria leaf spot",
+    "Tomato___Spider_mites Two-spotted_spider_mite": "Tomato | Spider mites Two-spotted spider mite",
+    "Tomato___Target_Spot": "Tomato | Target Spot",
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": "Tomato | Tomato Yellow Leaf Curl Virus",
+    "Tomato___Tomato_mosaic_virus": "Tomato | Tomato mosaic virus",
+    "Tomato___healthy": "Tomato | healthy"
+  },
+  "class_details": {
+    "Apple___Apple_scab": {
+      "class_id": 0,
+      "class_name": "Apple___Apple_scab",
+      "label": "Apple | Apple scab",
+      "plant": "Apple",
+      "disease": "Apple scab",
+      "is_healthy": false
+    },
+    "Apple___Black_rot": {
+      "class_id": 1,
+      "class_name": "Apple___Black_rot",
+      "label": "Apple | Black rot",
+      "plant": "Apple",
+      "disease": "Black rot",
+      "is_healthy": false
+    },
+    "Apple___Cedar_apple_rust": {
+      "class_id": 2,
+      "class_name": "Apple___Cedar_apple_rust",
+      "label": "Apple | Cedar apple rust",
+      "plant": "Apple",
+      "disease": "Cedar apple rust",
+      "is_healthy": false
+    },
+    "Apple___healthy": {
+      "class_id": 3,
+      "class_name": "Apple___healthy",
+      "label": "Apple | healthy",
+      "plant": "Apple",
+      "disease": "healthy",
+      "is_healthy": true
+    },
+    "Blueberry___healthy": {
+      "class_id": 4,
+      "class_name": "Blueberry___healthy",
+      "label": "Blueberry | healthy",
+      "plant": "Blueberry",
+      "disease": "healthy",
+      "is_healthy": true
+    },
+    "Cherry_(including_sour)___Powdery_mildew": {
+      "class_id": 5,
+      "class_name": "Cherry_(including_sour)___Powdery_mildew",
+      "label": "Cherry_(including_sour) | Powdery mildew",
+      "plant": "Cherry_(including_sour)",
+      "disease": "Powdery mildew",
+      "is_healthy": false
+    },
+    "Cherry_(including_sour)___healthy": {
+      "class_id": 6,
+      "class_name": "Cherry_(including_sour)___healthy",
+      "label": "Cherry_(including_sour) | healthy",
+      "plant": "Cherry_(including_sour)",
+      "disease": "healthy",
+      "is_healthy": true
+    },
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+      "class_id": 7,
+      "class_name": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "label": "Corn_(maize) | Cercospora leaf spot Gray leaf spot",
+      "plant": "Corn_(maize)",
+      "disease": "Cercospora leaf spot Gray leaf spot",
+      "is_healthy": false
+    },
+    "Corn_(maize)___Common_rust_": {
+      "class_id": 8,
+      "class_name": "Corn_(maize)___Common_rust_",
+      "label": "Corn_(maize) | Common rust",
+      "plant": "Corn_(maize)",
+      "disease": "Common rust",
+      "is_healthy": false
+    },
+    "Corn_(maize)___Northern_Leaf_Blight": {
+      "class_id": 9,
+      "class_name": "Corn_(maize)___Northern_Leaf_Blight",
+      "label": "Corn_(maize) | Northern Leaf Blight",
+      "plant": "Corn_(maize)",
+      "disease": "Northern Leaf Blight",
+      "is_healthy": false
+    },
+    "Corn_(maize)___healthy": {
+      "class_id": 10,
+      "class_name": "Corn_(maize)___healthy",
+      "label": "Corn_(maize) | healthy",
+      "plant": "Corn_(maize)",
+      "disease": "healthy",
+      "is_healthy": true
+    },
+    "Grape___Black_rot": {
+      "class_id": 11,
+      "class_name": "Grape___Black_rot",
+      "label": "Grape | Black rot",
+      "plant": "Grape",
+      "disease": "Black rot",
+      "is_healthy": false
+    },
+    "Grape___Esca_(Black_Measles)": {
+      "class_id": 12,
+      "class_name": "Grape___Esca_(Black_Measles)",
+      "label": "Grape | Esca (Black Measles)",
+      "plant": "Grape",
+      "disease": "Esca (Black Measles)",
+      "is_healthy": false
+    },
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+      "class_id": 13,
+      "class_name": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "label": "Grape | Leaf blight (Isariopsis Leaf Spot)",
+      "plant": "Grape",
+      "disease": "Leaf blight (Isariopsis Leaf Spot)",
+      "is_healthy": false
+    },
+    "Grape___healthy": {
+      "class_id": 14,
+      "class_name": "Grape___healthy",
+      "label": "Grape | healthy",
+      "plant": "Grape",
+      "disease": "healthy",
+      "is_healthy": true
+    },
+    "Orange___Haunglongbing_(Citrus_greening)": {
+      "class_id": 15,
+      "class_name": "Orange___Haunglongbing_(Citrus_greening)",
+      "label": "Orange | Haunglongbing (Citrus greening)",
+      "plant": "Orange",
+      "disease": "Haunglongbing (Citrus greening)",
+      "is_healthy": false
+    },
+    "Peach___Bacterial_spot": {
+      "class_id": 16,
+      "class_name": "Peach___Bacterial_spot",
+      "label": "Peach | Bacterial spot",
+      "plant": "Peach",
+      "disease": "Bacterial spot",
+      "is_healthy": false
+    },
+    "Peach___healthy": {
+      "class_id": 17,
+      "class_name": "Peach___healthy",
+      "label": "Peach | healthy",
+      "plant": "Peach",
+      "disease": "healthy",
+      "is_healthy": true
+    },
+    "Pepper,_bell___Bacterial_spot": {
+      "class_id": 18,
+      "class_name": "Pepper,_bell___Bacterial_spot",
+      "label": "Pepper,_bell | Bacterial spot",
+      "plant": "Pepper,_bell",
+      "disease": "Bacterial spot",
+      "is_healthy": false
+    },
+    "Pepper,_bell___healthy": {
+      "class_id": 19,
+      "class_name": "Pepper,_bell___healthy",
+      "label": "Pepper,_bell | healthy",
+      "plant": "Pepper,_bell",
+      "disease": "healthy",
+      "is_healthy": true
+    },
+    "Potato___Early_blight": {
+      "class_id": 20,
+      "class_name": "Potato___Early_blight",
+      "label": "Potato | Early blight",
+      "plant": "Potato",
+      "disease": "Early blight",
+      "is_healthy": false
+    },
+    "Potato___Late_blight": {
+      "class_id": 21,
+      "class_name": "Potato___Late_blight",
+      "label": "Potato | Late blight",
+      "plant": "Potato",
+      "disease": "Late blight",
+      "is_healthy": false
+    },
+    "Potato___healthy": {
+      "class_id": 22,
+      "class_name": "Potato___healthy",
+      "label": "Potato | healthy",
+      "plant": "Potato",
+      "disease": "healthy",
+      "is_healthy": true
+    },
+    "Raspberry___healthy": {
+      "class_id": 23,
+      "class_name": "Raspberry___healthy",
+      "label": "Raspberry | healthy",
+      "plant": "Raspberry",
+      "disease": "healthy",
+      "is_healthy": true
+    },
+    "Soybean___healthy": {
+      "class_id": 24,
+      "class_name": "Soybean___healthy",
+      "label": "Soybean | healthy",
+      "plant": "Soybean",
+      "disease": "healthy",
+      "is_healthy": true
+    },
+    "Squash___Powdery_mildew": {
+      "class_id": 25,
+      "class_name": "Squash___Powdery_mildew",
+      "label": "Squash | Powdery mildew",
+      "plant": "Squash",
+      "disease": "Powdery mildew",
+      "is_healthy": false
+    },
+    "Strawberry___Leaf_scorch": {
+      "class_id": 26,
+      "class_name": "Strawberry___Leaf_scorch",
+      "label": "Strawberry | Leaf scorch",
+      "plant": "Strawberry",
+      "disease": "Leaf scorch",
+      "is_healthy": false
+    },
+    "Strawberry___healthy": {
+      "class_id": 27,
+      "class_name": "Strawberry___healthy",
+      "label": "Strawberry | healthy",
+      "plant": "Strawberry",
+      "disease": "healthy",
+      "is_healthy": true
+    },
+    "Tomato___Bacterial_spot": {
+      "class_id": 28,
+      "class_name": "Tomato___Bacterial_spot",
+      "label": "Tomato | Bacterial spot",
+      "plant": "Tomato",
+      "disease": "Bacterial spot",
+      "is_healthy": false
+    },
+    "Tomato___Early_blight": {
+      "class_id": 29,
+      "class_name": "Tomato___Early_blight",
+      "label": "Tomato | Early blight",
+      "plant": "Tomato",
+      "disease": "Early blight",
+      "is_healthy": false
+    },
+    "Tomato___Late_blight": {
+      "class_id": 30,
+      "class_name": "Tomato___Late_blight",
+      "label": "Tomato | Late blight",
+      "plant": "Tomato",
+      "disease": "Late blight",
+      "is_healthy": false
+    },
+    "Tomato___Leaf_Mold": {
+      "class_id": 31,
+      "class_name": "Tomato___Leaf_Mold",
+      "label": "Tomato | Leaf Mold",
+      "plant": "Tomato",
+      "disease": "Leaf Mold",
+      "is_healthy": false
+    },
+    "Tomato___Septoria_leaf_spot": {
+      "class_id": 32,
+      "class_name": "Tomato___Septoria_leaf_spot",
+      "label": "Tomato | Septoria leaf spot",
+      "plant": "Tomato",
+      "disease": "Septoria leaf spot",
+      "is_healthy": false
+    },
+    "Tomato___Spider_mites Two-spotted_spider_mite": {
+      "class_id": 33,
+      "class_name": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "label": "Tomato | Spider mites Two-spotted spider mite",
+      "plant": "Tomato",
+      "disease": "Spider mites Two-spotted spider mite",
+      "is_healthy": false
+    },
+    "Tomato___Target_Spot": {
+      "class_id": 34,
+      "class_name": "Tomato___Target_Spot",
+      "label": "Tomato | Target Spot",
+      "plant": "Tomato",
+      "disease": "Target Spot",
+      "is_healthy": false
+    },
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+      "class_id": 35,
+      "class_name": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "label": "Tomato | Tomato Yellow Leaf Curl Virus",
+      "plant": "Tomato",
+      "disease": "Tomato Yellow Leaf Curl Virus",
+      "is_healthy": false
+    },
+    "Tomato___Tomato_mosaic_virus": {
+      "class_id": 36,
+      "class_name": "Tomato___Tomato_mosaic_virus",
+      "label": "Tomato | Tomato mosaic virus",
+      "plant": "Tomato",
+      "disease": "Tomato mosaic virus",
+      "is_healthy": false
+    },
+    "Tomato___healthy": {
+      "class_id": 37,
+      "class_name": "Tomato___healthy",
+      "label": "Tomato | healthy",
+      "plant": "Tomato",
+      "disease": "healthy",
+      "is_healthy": true
+    }
+  },
+  "selected_hyperparameters": {
+    "n_estimators": 200,
+    "max_depth": 24,
+    "min_samples_leaf": 1
+  },
+  "input_schema": {
+    "input_type": "leaf_image",
+    "image_size": [
+      64,
+      64
+    ],
+    "image_size_units": "[width, height] in pixels after deterministic resize",
+    "color_mode": "RGB",
+    "feature_extraction": "hog_color_texture",
+    "feature_extraction_version": "v1",
+    "feature_dimension": 1808,
+    "feature_groups": [
+      {
+        "name": "hog",
+        "start": 0,
+        "end": 1764,
+        "dim": 1764,
+        "description": "HOG on grayscale (orientations=9, pixels_per_cell=(8, 8), cells_per_block=(2, 2), block_norm=L2-Hys)"
+      },
+      {
+        "name": "hsv_h",
+        "start": 1764,
+        "end": 1776,
+        "dim": 12,
+        "description": "Hue histogram density (bins over [0,1])"
+      },
+      {
+        "name": "hsv_s",
+        "start": 1776,
+        "end": 1784,
+        "dim": 8,
+        "description": "Saturation histogram density (bins over [0,1])"
+      },
+      {
+        "name": "hsv_v",
+        "start": 1784,
+        "end": 1792,
+        "dim": 8,
+        "description": "Value histogram density (bins over [0,1])"
+      },
+      {
+        "name": "lbp",
+        "start": 1792,
+        "end": 1802,
+        "dim": 10,
+        "description": "Uniform LBP (P=8, R=1) histogram over bins 0..9"
+      },
+      {
+        "name": "gray_stats",
+        "start": 1802,
+        "end": 1808,
+        "dim": 6,
+        "description": "[mean, std, mean|dx|, mean|dy|, p05, p95] of grayscale"
+      }
+    ],
+    "feature_extraction_config": {
+      "image_size": [
+        64,
+        64
+      ],
+      "resize_resample": "bilinear",
+      "color_mode": "RGB",
+      "pixel_scale": 0.00392156862745098,
+      "hog_orientations": 9,
+      "hog_pixels_per_cell": [
+        8,
+        8
+      ],
+      "hog_cells_per_block": [
+        2,
+        2
+      ],
+      "hog_block_norm": "L2-Hys",
+      "hsv_h_bins": 12,
+      "hsv_s_bins": 8,
+      "hsv_v_bins": 8,
+      "lbp_points": 8,
+      "lbp_radius": 1,
+      "lbp_method": "uniform",
+      "lbp_bins": 10,
+      "gray_stats_enabled": true
+    },
+    "accepted_inputs": [
+      "image path (str or pathlib.Path)",
+      "image bytes (bytes / bytearray)",
+      "PIL.Image.Image",
+      "numpy.ndarray (H,W) grayscale or (H,W,3)/(H,W,4) RGB(A)",
+      "list of any of the above (batch)"
+    ],
+    "limits": {
+      "max_input_bytes": 67108864,
+      "max_image_pixels": 40000000
+    }
+  },
+  "output_schema": {
+    "project": "images",
+    "model_name": "<string>",
+    "predictions": [
+      {
+        "label": "human-readable class label (class_label_map value)",
+        "class_id": "integer index in metadata class_names order",
+        "class_name": "raw PlantVillage folder class name",
+        "plant": "species label",
+        "disease": "disease condition label, or 'healthy'",
+        "is_healthy": "boolean",
+        "confidence": "float in [0,1] from predict_proba, or null when unavailable"
+      }
+    ],
+    "n": "<int>"
+  },
+  "confidence_policy": "The saved model exposes predict_proba(); confidence is the predicted class probability aligned via model.classes_.",
+  "has_predict_proba": true,
+  "metrics": {
+    "selection_metric": "macro_f1",
+    "validation": {
+      "accuracy": 0.8091531021467328,
+      "balanced_accuracy": 0.6764105442028582,
+      "macro_precision": 0.8165506768298442,
+      "macro_recall": 0.6764105442028582,
+      "macro_f1": 0.7109163662810287,
+      "weighted_f1": 0.7923592823015625
+    },
+    "held_out_test": {
+      "accuracy": 0.7986472424557752,
+      "balanced_accuracy": 0.6802965882798429,
+      "macro_precision": 0.8047078753702787,
+      "macro_recall": 0.6802965882798429,
+      "macro_f1": 0.7046084561133746,
+      "weighted_f1": 0.780913144837781
+    },
+    "tuning_cv": {
+      "linear_svc": {
+        "best_params": {
+          "C": 0.005,
+          "class_weight": "balanced"
+        },
+        "best_cv_macro_f1": 0.5641140374489777
+      },
+      "random_forest": {
+        "best_params": {
+          "n_estimators": 200,
+          "max_depth": 24,
+          "min_samples_leaf": 1
+        },
+        "best_cv_macro_f1": 0.5506099192504124
+      },
+      "knn": {
+        "best_params": {
+          "n_neighbors": 5,
+          "weights": "distance",
+          "metric": "manhattan"
+        },
+        "best_cv_macro_f1": 0.5199518652773856
+      }
+    }
+  },
+  "selection": {
+    "rule": "Highest validation macro_f1; ties broken by higher validation accuracy, then model family name (A->Z). The held-out test partition is never used for selection.",
+    "selected_family": "random_forest",
+    "ranking": [
+      "random_forest",
+      "linear_svc",
+      "knn"
+    ],
+    "validation_macro_f1": {
+      "random_forest": 0.7109163662810287,
+      "linear_svc": 0.672072852634108,
+      "knn": 0.6263047685812564
+    },
+    "validation_accuracy": {
+      "random_forest": 0.8091531021467328,
+      "linear_svc": 0.7537154989384289,
+      "knn": 0.7270582684595424
+    },
+    "selection_data": "validation only; prior RF test exposure disclosed in handoff",
+    "selected_params": {
+      "linear_svc": {
+        "C": 0.005,
+        "class_weight": "balanced"
+      },
+      "random_forest": {
+        "n_estimators": 200,
+        "max_depth": 24,
+        "min_samples_leaf": 1
+      },
+      "knn": {
+        "n_neighbors": 5,
+        "weights": "distance",
+        "metric": "manhattan"
+      }
+    },
+    "validation_metrics": {
+      "linear_svc": {
+        "accuracy": 0.7537154989384289,
+        "balanced_accuracy": 0.7215534896178817,
+        "macro_precision": 0.6569804475646045,
+        "macro_recall": 0.7215534896178817,
+        "macro_f1": 0.672072852634108,
+        "weighted_f1": 0.7488266325848049
+      },
+      "random_forest": {
+        "accuracy": 0.8091531021467328,
+        "balanced_accuracy": 0.6764105442028582,
+        "macro_precision": 0.8165506768298442,
+        "macro_recall": 0.6764105442028582,
+        "macro_f1": 0.7109163662810287,
+        "weighted_f1": 0.7923592823015625
+      },
+      "knn": {
+        "accuracy": 0.7270582684595424,
+        "balanced_accuracy": 0.6380940151793999,
+        "macro_precision": 0.6765594011974002,
+        "macro_recall": 0.6380940151793999,
+        "macro_f1": 0.6263047685812564,
+        "weighted_f1": 0.7091035428084065
+      }
+    }
+  },
+  "evaluation_protocol": {
+    "tuning": "3 group-safe CV folds on train-fit subset",
+    "validation": "all three fitted on complete train-fit; selected by validation macro-F1",
+    "held_out_test": "all three frozen models evaluated after selection; CP03 and R1 test exposure disclosed",
+    "artifact": "selected frozen train-fit estimator"
+  },
+  "dataset": {
+    "name": "PlantVillage",
+    "manifest": "data/plant_disease/manifest.json",
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset.git",
+    "source_revision": "7f7ecc7e1eaca78107e3affe7cb5abd9427e139a",
+    "inventory_digest_sha256": "2ffd30e9502df7518ccf0481c6f6aa82ac8f478a538c8a27e48967abef7300ae",
+    "images_total": 54305,
+    "classes": 38,
+    "species": 14,
+    "license": "CC BY-SA 3.0 (declared in README_HF.md and plant_village.py)"
+  },
+  "splits": {
+    "split_summary": "results/images/split_summary.json",
+    "split_assignment_digest_sha256": "63878c9fc1f62e5a5f55e531e76140152eeceb009df8b9d1c7216b78c0fd9f87",
+    "counts": {
+      "total_images_on_disk": 54305,
+      "excluded_images": 21,
+      "eligible_images": 54284,
+      "test": 11532,
+      "train_pool": 42752,
+      "validation": 4239,
+      "train_fit": 38513,
+      "tuning_subset": 10859
+    }
+  },
+  "feature_extraction": {
+    "name": "hog_color_texture",
+    "version": "v1",
+    "dimension": 1808,
+    "config_sha256": "395274c56cadd26f2535297c7ae7af870c1633e6a634757dc9583e66bf198f02"
+  },
+  "trained_at": "2026-12-14T23:07:02.371148+00:00",
+  "training_source_revision": "e936d84704898d8081dada1d3db69704d828c587",
+  "artifact_publication_revision": null,
+  "dataset_manifest": "data/plant_disease/manifest.json",
+  "result_files": {
+    "model_comparison": "results/images/model_comparison.csv",
+    "tuning_results": "results/images/tuning_results.csv",
+    "data_quality": "results/images/data_quality.json",
+    "split_summary": "results/images/split_summary.json",
+    "grouping_audit": "results/images/grouping_audit.json",
+    "feature_config": "results/images/feature_config.json",
+    "per_class_metrics_test": "results/images/per_class_metrics_test.csv",
+    "confusion_matrix_test": "results/images/confusion_matrix_test.csv",
+    "error_analysis": "results/images/error_analysis.json",
+    "demo_examples": "results/images/demo_examples.json",
+    "handoff": "results/images/handoff.md",
+    "model_selection": "results/images/model_selection.json",
+    "verified_group_diagnostic": "results/images/verified_group_test_diagnostic.json"
+  },
+  "notes": "Laboratory PlantVillage data, not field validation. CP03 and R1 test partitions were previously observed. Inferred groups are not verified physical leaf IDs."
+}

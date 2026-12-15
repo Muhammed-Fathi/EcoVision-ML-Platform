@@ -1,0 +1,3538 @@
+{
+  "server_command": "python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000",
+  "platform": "Linux",
+  "checks": [
+    {
+      "check": "root",
+      "method": "GET",
+      "path": "/",
+      "status_code": 200,
+      "http_elapsed_ms": 59.79,
+      "content_type": "application/json",
+      "body": {
+        "service": "ecovision-backend",
+        "version": "1.0.0",
+        "api_prefix": "/api/v1",
+        "docs_url": "/docs",
+        "openapi_url": "/openapi.json",
+        "health_live": "/api/v1/health/live",
+        "health_ready": "/api/v1/health/ready"
+      }
+    },
+    {
+      "check": "health_live",
+      "method": "GET",
+      "path": "/api/v1/health/live",
+      "status_code": 200,
+      "http_elapsed_ms": 25.92,
+      "content_type": "application/json",
+      "body": {
+        "status": "ok",
+        "service": "ecovision-backend",
+        "api_version": "1.0.0"
+      }
+    },
+    {
+      "check": "health_ready",
+      "method": "GET",
+      "path": "/api/v1/health/ready",
+      "status_code": 200,
+      "http_elapsed_ms": 26.35,
+      "content_type": "application/json",
+      "body": {
+        "status": "ready",
+        "ready": true,
+        "api_version": "1.0.0",
+        "inference_loading_mode": "per_request_joblib_load (existing src.*.inference modules reload the artifact on each predict call)",
+        "max_concurrent_inferences": 1,
+        "projects": {
+          "regression": {
+            "project": "regression",
+            "ready": true,
+            "status": "ready",
+            "model_exists": true,
+            "metadata_exists": true,
+            "metadata_valid": true,
+            "expected_sha256": "28b84ba98069bedff7afc48112ae1762ef94310027d80ce55a3048737518b002",
+            "actual_sha256": "28b84ba98069bedff7afc48112ae1762ef94310027d80ce55a3048737518b002",
+            "sha256_match": true,
+            "expected_size_bytes": 50036225,
+            "actual_size_bytes": 50036225,
+            "size_match": true,
+            "artifact_path": "models/regression/best_model.joblib",
+            "metadata_path": "models/regression/metadata.json",
+            "model_name": "Random Forest",
+            "model_class": "sklearn.ensemble._forest.RandomForestRegressor",
+            "task_type": "regression",
+            "verified_at_utc": "2026-12-14T23:42:06.223717+00:00",
+            "verification_duration_ms": 45.933,
+            "errors": []
+          },
+          "classification": {
+            "project": "classification",
+            "ready": true,
+            "status": "ready",
+            "model_exists": true,
+            "metadata_exists": true,
+            "metadata_valid": true,
+            "expected_sha256": "f208b9803aaac05cfdcd522ec7244133fefd7493436ce121cd15533fd8008912",
+            "actual_sha256": "f208b9803aaac05cfdcd522ec7244133fefd7493436ce121cd15533fd8008912",
+            "sha256_match": true,
+            "expected_size_bytes": 14088049,
+            "actual_size_bytes": 14088049,
+            "size_match": true,
+            "artifact_path": "models/classification/best_model.joblib",
+            "metadata_path": "models/classification/metadata.json",
+            "model_name": "HistGradientBoosting",
+            "model_class": "sklearn.pipeline.Pipeline",
+            "task_type": "multiclass_classification",
+            "verified_at_utc": "2026-12-14T23:42:06.237644+00:00",
+            "verification_duration_ms": 13.482,
+            "errors": []
+          },
+          "images": {
+            "project": "images",
+            "ready": true,
+            "status": "ready",
+            "model_exists": true,
+            "metadata_exists": true,
+            "metadata_valid": true,
+            "expected_sha256": "fa520efffc1e9f701a4572f822b594e9c6c03812885b47767652c971ff7e7f13",
+            "actual_sha256": "fa520efffc1e9f701a4572f822b594e9c6c03812885b47767652c971ff7e7f13",
+            "sha256_match": true,
+            "expected_size_bytes": 90406263,
+            "actual_size_bytes": 90406263,
+            "size_match": true,
+            "artifact_path": "models/images/best_model.joblib",
+            "metadata_path": "models/images/metadata.json",
+            "model_name": "RandomForestClassifier (full 1808-d feature vector)",
+            "model_class": "sklearn.ensemble._forest.RandomForestClassifier",
+            "task_type": "image_classification",
+            "verified_at_utc": "2026-12-14T23:42:06.324607+00:00",
+            "verification_duration_ms": 86.517,
+            "errors": []
+          }
+        }
+      }
+    },
+    {
+      "check": "swagger_docs",
+      "method": "GET",
+      "path": "/docs",
+      "status_code": 200,
+      "http_elapsed_ms": 25.9,
+      "content_type": "text/html; charset=utf-8",
+      "body_bytes": 963,
+      "body_preview": "\n    <!DOCTYPE html>\n    <html>\n    <head>\n    <link type=\"text/css\" rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css\">\n    <link rel=\"shortcut icon\" href=\"https://"
+    },
+    {
+      "check": "openapi_json",
+      "method": "GET",
+      "path": "/openapi.json",
+      "status_code": 200,
+      "http_elapsed_ms": 57.7,
+      "content_type": "application/json",
+      "body_summary": {
+        "title": "EcoVision Environmental ML Platform API",
+        "version": "1.0.0",
+        "path_count": 17,
+        "paths": [
+          "/",
+          "/api/v1/datasets",
+          "/api/v1/datasets/{project}",
+          "/api/v1/datasets/{project}/examples",
+          "/api/v1/datasets/{project}/figures/{asset_name}",
+          "/api/v1/datasets/{project}/quality",
+          "/api/v1/datasets/{project}/splits",
+          "/api/v1/health/live",
+          "/api/v1/health/ready",
+          "/api/v1/models",
+          "/api/v1/models/{project}",
+          "/api/v1/models/{project}/comparison",
+          "/api/v1/models/{project}/metrics",
+          "/api/v1/models/{project}/schema",
+          "/api/v1/predict/classification",
+          "/api/v1/predict/images",
+          "/api/v1/predict/regression"
+        ]
+      }
+    },
+    {
+      "check": "models_list",
+      "method": "GET",
+      "path": "/api/v1/models",
+      "status_code": 200,
+      "http_elapsed_ms": 29.22,
+      "content_type": "application/json",
+      "body": {
+        "total_projects": 3,
+        "total_required_model_families": 15,
+        "total_evaluated_model_families": 15,
+        "models": [
+          {
+            "project": "regression",
+            "phase": "A1",
+            "title": "Air Pollution Forecasting (Beijing PM2.5)",
+            "task_type": "regression",
+            "model_name": "Random Forest",
+            "model_class": "sklearn.ensemble._forest.RandomForestRegressor",
+            "ready": true,
+            "artifact_status": "ready",
+            "required_model_families": 6,
+            "evaluated_model_families": 6,
+            "selection_metric": "validation RMSE",
+            "artifact_path": "models/regression/best_model.joblib",
+            "artifact_sha256_expected": "28b84ba98069bedff7afc48112ae1762ef94310027d80ce55a3048737518b002",
+            "artifact_size_bytes_expected": 50036225,
+            "headline_validation_metrics": {
+              "fit_seconds_full_train": 268.743,
+              "MAE": 9.752103314176422,
+              "MSE": 399.24698085920073,
+              "RMSE": 19.9811656531645,
+              "R2": 0.9403415079033594
+            },
+            "headline_test_metrics": {
+              "MAE": 10.144122799593944,
+              "MSE": 404.7907135403766,
+              "RMSE": 20.119411361676978,
+              "R2": 0.9529531516123045
+            }
+          },
+          {
+            "project": "classification",
+            "phase": "A2",
+            "title": "Forest Cover Classification (UCI Covertype)",
+            "task_type": "multiclass_classification",
+            "model_name": "HistGradientBoosting",
+            "model_class": "sklearn.pipeline.Pipeline",
+            "ready": true,
+            "artifact_status": "ready",
+            "required_model_families": 6,
+            "evaluated_model_families": 6,
+            "selection_metric": "validation macro_f1",
+            "artifact_path": "models/classification/best_model.joblib",
+            "artifact_sha256_expected": "f208b9803aaac05cfdcd522ec7244133fefd7493436ce121cd15533fd8008912",
+            "artifact_size_bytes_expected": 14088049,
+            "headline_validation_metrics": {
+              "accuracy": 0.9457843767211309,
+              "balanced_accuracy": 0.921318046694732,
+              "macro_precision": 0.9426198515865184,
+              "macro_recall": 0.921318046694732,
+              "macro_f1": 0.931536136952475,
+              "weighted_f1": 0.945670555864026
+            },
+            "headline_test_metrics": {
+              "accuracy": 0.9469088489076556,
+              "balanced_accuracy": 0.9213851423519788,
+              "macro_precision": 0.9460727376092544,
+              "macro_recall": 0.9213851423519788,
+              "macro_f1": 0.9332059363358728,
+              "weighted_f1": 0.9467921337249438
+            }
+          },
+          {
+            "project": "images",
+            "phase": "A3",
+            "title": "Plant Disease Image Classification (PlantVillage)",
+            "task_type": "image_classification",
+            "model_name": "RandomForestClassifier (full 1808-d feature vector)",
+            "model_class": "sklearn.ensemble._forest.RandomForestClassifier",
+            "ready": true,
+            "artifact_status": "ready",
+            "required_model_families": 3,
+            "evaluated_model_families": 3,
+            "selection_metric": "validation macro_f1",
+            "artifact_path": "models/images/best_model.joblib",
+            "artifact_sha256_expected": "fa520efffc1e9f701a4572f822b594e9c6c03812885b47767652c971ff7e7f13",
+            "artifact_size_bytes_expected": 90406263,
+            "headline_validation_metrics": {
+              "accuracy": 0.8091531021467328,
+              "balanced_accuracy": 0.6764105442028582,
+              "macro_precision": 0.8165506768298442,
+              "macro_recall": 0.6764105442028582,
+              "macro_f1": 0.7109163662810287,
+              "weighted_f1": 0.7923592823015625
+            },
+            "headline_test_metrics": {
+              "accuracy": 0.7986472424557752,
+              "balanced_accuracy": 0.6802965882798429,
+              "macro_precision": 0.8047078753702787,
+              "macro_recall": 0.6802965882798429,
+              "macro_f1": 0.7046084561133746,
+              "weighted_f1": 0.780913144837781
+            }
+          }
+        ]
+      }
+    },
+    {
+      "check": "datasets_list",
+      "method": "GET",
+      "path": "/api/v1/datasets",
+      "status_code": 200,
+      "http_elapsed_ms": 69.96,
+      "content_type": "application/json",
+      "body": {
+        "total_datasets": 3,
+        "datasets": [
+          {
+            "project": "regression",
+            "phase": "A1",
+            "dataset_name": "Beijing Multi-Site Air-Quality Data",
+            "source_url": "https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data",
+            "license": "CC BY 4.0",
+            "record_count_before": 420768,
+            "record_count_after": 410000,
+            "train_count": 286840,
+            "validation_count": 61449,
+            "test_count": 61711,
+            "split_strategy": "global chronological train/validation/test on the shared hourly timeline (all stations share the same boundaries); timestamp-aware TimeSeriesSplit cross-validation inside the training partition"
+          },
+          {
+            "project": "classification",
+            "phase": "A2",
+            "dataset_name": "UCI Covertype (Forest Cover Type)",
+            "source_url": "https://archive.ics.uci.edu/dataset/31/covertype",
+            "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+            "record_count_before": 581012,
+            "record_count_after": 581012,
+            "train_count": 406708,
+            "validation_count": 87152,
+            "test_count": 87152,
+            "split_strategy": "stratified_group_70_15_15 (group-aware: identical feature vectors co-located in a single partition; groups are singletons for this dataset because it contains no duplicate feature rows)"
+          },
+          {
+            "project": "images",
+            "phase": "A3",
+            "dataset_name": "PlantVillage",
+            "source_url": "https://github.com/spMohanty/PlantVillage-Dataset.git",
+            "license": "CC BY-SA 3.0 (declared in README_HF.md and plant_village.py)",
+            "record_count_before": 54305,
+            "record_count_after": 54284,
+            "train_count": 38513,
+            "validation_count": 4239,
+            "test_count": 11532,
+            "split_strategy": "leaf_group_aware: authors' official held-out test assignment (data_distribution_for_SVM/test_mapping.txt) with conservative group-completion repair; group-safe class-stratified validation fold and 3-fold CV inside the training partition; group-safe class-stratified tuning subset inside train_fit"
+          }
+        ]
+      }
+    },
+    {
+      "check": "model_detail_regression",
+      "method": "GET",
+      "path": "/api/v1/models/regression",
+      "status_code": 200,
+      "http_elapsed_ms": 25.37,
+      "content_type": "application/json",
+      "body": {
+        "project": "regression",
+        "phase": "A1",
+        "title": "Air Pollution Forecasting (Beijing PM2.5)",
+        "task_type": "regression",
+        "model_name": "Random Forest",
+        "model_library": "scikit-learn",
+        "model_class": "sklearn.ensemble._forest.RandomForestRegressor",
+        "target": "PM2.5 concentration (ug/m^3) at the same station exactly one hour after the forecast issuance timestamp t",
+        "random_state": 42,
+        "training_notebook": "notebooks/01_air_pollution_regression.ipynb",
+        "trained_at": "2026-12-14T18:48:00.543663+00:00",
+        "training_source_revision": "202171f7af48fa2db262b103b079ffec9bf576d6",
+        "artifact_publication_revision": null,
+        "dataset_manifest": "data/air_quality/manifest.json",
+        "feature_count": 37,
+        "class_count": null,
+        "selected_hyperparameters": null,
+        "selection_metric": "validation RMSE",
+        "has_predict_proba": null,
+        "confidence_policy": null,
+        "artifact": {
+          "project": "regression",
+          "ready": true,
+          "status": "ready",
+          "model_exists": true,
+          "metadata_exists": true,
+          "metadata_valid": true,
+          "expected_sha256": "28b84ba98069bedff7afc48112ae1762ef94310027d80ce55a3048737518b002",
+          "actual_sha256": "28b84ba98069bedff7afc48112ae1762ef94310027d80ce55a3048737518b002",
+          "sha256_match": true,
+          "expected_size_bytes": 50036225,
+          "actual_size_bytes": 50036225,
+          "size_match": true,
+          "artifact_path": "models/regression/best_model.joblib",
+          "metadata_path": "models/regression/metadata.json",
+          "model_name": "Random Forest",
+          "model_class": "sklearn.ensemble._forest.RandomForestRegressor",
+          "task_type": "regression",
+          "verified_at_utc": "2026-12-14T23:42:06.223717+00:00",
+          "verification_duration_ms": 45.933,
+          "errors": []
+        },
+        "validation_metrics": {
+          "fit_seconds_full_train": 268.743,
+          "MAE": 9.752103314176422,
+          "MSE": 399.24698085920073,
+          "RMSE": 19.9811656531645,
+          "R2": 0.9403415079033594
+        },
+        "test_metrics": {
+          "MAE": 10.144122799593944,
+          "MSE": 404.7907135403766,
+          "RMSE": 20.119411361676978,
+          "R2": 0.9529531516123045
+        },
+        "notes": "One-hour-ahead PM2.5 regression for 12 Beijing stations. Features are causal (current observations + trailing history only); preprocessing is fitted inside the pipeline on training data only; splits are global and chronological with timestamp-aware CV inside the training partition. The test partition was evaluated only after model selection was frozen. Official UCI archive byte identity is NOT verified (network-restricted acquisition, checksum-verified mirror). Persistence is reported as a reference baseline and is not one of the six algorithms. Partition boundaries are enforced on target time (target_timestamp = issuance_ts + 1h) with explicit purging at both outer boundaries and inside every CV fold. Full-test and matched-test metrics are kept as separate, explicitly labelled populations.",
+        "limitations": [
+          "Mirror provenance: the official UCI host was unreachable in the acquisition sandbox; data came from a checksum-verified third-party mirror (Afkerian GitHub mirror, rev c9dad8478b813eccbd5da904b66d8c71c6ee6e36). Official UCI archive byte identity is NOT_VERIFIED because UCI publishes no authoritative archive checksum. License CC BY 4.0 was confirmed by central engineering review against the official UCI page.",
+          "Training-source provenance discrepancy: models/regression/metadata.json records training_source_revision=202171f7af48fa2db262b103b079ffec9bf576d6 (the pre-R1 entry HEAD at notebook execution time), even though the artifact and metadata were generated during the A1-CP04-R1 run (trained_at=2026-12-14T18:48:00.543663+00:00) and subsequently committed at 6363bcdb5622ac24545ed9dc9d7354a8ffe09ed1. Historical metadata is preserved unmodified rather than retroactively rewritten.",
+          "Chronological evaluation & prior test exposure: test metrics from an earlier pre-R1 revision were observed before strict target-time partition isolation (C01) was corrected. Published figures come from the fixed R1 protocol re-run and must not be claimed as a previously unseen, independent external test.",
+          "Temporal and spatial scope: 1-hour-ahead horizon only across 12 fixed Beijing sites (2013-2017). Relationships may not transfer to later years or unseen stations.",
+          "Evaluation populations: full test (n=61,711) and persistence-matched test (n=61,238) are kept strictly separate and never mixed. Persistence is a reference baseline, not one of the six required model families.",
+          "History requirement: inference requires exactly 168 consecutive hourly trailing records ending at t-1h (Beijing local time, UTC+8). Missing history is never fabricated."
+        ],
+        "figures": [
+          {
+            "asset_id": "01_missing_values",
+            "filename": "01_missing_values.png",
+            "url": "/api/v1/datasets/regression/figures/01_missing_values.png",
+            "size_bytes": 189236,
+            "media_type": "image/png"
+          },
+          {
+            "asset_id": "02_target_distribution",
+            "filename": "02_target_distribution.png",
+            "url": "/api/v1/datasets/regression/figures/02_target_distribution.png",
+            "size_bytes": 94489,
+            "media_type": "image/png"
+          },
+          {
+            "asset_id": "03_temporal_trends",
+            "filename": "03_temporal_trends.png",
+            "url": "/api/v1/datasets/regression/figures/03_temporal_trends.png",
+            "size_bytes": 310447,
+            "media_type": "image/png"
+          },
+          {
+            "asset_id": "04_station_and_relationships",
+            "filename": "04_station_and_relationships.png",
+            "url": "/api/v1/datasets/regression/figures/04_station_and_relationships.png",
+            "size_bytes": 466959,
+            "media_type": "image/png"
+          },
+          {
+            "asset_id": "05_feature_correlations",
+            "filename": "05_feature_correlations.png",
+            "url": "/api/v1/datasets/regression/figures/05_feature_correlations.png",
+            "size_bytes": 207492,
+            "media_type": "image/png"
+          },
+          {
+            "asset_id": "06_model_comparison_and_errors",
+            "filename": "06_model_comparison_and_errors.png",
+            "url": "/api/v1/datasets/regression/figures/06_model_comparison_and_errors.png",
+            "size_bytes": 537754,
+            "media_type": "image/png"
+          },
+          {
+            "asset_id": "07_error_by_hour_and_season",
+            "filename": "07_error_by_hour_and_season.png",
+            "url": "/api/v1/datasets/regression/figures/07_error_by_hour_and_season.png",
+            "size_bytes": 101014,
+            "media_type": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "check": "model_schema_regression",
+      "method": "GET",
+      "path": "/api/v1/models/regression/schema",
+      "status_code": 200,
+      "http_elapsed_ms": 24.54,
+      "content_type": "application/json",
+      "body_summary": {
+        "project": "regression",
+        "model_name": "Random Forest",
+        "task_type": "regression",
+        "extra_keys": [
+          "engineered_feature_names",
+          "history_hours",
+          "horizon_hours",
+          "stations",
+          "target_definition",
+          "timezone",
+          "ui_guidance",
+          "wind_directions"
+        ]
+      }
+    },
+    {
+      "check": "model_metrics_regression",
+      "method": "GET",
+      "path": "/api/v1/models/regression/metrics",
+      "status_code": 200,
+      "http_elapsed_ms": 25.27,
+      "content_type": "application/json",
+      "body": {
+        "project": "regression",
+        "model_name": "Random Forest",
+        "selection_metric": "validation RMSE",
+        "validation": {
+          "fit_seconds_full_train": 268.743,
+          "MAE": 9.752103314176422,
+          "MSE": 399.24698085920073,
+          "RMSE": 19.9811656531645,
+          "R2": 0.9403415079033594
+        },
+        "test": {
+          "MAE": 10.144122799593944,
+          "MSE": 404.7907135403766,
+          "RMSE": 20.119411361676978,
+          "R2": 0.9529531516123045
+        },
+        "additional_populations": {
+          "evaluation_populations": {
+            "full_test": {
+              "n": 61711,
+              "definition": "every eligible row of the held-out test partition",
+              "methods": [
+                "Linear Regression",
+                "Ridge Regression",
+                "Linear SVR",
+                "Decision Tree",
+                "Random Forest",
+                "Hist Gradient Boosting"
+              ],
+              "note": "persistence is undefined here (PM2.5(t) may be missing)"
+            },
+            "matched_test": {
+              "n": 61238,
+              "definition": "test rows where PM2.5(t) is observed, so persistence is defined",
+              "methods": [
+                "Linear Regression",
+                "Ridge Regression",
+                "Linear SVR",
+                "Decision Tree",
+                "Random Forest",
+                "Hist Gradient Boosting",
+                "Persistence (PM2.5 at t carried forward)"
+              ]
+            },
+            "rule": "the two populations are reported and plotted separately and never mixed",
+            "columns": "model_comparison.csv test_* = full, test_matched_* = matched"
+          },
+          "matched_test_records": 61238,
+          "selected_model_test_matched": {
+            "population_n": 61238,
+            "MAE": 10.015077226733137,
+            "MSE": 394.8742608196925,
+            "RMSE": 19.871443350187032,
+            "R2": 0.9542597503343673
+          }
+        },
+        "reference_baselines": {
+          "persistence_test_matched": {
+            "MAE": 10.731179986283028,
+            "MSE": 458.1509193637937,
+            "RMSE": 21.404460267986057,
+            "R2": 0.9469301002482713
+          },
+          "note": "Persistence baseline is defined only on matched_test (n=61,238) and is not one of the 6 model families."
+        },
+        "cross_check": {
+          "matches_comparison_csv": true,
+          "comparison_file": "results/regression/model_comparison.csv",
+          "checks": {
+            "validation.MAE": true,
+            "validation.MSE": true,
+            "validation.RMSE": true,
+            "validation.R2": true,
+            "test.MAE": true,
+            "test.MSE": true,
+            "test.RMSE": true,
+            "test.R2": true
+          },
+          "notes": []
+        },
+        "limitations": [
+          "Mirror provenance: the official UCI host was unreachable in the acquisition sandbox; data came from a checksum-verified third-party mirror (Afkerian GitHub mirror, rev c9dad8478b813eccbd5da904b66d8c71c6ee6e36). Official UCI archive byte identity is NOT_VERIFIED because UCI publishes no authoritative archive checksum. License CC BY 4.0 was confirmed by central engineering review against the official UCI page.",
+          "Training-source provenance discrepancy: models/regression/metadata.json records training_source_revision=202171f7af48fa2db262b103b079ffec9bf576d6 (the pre-R1 entry HEAD at notebook execution time), even though the artifact and metadata were generated during the A1-CP04-R1 run (trained_at=2026-12-14T18:48:00.543663+00:00) and subsequently committed at 6363bcdb5622ac24545ed9dc9d7354a8ffe09ed1. Historical metadata is preserved unmodified rather than retroactively rewritten.",
+          "Chronological evaluation & prior test exposure: test metrics from an earlier pre-R1 revision were observed before strict target-time partition isolation (C01) was corrected. Published figures come from the fixed R1 protocol re-run and must not be claimed as a previously unseen, independent external test.",
+          "Temporal and spatial scope: 1-hour-ahead horizon only across 12 fixed Beijing sites (2013-2017). Relationships may not transfer to later years or unseen stations.",
+          "Evaluation populations: full test (n=61,711) and persistence-matched test (n=61,238) are kept strictly separate and never mixed. Persistence is a reference baseline, not one of the six required model families.",
+          "History requirement: inference requires exactly 168 consecutive hourly trailing records ending at t-1h (Beijing local time, UTC+8). Missing history is never fabricated."
+        ]
+      }
+    },
+    {
+      "check": "model_comparison_regression",
+      "method": "GET",
+      "path": "/api/v1/models/regression/comparison",
+      "status_code": 200,
+      "http_elapsed_ms": 26.29,
+      "content_type": "application/json",
+      "body": {
+        "project": "regression",
+        "phase": "A1",
+        "required_model_families": 6,
+        "evaluated_model_families": 6,
+        "selected_model": "Random Forest",
+        "selection_metric": "validation RMSE",
+        "models": [
+          {
+            "model_name": "linear_regression",
+            "model_title": "Linear Regression",
+            "search_strategy": "none (documented untuned baseline)",
+            "best_params": {},
+            "cv_rmse_mean": 20.035917565662416,
+            "cv_rmse_std": 2.2707608512816697,
+            "train_seconds_final_fit": 1.284,
+            "tuning_seconds": 4.035,
+            "validation_MAE": 10.725201450606088,
+            "validation_MSE": 441.0395090130479,
+            "validation_RMSE": 21.000940669718773,
+            "validation_R2": 0.9340965534513576,
+            "test_MAE": 10.965730103820375,
+            "test_MSE": 443.94858151750856,
+            "test_RMSE": 21.070087363784435,
+            "test_R2": 0.9484020237917258,
+            "test_population_n": 61711,
+            "test_matched_MAE": 10.681315572464497,
+            "test_matched_MSE": 413.72320188282924,
+            "test_matched_RMSE": 20.34018686941763,
+            "test_matched_R2": 0.9520763837397177,
+            "test_matched_population_n": 61238,
+            "is_best": false,
+            "notes": "evaluated on the held-out test set after selection was frozen"
+          },
+          {
+            "model_name": "ridge",
+            "model_title": "Ridge Regression",
+            "search_strategy": "grid",
+            "best_params": {
+              "model__alpha": 100.0
+            },
+            "cv_rmse_mean": 20.029925618348983,
+            "cv_rmse_std": 2.2534750225755724,
+            "train_seconds_final_fit": 1.021,
+            "tuning_seconds": 7.061,
+            "validation_MAE": 10.73129714271528,
+            "validation_MSE": 441.35660957475477,
+            "validation_RMSE": 21.008488988376932,
+            "validation_R2": 0.9340491698961615,
+            "test_MAE": 10.971998797796529,
+            "test_MSE": 444.22790839411,
+            "test_RMSE": 21.076714838752977,
+            "test_R2": 0.9483695589925728,
+            "test_population_n": 61711,
+            "test_matched_MAE": 10.68842090322758,
+            "test_matched_MSE": 414.1697337129657,
+            "test_matched_RMSE": 20.351160500398144,
+            "test_matched_R2": 0.9520246597368625,
+            "test_matched_population_n": 61238,
+            "is_best": false,
+            "notes": "evaluated on the held-out test set after selection was frozen"
+          },
+          {
+            "model_name": "linear_svr",
+            "model_title": "Linear SVR",
+            "search_strategy": "randomized",
+            "best_params": {
+              "model__C": 0.1,
+              "model__epsilon": 0.05
+            },
+            "cv_rmse_mean": 20.035689681229588,
+            "cv_rmse_std": 2.2685350769233104,
+            "train_seconds_final_fit": 4.61,
+            "tuning_seconds": 23.962,
+            "validation_MAE": 10.729090530358024,
+            "validation_MSE": 441.10762874747473,
+            "validation_RMSE": 21.002562432890773,
+            "validation_R2": 0.934086374487376,
+            "test_MAE": 10.96890457826683,
+            "test_MSE": 443.9799559900548,
+            "test_RMSE": 21.070831877029793,
+            "test_R2": 0.9483983772899565,
+            "test_population_n": 61711,
+            "test_matched_MAE": 10.684676524571032,
+            "test_matched_MSE": 413.7871199070007,
+            "test_matched_RMSE": 20.341758033832786,
+            "test_matched_R2": 0.952068979797061,
+            "test_matched_population_n": 61238,
+            "is_best": false,
+            "notes": "evaluated on the held-out test set after selection was frozen"
+          },
+          {
+            "model_name": "decision_tree",
+            "model_title": "Decision Tree",
+            "search_strategy": "grid",
+            "best_params": {
+              "model__max_depth": 8,
+              "model__min_samples_leaf": 20
+            },
+            "cv_rmse_mean": 21.443304023902794,
+            "cv_rmse_std": 3.925369380032351,
+            "train_seconds_final_fit": 4.417,
+            "tuning_seconds": 78.622,
+            "validation_MAE": 10.433488836076847,
+            "validation_MSE": 442.3939991190121,
+            "validation_RMSE": 21.033164267865455,
+            "validation_R2": 0.9338941553340124,
+            "test_MAE": 10.880580019373497,
+            "test_MSE": 456.0129622252832,
+            "test_RMSE": 21.354460007812964,
+            "test_R2": 0.9469998397221214,
+            "test_population_n": 61711,
+            "test_matched_MAE": 10.70657254785234,
+            "test_matched_MSE": 438.16238836094595,
+            "test_matched_RMSE": 20.932328784942825,
+            "test_matched_R2": 0.9492454712137568,
+            "test_matched_population_n": 61238,
+            "is_best": false,
+            "notes": "evaluated on the held-out test set after selection was frozen"
+          },
+          {
+            "model_name": "random_forest",
+            "model_title": "Random Forest",
+            "search_strategy": "randomized",
+            "best_params": {
+              "model__max_depth": 20,
+              "model__min_samples_leaf": 5,
+              "model__n_estimators": 96
+            },
+            "cv_rmse_mean": 17.232749445990937,
+            "cv_rmse_std": 3.6797657560978716,
+            "train_seconds_final_fit": 268.743,
+            "tuning_seconds": 598.026,
+            "validation_MAE": 9.752103314176422,
+            "validation_MSE": 399.24698085920073,
+            "validation_RMSE": 19.9811656531645,
+            "validation_R2": 0.9403415079033594,
+            "test_MAE": 10.144122799593944,
+            "test_MSE": 404.7907135403766,
+            "test_RMSE": 20.119411361676978,
+            "test_R2": 0.9529531516123045,
+            "test_population_n": 61711,
+            "test_matched_MAE": 10.015077226733137,
+            "test_matched_MSE": 394.8742608196925,
+            "test_matched_RMSE": 19.871443350187032,
+            "test_matched_R2": 0.9542597503343673,
+            "test_matched_population_n": 61238,
+            "is_best": true,
+            "notes": "selected by validation RMSE; test evaluated once after freezing selection"
+          },
+          {
+            "model_name": "hist_gradient_boosting",
+            "model_title": "Hist Gradient Boosting",
+            "search_strategy": "grid",
+            "best_params": {
+              "model__learning_rate": 0.05,
+              "model__max_iter": 150,
+              "model__max_leaf_nodes": 31
+            },
+            "cv_rmse_mean": 24.47349411729968,
+            "cv_rmse_std": 9.896172729842712,
+            "train_seconds_final_fit": 12.882,
+            "tuning_seconds": 119.898,
+            "validation_MAE": 9.962066695670062,
+            "validation_MSE": 448.9010948716179,
+            "validation_RMSE": 21.18728616108297,
+            "validation_R2": 0.9329218160574737,
+            "test_MAE": 10.270459075130653,
+            "test_MSE": 431.232176875136,
+            "test_RMSE": 20.766130522442932,
+            "test_R2": 0.9498799894199729,
+            "test_population_n": 61711,
+            "test_matched_MAE": 10.097029783636575,
+            "test_matched_MSE": 418.2345338365492,
+            "test_matched_RMSE": 20.45078320838958,
+            "test_matched_R2": 0.9515538137209494,
+            "test_matched_population_n": 61238,
+            "is_best": false,
+            "notes": "evaluated on the held-out test set after selection was frozen"
+          }
+        ],
+        "reference_baselines": [
+          {
+            "model_name": "persistence",
+            "model_title": "Persistence (PM2.5 at t carried forward)",
+            "is_persistence": true,
+            "n_matched_records": 61238,
+            "test_MAE": 10.731179986283028,
+            "test_MSE": 458.1509193637937,
+            "test_RMSE": 21.404460267986057,
+            "test_R2": 0.9469301002482713,
+            "is_reference_baseline": true,
+            "population": "matched_test"
+          }
+        ],
+        "source_file": "results/regression/model_comparison.csv",
+        "notes": [
+          "Full test (n=61,711, test_* columns) and matched test (n=61,238, test_matched_* columns) are distinct evaluation populations and must never be mixed.",
+          "Persistence baseline is separated under reference_baselines and not counted among the 6 models."
+        ]
+      }
+    },
+    {
+      "check": "dataset_detail_regression",
+      "method": "GET",
+      "path": "/api/v1/datasets/regression",
+      "status_code": 200,
+      "http_elapsed_ms": 27.1,
+      "content_type": "application/json",
+      "body_summary": {
+        "project": "regression",
+        "dataset_name": "Beijing Multi-Site Air-Quality Data",
+        "counts": {
+          "record_count_before": 420768,
+          "record_count_after": 410000,
+          "train_count": 286840,
+          "validation_count": 61449,
+          "test_count": 61711,
+          "total_count": 410000
+        },
+        "figure_count": 7,
+        "limitation_count": 6,
+        "response_bytes": 28437
+      }
+    },
+    {
+      "check": "dataset_quality_regression",
+      "method": "GET",
+      "path": "/api/v1/datasets/regression/quality",
+      "status_code": 200,
+      "http_elapsed_ms": 25.93,
+      "content_type": "application/json",
+      "body": {
+        "project": "regression",
+        "source_file": "results/regression/data_quality.json",
+        "dataset_name": "Beijing Multi-Site Air-Quality Data",
+        "source_url": "https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data",
+        "record_count_before": 420768,
+        "record_count_after": 410000,
+        "missing_values_before": {
+          "PM2.5": 8739,
+          "PM10": 6449,
+          "SO2": 9021,
+          "NO2": 12116,
+          "CO": 20701,
+          "O3": 13277,
+          "TEMP": 398,
+          "PRES": 393,
+          "DEWP": 403,
+          "RAIN": 390,
+          "wd": 1822,
+          "WSPM": 318
+        },
+        "missing_values_after": {
+          "pm25_t": 2836,
+          "pm10_t": 2210,
+          "so2_t": 5110,
+          "no2_t": 8080,
+          "co_t": 16575,
+          "o3_t": 9511,
+          "temp_t": 395,
+          "pres_t": 390,
+          "dewp_t": 400,
+          "rain_t": 387,
+          "wspm_t": 315,
+          "pm25_lag1": 3831,
+          "pm25_lag2": 4134,
+          "pm25_lag3": 4596,
+          "pm25_lag6": 5182,
+          "pm25_lag12": 5924,
+          "pm25_lag24": 6815,
+          "pm25_lag48": 7474,
+          "pm25_lag72": 7762,
+          "pm25_lag168": 8231,
+          "pm25_rollmean6": 212,
+          "pm25_rollmean24": 42,
+          "pm25_rollmean168": 3,
+          "pm25_rollstd24": 89,
+          "pm25_rollstd168": 8,
+          "pm25_rollmin24": 42,
+          "pm25_rollmax24": 42,
+          "pm10_lag1": 2863,
+          "pm10_rollmean24": 27,
+          "wd": 1797
+        },
+        "duplicate_count_before": {
+          "full_rows": 0,
+          "station_timestamp": 0
+        },
+        "duplicate_count_after": 0,
+        "steps": [
+          "verified 12 files, 420,768 rows, 18 official columns, gap-free hourly grid per station",
+          "removed no rows for being outliers (extreme pollution retained)",
+          "constructed the one-hour-ahead PM2.5 target with an asserted +1h within-station shift",
+          "excluded 2,016 rows without 168h of history",
+          "excluded 8,729 rows whose t+1h label is unobserved",
+          "applied global chronological 70/15/15 train/validation/test boundaries",
+          "purged 12 training rows and 11 validation rows whose t+1h label reaches the next partition boundary (strict target-time isolation)",
+          "missing feature values are imputed by a train-fitted imputer inside the model pipeline",
+          "missing target values are never imputed"
+        ],
+        "notes": [
+          "Extreme PM2.5 observations are genuine measurements and are retained; they are never deleted merely for being outliers.",
+          "PM2.5 has 8,739 missing observations (2.08%); CO/NO2/O3/PM10 also carry missing values. Missing TARGET observations are never imputed (section 7); missing features are imputed by a train-fitted imputer inside the model pipeline (section 9).",
+          "No duplicate station/timestamp records; every station occupies a gap-free hourly grid, which is the precondition that makes shift(1) an exact one-hour shift.",
+          "Feature-level missingness shown in missing_values_after is resolved at fit time by the pipeline imputer, which is fitted on the training partition only."
+        ],
+        "details": {
+          "project": "regression",
+          "dataset_name": "Beijing Multi-Site Air-Quality Data",
+          "source_url": "https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data",
+          "record_count_before": 420768,
+          "missing_values_before": {
+            "PM2.5": 8739,
+            "PM10": 6449,
+            "SO2": 9021,
+            "NO2": 12116,
+            "CO": 20701,
+            "O3": 13277,
+            "TEMP": 398,
+            "PRES": 393,
+            "DEWP": 403,
+            "RAIN": 390,
+            "wd": 1822,
+            "WSPM": 318
+          },
+          "duplicate_count_before": {
+            "full_rows": 0,
+            "station_timestamp": 0
+          },
+          "steps": [
+            "verified 12 files, 420,768 rows, 18 official columns, gap-free hourly grid per station",
+            "removed no rows for being outliers (extreme pollution retained)",
+            "constructed the one-hour-ahead PM2.5 target with an asserted +1h within-station shift",
+            "excluded 2,016 rows without 168h of history",
+            "excluded 8,729 rows whose t+1h label is unobserved",
+            "applied global chronological 70/15/15 train/validation/test boundaries",
+            "purged 12 training rows and 11 validation rows whose t+1h label reaches the next partition boundary (strict target-time isolation)",
+            "missing feature values are imputed by a train-fitted imputer inside the model pipeline",
+            "missing target values are never imputed"
+          ],
+          "notes": [
+            "Extreme PM2.5 observations are genuine measurements and are retained; they are never deleted merely for being outliers.",
+            "PM2.5 has 8,739 missing observations (2.08%); CO/NO2/O3/PM10 also carry missing values. Missing TARGET observations are never imputed (section 7); missing features are imputed by a train-fitted imputer inside the model pipeline (section 9).",
+            "No duplicate station/timestamp records; every station occupies a gap-free hourly grid, which is the precondition that makes shift(1) an exact one-hour shift.",
+            "Feature-level missingness shown in missing_values_after is resolved at fit time by the pipeline imputer, which is fitted on the training partition only."
+          ],
+          "timestamp_grid": {
+            "gap_free_hourly_all_stations": true,
+            "duplicate_station_timestamps": 0,
+            "rows_per_station": {
+              "Aotizhongxin": 35064,
+              "Changping": 35064,
+              "Dingling": 35064,
+              "Dongsi": 35064,
+              "Guanyuan": 35064,
+              "Gucheng": 35064,
+              "Huairou": 35064,
+              "Nongzhanguan": 35064,
+              "Shunyi": 35064,
+              "Tiantan": 35064,
+              "Wanliu": 35064,
+              "Wanshouxigong": 35064
+            }
+          },
+          "invalid_values": {
+            "pm25_negative": 0,
+            "pm10_negative": 0,
+            "co_negative": 0,
+            "rain_negative": 0,
+            "wspm_negative": 0,
+            "pres_outside_850_1100_hPa": 0,
+            "temp_outside_minus40_50C": 0,
+            "wd_outside_official_categories": 0
+          },
+          "extreme_values": {
+            "pm25_over_500": 933,
+            "pm25_over_300": 9743,
+            "pm25_equal_999": 1,
+            "pm25_max": 999.0
+          },
+          "categorical_features": {
+            "station_levels": [
+              "Aotizhongxin",
+              "Changping",
+              "Dingling",
+              "Dongsi",
+              "Guanyuan",
+              "Gucheng",
+              "Huairou",
+              "Nongzhanguan",
+              "Shunyi",
+              "Tiantan",
+              "Wanliu",
+              "Wanshouxigong"
+            ],
+            "wd_levels": [
+              "E",
+              "ENE",
+              "ESE",
+              "N",
+              "NE",
+              "NNE",
+              "NNW",
+              "NW",
+              "S",
+              "SE",
+              "SSE",
+              "SSW",
+              "SW",
+              "W",
+              "WNW",
+              "WSW"
+            ],
+            "wd_missing": 1822,
+            "season_levels": [
+              "winter",
+              "spring",
+              "summer",
+              "autumn"
+            ]
+          },
+          "feature_scales": {
+            "PM2.5": {
+              "min": 2.0,
+              "max": 999.0,
+              "std": 80.82239126019611
+            },
+            "PM10": {
+              "min": 2.0,
+              "max": 999.0,
+              "std": 91.77242556561536
+            },
+            "SO2": {
+              "min": 0.2856,
+              "max": 500.0,
+              "std": 21.650603112381223
+            },
+            "NO2": {
+              "min": 1.0265,
+              "max": 290.0,
+              "std": 35.12791179929233
+            },
+            "CO": {
+              "min": 100.0,
+              "max": 10000.0,
+              "std": 1160.1827164041176
+            },
+            "O3": {
+              "min": 0.2142,
+              "max": 1071.0,
+              "std": 56.66160739844318
+            },
+            "TEMP": {
+              "min": -19.9,
+              "max": 41.6,
+              "std": 11.436139407923784
+            },
+            "PRES": {
+              "min": 982.4,
+              "max": 1042.8,
+              "std": 10.474054749615195
+            },
+            "DEWP": {
+              "min": -43.4,
+              "max": 29.1,
+              "std": 13.793846872139357
+            },
+            "RAIN": {
+              "min": 0.0,
+              "max": 72.5,
+              "std": 0.8210041463618168
+            },
+            "WSPM": {
+              "min": 0.0,
+              "max": 13.2,
+              "std": 1.2463855654028804
+            },
+            "year": {
+              "min": 2013.0,
+              "max": 2017.0,
+              "std": 1.1771980439300977
+            },
+            "month": {
+              "min": 1.0,
+              "max": 12.0,
+              "std": 3.448707279844429
+            },
+            "day": {
+              "min": 1.0,
+              "max": 31.0,
+              "std": 8.800102497804202
+            },
+            "hour": {
+              "min": 0.0,
+              "max": 23.0,
+              "std": 6.922194778103466
+            }
+          },
+          "record_count_after": 410000,
+          "duplicate_count_after": 0,
+          "missing_values_after": {
+            "pm25_t": 2836,
+            "pm10_t": 2210,
+            "so2_t": 5110,
+            "no2_t": 8080,
+            "co_t": 16575,
+            "o3_t": 9511,
+            "temp_t": 395,
+            "pres_t": 390,
+            "dewp_t": 400,
+            "rain_t": 387,
+            "wspm_t": 315,
+            "pm25_lag1": 3831,
+            "pm25_lag2": 4134,
+            "pm25_lag3": 4596,
+            "pm25_lag6": 5182,
+            "pm25_lag12": 5924,
+            "pm25_lag24": 6815,
+            "pm25_lag48": 7474,
+            "pm25_lag72": 7762,
+            "pm25_lag168": 8231,
+            "pm25_rollmean6": 212,
+            "pm25_rollmean24": 42,
+            "pm25_rollmean168": 3,
+            "pm25_rollstd24": 89,
+            "pm25_rollstd168": 8,
+            "pm25_rollmin24": 42,
+            "pm25_rollmax24": 42,
+            "pm10_lag1": 2863,
+            "pm10_rollmean24": 27,
+            "wd": 1797
+          }
+        }
+      }
+    },
+    {
+      "check": "dataset_splits_regression",
+      "method": "GET",
+      "path": "/api/v1/datasets/regression/splits",
+      "status_code": 200,
+      "http_elapsed_ms": 31.26,
+      "content_type": "application/json",
+      "body": {
+        "project": "regression",
+        "source_file": "results/regression/split_summary.json",
+        "strategy": "global chronological train/validation/test on the shared hourly timeline (all stations share the same boundaries); timestamp-aware TimeSeriesSplit cross-validation inside the training partition",
+        "random_state": 42,
+        "train_count": 286840,
+        "validation_count": 61449,
+        "test_count": 61711,
+        "total_count": 410000,
+        "details": {
+          "project": "regression",
+          "strategy": "global chronological train/validation/test on the shared hourly timeline (all stations share the same boundaries); timestamp-aware TimeSeriesSplit cross-validation inside the training partition",
+          "random_state": 42,
+          "train_count": 286840,
+          "validation_count": 61449,
+          "test_count": 61711,
+          "total_count": 410000,
+          "boundaries": {
+            "first_hour": "2013-03-08 00:00:00",
+            "last_hour": "2017-02-28 22:00:00",
+            "train_end": "2015-12-20 08:00:00",
+            "validation_end": "2016-07-25 07:00:00",
+            "train_end_exclusive": true,
+            "validation_end_exclusive": true
+          },
+          "hours_per_partition": {
+            "train": 24370,
+            "validation": 5222,
+            "test": 5222,
+            "unique_total": 34814
+          },
+          "target_distribution": {
+            "test": {
+              "count": 61711,
+              "mean": 84.76940901946169,
+              "std": 92.75845816953348,
+              "min": 2.0,
+              "p50": 53.0,
+              "max": 835.0
+            },
+            "train": {
+              "count": 286840,
+              "mean": 80.27888160647052,
+              "std": 77.49928459848422,
+              "min": 2.0,
+              "p50": 57.0,
+              "max": 844.0
+            },
+            "validation": {
+              "count": 61449,
+              "mean": 71.73851486598643,
+              "std": 81.8065764432766,
+              "min": 3.0,
+              "p50": 47.0,
+              "max": 999.0
+            }
+          },
+          "rows_per_station": {
+            "test": {
+              "Aotizhongxin": 5161,
+              "Changping": 5189,
+              "Dingling": 5033,
+              "Dongsi": 5082,
+              "Guanyuan": 5147,
+              "Gucheng": 5148,
+              "Huairou": 5170,
+              "Nongzhanguan": 5160,
+              "Shunyi": 5101,
+              "Tiantan": 5173,
+              "Wanliu": 5183,
+              "Wanshouxigong": 5164
+            },
+            "train": {
+              "Aotizhongxin": 23685,
+              "Changping": 23771,
+              "Dingling": 23954,
+              "Dongsi": 24050,
+              "Guanyuan": 23993,
+              "Gucheng": 23936,
+              "Huairou": 23662,
+              "Nongzhanguan": 23938,
+              "Shunyi": 23843,
+              "Tiantan": 23886,
+              "Wanliu": 24156,
+              "Wanshouxigong": 23966
+            },
+            "validation": {
+              "Aotizhongxin": 5122,
+              "Changping": 5159,
+              "Dingling": 5127,
+              "Dongsi": 5012,
+              "Guanyuan": 5137,
+              "Gucheng": 5163,
+              "Huairou": 5130,
+              "Nongzhanguan": 5167,
+              "Shunyi": 5036,
+              "Tiantan": 5157,
+              "Wanliu": 5172,
+              "Wanshouxigong": 5067
+            }
+          },
+          "target_time_isolation": {
+            "rule": "target_timestamp = issuance_ts + 1h is maintained explicitly and every partition boundary is enforced on target time",
+            "invariants": {
+              "max_train_target_lt_train_end": true,
+              "max_train_target_lt_min_validation_issuance": true,
+              "max_train_target_lt_min_test_issuance": true,
+              "max_validation_target_lt_validation_end": true,
+              "max_validation_target_lt_min_test_issuance": true,
+              "target_timestamp_equals_issuance_plus_1h": true
+            },
+            "all_invariants_hold": true,
+            "declared_cutoffs": {
+              "train_end": "2015-12-20 08:00:00",
+              "validation_end": "2016-07-25 07:00:00"
+            },
+            "partitions": {
+              "train": {
+                "rows": 286840,
+                "first_issuance_ts": "2013-03-08 00:00:00",
+                "last_issuance_ts": "2015-12-20 06:00:00",
+                "max_target_timestamp": "2015-12-20 07:00:00",
+                "min_target_timestamp": "2013-03-08 01:00:00"
+              },
+              "validation": {
+                "rows": 61449,
+                "first_issuance_ts": "2015-12-20 08:00:00",
+                "last_issuance_ts": "2016-07-25 05:00:00",
+                "max_target_timestamp": "2016-07-25 06:00:00",
+                "min_target_timestamp": "2015-12-20 09:00:00"
+              },
+              "test": {
+                "rows": 61711,
+                "first_issuance_ts": "2016-07-25 07:00:00",
+                "last_issuance_ts": "2017-02-28 22:00:00",
+                "max_target_timestamp": "2017-02-28 23:00:00",
+                "min_target_timestamp": "2016-07-25 08:00:00"
+              }
+            }
+          },
+          "target_time_purging": {
+            "rule": "a row may belong to a partition only when its target timestamp (issuance_ts + 1h) lies strictly before that partition's declared cutoff; crossing rows are purged, never reassigned",
+            "time_column": "issuance_ts",
+            "target_column": "target_timestamp",
+            "cutoff_semantics": "target_timestamp < cutoff (strict)",
+            "train_boundary": {
+              "label": "train -> validation",
+              "cutoff": "2015-12-20 08:00:00",
+              "cutoff_field": "declared partition cutoff",
+              "rows_in_partition_before_purge": 286852,
+              "rows_purged": 12,
+              "purged_issuance_hours": [
+                "2015-12-20 07:00:00"
+              ],
+              "purged_target_timestamps": [
+                "2015-12-20 08:00:00"
+              ],
+              "max_target_timestamp_before_purge": "2015-12-20 08:00:00",
+              "max_target_timestamp_kept": "2015-12-20 07:00:00",
+              "last_issuance_kept": "2015-12-20 06:00:00",
+              "first_issuance_in_partition": "2013-03-08 00:00:00",
+              "min_later_partition_issuance_ts": "2015-12-20 08:00:00",
+              "invariant": "max(target_timestamp kept) < cutoff and < min(later partition issuance_ts)"
+            },
+            "validation_boundary": {
+              "label": "validation -> test",
+              "cutoff": "2016-07-25 07:00:00",
+              "cutoff_field": "declared partition cutoff",
+              "rows_in_partition_before_purge": 61460,
+              "rows_purged": 11,
+              "purged_issuance_hours": [
+                "2016-07-25 06:00:00"
+              ],
+              "purged_target_timestamps": [
+                "2016-07-25 07:00:00"
+              ],
+              "max_target_timestamp_before_purge": "2016-07-25 07:00:00",
+              "max_target_timestamp_kept": "2016-07-25 06:00:00",
+              "last_issuance_kept": "2016-07-25 05:00:00",
+              "first_issuance_in_partition": "2015-12-20 08:00:00",
+              "min_later_partition_issuance_ts": "2016-07-25 07:00:00",
+              "invariant": "max(target_timestamp kept) < cutoff and < min(later partition issuance_ts)"
+            },
+            "total_purged_rows": 23,
+            "purged_rows_by_partition": {
+              "train": 12,
+              "validation": 11,
+              "test": 0
+            },
+            "post_condition_checks": {
+              "max_train_target_lt_train_end": true,
+              "max_train_target_lt_min_validation_issuance": true,
+              "max_validation_target_lt_validation_end": true,
+              "max_validation_target_lt_min_test_issuance": true,
+              "max_train_target_lt_min_test_issuance": true
+            },
+            "post_condition_checks_passed": true
+          },
+          "eligibility": {
+            "rule_1": "at least 168 prior hourly observations within the station",
+            "rule_2": "observed PM2.5 label at t+1h (never imputed)",
+            "exclusions": {
+              "raw_records": 420768,
+              "excluded_insufficient_history": 2016,
+              "excluded_missing_label_after_history_filter": 8729,
+              "eligible_records": 410023
+            }
+          },
+          "verification": [
+            {
+              "partition": "train",
+              "rows": 286840,
+              "first_hour": "2013-03-08 00:00:00",
+              "last_hour": "2015-12-20 06:00:00",
+              "max_target_timestamp": "2015-12-20 07:00:00",
+              "stations": 12
+            },
+            {
+              "partition": "validation",
+              "rows": 61449,
+              "first_hour": "2015-12-20 08:00:00",
+              "last_hour": "2016-07-25 05:00:00",
+              "max_target_timestamp": "2016-07-25 06:00:00",
+              "stations": 12
+            },
+            {
+              "partition": "test",
+              "rows": 61711,
+              "first_hour": "2016-07-25 07:00:00",
+              "last_hour": "2017-02-28 22:00:00",
+              "max_target_timestamp": "2017-02-28 23:00:00",
+              "stations": 12
+            }
+          ],
+          "cv_strategy": "TimeSeriesSplit(n_splits=3) restricted to the training partition, with an independent target-time purge inside every CV training fold",
+          "reconciliation": {
+            "raw_records": 420768,
+            "minus_excluded_insufficient_history": 2016,
+            "minus_excluded_missing_label": 8729,
+            "eligible_records": 410023,
+            "minus_purged_at_train_boundary": 12,
+            "minus_purged_at_validation_boundary": 11,
+            "partition_total": 410000,
+            "identity_holds": true
+          }
+        },
+        "grouping_audit_summary": null,
+        "limitations": [
+          "Mirror provenance: the official UCI host was unreachable in the acquisition sandbox; data came from a checksum-verified third-party mirror (Afkerian GitHub mirror, rev c9dad8478b813eccbd5da904b66d8c71c6ee6e36). Official UCI archive byte identity is NOT_VERIFIED because UCI publishes no authoritative archive checksum. License CC BY 4.0 was confirmed by central engineering review against the official UCI page.",
+          "Training-source provenance discrepancy: models/regression/metadata.json records training_source_revision=202171f7af48fa2db262b103b079ffec9bf576d6 (the pre-R1 entry HEAD at notebook execution time), even though the artifact and metadata were generated during the A1-CP04-R1 run (trained_at=2026-12-14T18:48:00.543663+00:00) and subsequently committed at 6363bcdb5622ac24545ed9dc9d7354a8ffe09ed1. Historical metadata is preserved unmodified rather than retroactively rewritten.",
+          "Chronological evaluation & prior test exposure: test metrics from an earlier pre-R1 revision were observed before strict target-time partition isolation (C01) was corrected. Published figures come from the fixed R1 protocol re-run and must not be claimed as a previously unseen, independent external test.",
+          "Temporal and spatial scope: 1-hour-ahead horizon only across 12 fixed Beijing sites (2013-2017). Relationships may not transfer to later years or unseen stations.",
+          "Evaluation populations: full test (n=61,711) and persistence-matched test (n=61,238) are kept strictly separate and never mixed. Persistence is a reference baseline, not one of the six required model families.",
+          "History requirement: inference requires exactly 168 consecutive hourly trailing records ending at t-1h (Beijing local time, UTC+8). Missing history is never fabricated."
+        ]
+      }
+    },
+    {
+      "check": "dataset_examples_regression",
+      "method": "GET",
+      "path": "/api/v1/datasets/regression/examples",
+      "status_code": 200,
+      "http_elapsed_ms": 27.97,
+      "content_type": "application/json",
+      "body_summary": {
+        "project": "regression",
+        "count": 4,
+        "source_file": "results/regression/demo_inputs.json",
+        "stations": [
+          "Aotizhongxin",
+          "Dongsi",
+          "Changping",
+          "Huairou"
+        ]
+      }
+    },
+    {
+      "check": "model_detail_classification",
+      "method": "GET",
+      "path": "/api/v1/models/classification",
+      "status_code": 200,
+      "http_elapsed_ms": 25.97,
+      "content_type": "application/json",
+      "body": {
+        "project": "classification",
+        "phase": "A2",
+        "title": "Forest Cover Classification (UCI Covertype)",
+        "task_type": "multiclass_classification",
+        "model_name": "HistGradientBoosting",
+        "model_library": "scikit-learn",
+        "model_class": "sklearn.pipeline.Pipeline",
+        "target": "Cover_Type",
+        "random_state": 42,
+        "training_notebook": "notebooks/02_forest_cover_classification.ipynb",
+        "trained_at": "2026-12-14T15:32:49Z",
+        "training_source_revision": "b576394aebc107782870210fedb8f1822d86f98c",
+        "artifact_publication_revision": null,
+        "dataset_manifest": "data/forest_cover/manifest.json",
+        "feature_count": 54,
+        "class_count": 7,
+        "selected_hyperparameters": null,
+        "selection_metric": "validation macro_f1",
+        "has_predict_proba": null,
+        "confidence_policy": null,
+        "artifact": {
+          "project": "classification",
+          "ready": true,
+          "status": "ready",
+          "model_exists": true,
+          "metadata_exists": true,
+          "metadata_valid": true,
+          "expected_sha256": "f208b9803aaac05cfdcd522ec7244133fefd7493436ce121cd15533fd8008912",
+          "actual_sha256": "f208b9803aaac05cfdcd522ec7244133fefd7493436ce121cd15533fd8008912",
+          "sha256_match": true,
+          "expected_size_bytes": 14088049,
+          "actual_size_bytes": 14088049,
+          "size_match": true,
+          "artifact_path": "models/classification/best_model.joblib",
+          "metadata_path": "models/classification/metadata.json",
+          "model_name": "HistGradientBoosting",
+          "model_class": "sklearn.pipeline.Pipeline",
+          "task_type": "multiclass_classification",
+          "verified_at_utc": "2026-12-14T23:42:06.237644+00:00",
+          "verification_duration_ms": 13.482,
+          "errors": []
+        },
+        "validation_metrics": {
+          "accuracy": 0.9457843767211309,
+          "balanced_accuracy": 0.921318046694732,
+          "macro_precision": 0.9426198515865184,
+          "macro_recall": 0.921318046694732,
+          "macro_f1": 0.931536136952475,
+          "weighted_f1": 0.945670555864026
+        },
+        "test_metrics": {
+          "accuracy": 0.9469088489076556,
+          "balanced_accuracy": 0.9213851423519788,
+          "macro_precision": 0.9460727376092544,
+          "macro_recall": 0.9213851423519788,
+          "macro_f1": 0.9332059363358728,
+          "weighted_f1": 0.9467921337249438
+        },
+        "notes": "Trained on the verified UCI Covertype payload (SHA-256 in the manifest). Random stratified group split (70/15/15, random_state=42); no geographic generalization claim (no coordinates available). Class weighting, where used, applies to training folds only. See results/classification/handoff.md.",
+        "limitations": [
+          "Acquisition provenance: official UCI and scikit-learn figshare transports were unreachable in the acquisition sandbox; data came from a hash-pinned GitHub mirror (Alsaxian/coverType) validated against official UCI covtype.info statistics.",
+          "Historical test exposure: the held-out test partition was evaluated during a pre-freeze smoke run (capped grids) prior to the final executed notebook run (disclosed in A2-CP04-R1 and A2-CP04-R2). Reported test figures are held-out partition results under a fixed protocol, not an independent unseen-test validation.",
+          "Geographic generalization limitation: random stratified group split over 30x30 m cells provides no spatial coordinates or geographic block IDs; spatial/block generalization is not evaluated and is not claimed.",
+          "CSV precision note: val_macro_precision and val_macro_recall in results/classification/model_comparison.csv are four-decimal historical exports from the training execution, whereas models/classification/metadata.json holds full-precision values.",
+          "Probability calibration: predicted probabilities come directly from model.predict_proba() and are NOT claimed to be calibrated certainty.",
+          "Reference baseline: the majority-class predictor is reported separately as a reference baseline and is not counted among the six required trained model families."
+        ],
+        "figures": [
+          {
+            "asset_id": "fig01_class_distribution",
+            "filename": "fig01_class_distribution.png",
+            "url": "/api/v1/datasets/classification/figures/fig01_class_distribution.png",
+            "size_bytes": 46806,
+            "media_type": "image/png"
+          },
+          {
+            "asset_id": "fig02_feature_distributions",
+            "filename": "fig02_feature_distributions.png",
+            "url": "/api/v1/datasets/classification/figures/fig02_feature_distributions.png",
+            "size_bytes": 43840,
+            "media_type": "image/png"
+          },
+          {
+            "asset_id": "fig03_class_conditional_distributions",
+            "filename": "fig03_class_conditional_distributions.png",
+            "url": "/api/v1/datasets/classification/figures/fig03_class_conditional_distributions.png",
+            "size_bytes": 53569,
+            "media_type": "image/png"
+          },
+          {
+            "asset_id": "fig04_correlation_heatmap",
+            "filename": "fig04_correlation_heatmap.png",
+            "url": "/api/v1/datasets/classification/figures/fig04_correlation_heatmap.png",
+            "size_bytes": 162911,
+            "media_type": "image/png"
+          },
+          {
+            "asset_id": "fig05_indicator_group_frequencies",
+            "filename": "fig05_indicator_group_frequencies.png",
+            "url": "/api/v1/datasets/classification/figures/fig05_indicator_group_frequencies.png",
+            "size_bytes": 79017,
+            "media_type": "image/png"
+          },
+          {
+            "asset_id": "fig06_class_imbalance_log",
+            "filename": "fig06_class_imbalance_log.png",
+            "url": "/api/v1/datasets/classification/figures/fig06_class_imbalance_log.png",
+            "size_bytes": 38369,
+            "media_type": "image/png"
+          },
+          {
+            "asset_id": "fig07_feature_target_correlation",
+            "filename": "fig07_feature_target_correlation.png",
+            "url": "/api/v1/datasets/classification/figures/fig07_feature_target_correlation.png",
+            "size_bytes": 28417,
+            "media_type": "image/png"
+          },
+          {
+            "asset_id": "fig08_model_comparison",
+            "filename": "fig08_model_comparison.png",
+            "url": "/api/v1/datasets/classification/figures/fig08_model_comparison.png",
+            "size_bytes": 60221,
+            "media_type": "image/png"
+          },
+          {
+            "asset_id": "fig09_training_runtime",
+            "filename": "fig09_training_runtime.png",
+            "url": "/api/v1/datasets/classification/figures/fig09_training_runtime.png",
+            "size_bytes": 47370,
+            "media_type": "image/png"
+          },
+          {
+            "asset_id": "fig10_confusion_matrices_validation",
+            "filename": "fig10_confusion_matrices_validation.png",
+            "url": "/api/v1/datasets/classification/figures/fig10_confusion_matrices_validation.png",
+            "size_bytes": 204021,
+            "media_type": "image/png"
+          },
+          {
+            "asset_id": "fig11_confusion_matrix_test_winner",
+            "filename": "fig11_confusion_matrix_test_winner.png",
+            "url": "/api/v1/datasets/classification/figures/fig11_confusion_matrix_test_winner.png",
+            "size_bytes": 56801,
+            "media_type": "image/png"
+          },
+          {
+            "asset_id": "fig12_per_class_f1",
+            "filename": "fig12_per_class_f1.png",
+            "url": "/api/v1/datasets/classification/figures/fig12_per_class_f1.png",
+            "size_bytes": 54045,
+            "media_type": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "check": "model_schema_classification",
+      "method": "GET",
+      "path": "/api/v1/models/classification/schema",
+      "status_code": 200,
+      "http_elapsed_ms": 24.28,
+      "content_type": "application/json",
+      "body_summary": {
+        "project": "classification",
+        "model_name": "HistGradientBoosting",
+        "task_type": "multiclass_classification",
+        "extra_keys": [
+          "class_label_map",
+          "class_names",
+          "feature_names",
+          "range_guidance_note"
+        ]
+      }
+    },
+    {
+      "check": "model_metrics_classification",
+      "method": "GET",
+      "path": "/api/v1/models/classification/metrics",
+      "status_code": 200,
+      "http_elapsed_ms": 25.3,
+      "content_type": "application/json",
+      "body": {
+        "project": "classification",
+        "model_name": "HistGradientBoosting",
+        "selection_metric": "macro_f1 (validation partition)",
+        "validation": {
+          "accuracy": 0.9457843767211309,
+          "balanced_accuracy": 0.921318046694732,
+          "macro_precision": 0.9426198515865184,
+          "macro_recall": 0.921318046694732,
+          "macro_f1": 0.931536136952475,
+          "weighted_f1": 0.945670555864026
+        },
+        "test": {
+          "accuracy": 0.9469088489076556,
+          "balanced_accuracy": 0.9213851423519788,
+          "macro_precision": 0.9460727376092544,
+          "macro_recall": 0.9213851423519788,
+          "macro_f1": 0.9332059363358728,
+          "weighted_f1": 0.9467921337249438
+        },
+        "additional_populations": {},
+        "reference_baselines": {
+          "majority_baseline": {
+            "model_name": "Majority Baseline (reference)",
+            "model_key": "majority_baseline",
+            "initial_fit_seconds": 0.02,
+            "tuning_search_seconds": 0.0,
+            "best_params": {},
+            "val_accuracy": 0.48747016706443913,
+            "val_balanced_accuracy": 0.14285714285714285,
+            "val_macro_f1": 0.09363360265887342,
+            "val_weighted_f1": 0.31950511551676436,
+            "test_accuracy": 0.48747016706443913,
+            "test_balanced_accuracy": 0.14285714285714285,
+            "test_macro_precision": 0.06963859529491988,
+            "test_macro_recall": 0.14285714285714285,
+            "test_macro_f1": 0.09363360265887342,
+            "test_weighted_f1": 0.31950511551676436,
+            "is_best": false,
+            "val_macro_precision": 0.0696,
+            "val_macro_recall": 0.1429,
+            "is_reference_baseline": true
+          },
+          "note": "Majority baseline is reported separately and is not counted among the 6 trained model families."
+        },
+        "cross_check": {
+          "matches_comparison_csv": true,
+          "comparison_file": "results/classification/model_comparison.csv",
+          "checks": {
+            "validation.accuracy": true,
+            "validation.balanced_accuracy": true,
+            "validation.macro_f1": true,
+            "validation.weighted_f1": true,
+            "validation.macro_precision_4dp_csv_export": true,
+            "validation.macro_recall_4dp_csv_export": true,
+            "test.accuracy": true,
+            "test.balanced_accuracy": true,
+            "test.macro_precision": true,
+            "test.macro_recall": true,
+            "test.macro_f1": true,
+            "test.weighted_f1": true
+          },
+          "notes": [
+            "val_macro_precision and val_macro_recall in results/classification/model_comparison.csv are historical 4-decimal exports; checked within 1e-4 against full-precision metadata values."
+          ]
+        },
+        "limitations": [
+          "Acquisition provenance: official UCI and scikit-learn figshare transports were unreachable in the acquisition sandbox; data came from a hash-pinned GitHub mirror (Alsaxian/coverType) validated against official UCI covtype.info statistics.",
+          "Historical test exposure: the held-out test partition was evaluated during a pre-freeze smoke run (capped grids) prior to the final executed notebook run (disclosed in A2-CP04-R1 and A2-CP04-R2). Reported test figures are held-out partition results under a fixed protocol, not an independent unseen-test validation.",
+          "Geographic generalization limitation: random stratified group split over 30x30 m cells provides no spatial coordinates or geographic block IDs; spatial/block generalization is not evaluated and is not claimed.",
+          "CSV precision note: val_macro_precision and val_macro_recall in results/classification/model_comparison.csv are four-decimal historical exports from the training execution, whereas models/classification/metadata.json holds full-precision values.",
+          "Probability calibration: predicted probabilities come directly from model.predict_proba() and are NOT claimed to be calibrated certainty.",
+          "Reference baseline: the majority-class predictor is reported separately as a reference baseline and is not counted among the six required trained model families."
+        ]
+      }
+    },
+    {
+      "check": "model_comparison_classification",
+      "method": "GET",
+      "path": "/api/v1/models/classification/comparison",
+      "status_code": 200,
+      "http_elapsed_ms": 24.27,
+      "content_type": "application/json",
+      "body": {
+        "project": "classification",
+        "phase": "A2",
+        "required_model_families": 6,
+        "evaluated_model_families": 6,
+        "selected_model": "HistGradientBoosting",
+        "selection_metric": "validation macro_f1",
+        "models": [
+          {
+            "model_name": "Logistic Regression",
+            "model_key": "logistic_regression",
+            "initial_fit_seconds": 28.93,
+            "tuning_search_seconds": 269.45,
+            "best_params": {
+              "C": 10.0,
+              "class_weight": null
+            },
+            "val_accuracy": 0.7231503579952268,
+            "val_balanced_accuracy": 0.5066260310122328,
+            "val_macro_f1": 0.5273688550810665,
+            "val_weighted_f1": 0.713659659483796,
+            "test_accuracy": 0.7228635028456031,
+            "test_balanced_accuracy": 0.5031593214265886,
+            "test_macro_precision": 0.5907335332110181,
+            "test_macro_recall": 0.5031593214265886,
+            "test_macro_f1": 0.5268049457276466,
+            "test_weighted_f1": 0.7131090662483631,
+            "is_best": false,
+            "val_macro_precision": 0.6024,
+            "val_macro_recall": 0.5066
+          },
+          {
+            "model_name": "Gaussian Naive Bayes",
+            "model_key": "gaussian_nb",
+            "initial_fit_seconds": 0.5,
+            "tuning_search_seconds": 58.7,
+            "best_params": {
+              "var_smoothing": 1e-06
+            },
+            "val_accuracy": 0.2047457315953736,
+            "val_balanced_accuracy": 0.4975524049117345,
+            "val_macro_f1": 0.19617581453613467,
+            "val_weighted_f1": 0.2420721370950561,
+            "test_accuracy": 0.20312786855149623,
+            "test_balanced_accuracy": 0.49537859051591326,
+            "test_macro_precision": 0.3260820946793843,
+            "test_macro_recall": 0.49537859051591326,
+            "test_macro_f1": 0.19488752844744398,
+            "test_weighted_f1": 0.2408987676515251,
+            "is_best": false,
+            "val_macro_precision": 0.3252,
+            "val_macro_recall": 0.4976
+          },
+          {
+            "model_name": "Linear SVM (LinearSVC)",
+            "model_key": "linear_svc",
+            "initial_fit_seconds": 19.99,
+            "tuning_search_seconds": 166.95,
+            "best_params": {
+              "C": 1.0,
+              "class_weight": "balanced"
+            },
+            "val_accuracy": 0.6791123554250046,
+            "val_balanced_accuracy": 0.6231468093140234,
+            "val_macro_f1": 0.541956007279694,
+            "val_weighted_f1": 0.6866525970572182,
+            "test_accuracy": 0.6808793831466863,
+            "test_balanced_accuracy": 0.6084571695311916,
+            "test_macro_precision": 0.49323659050976865,
+            "test_macro_recall": 0.6084571695311916,
+            "test_macro_f1": 0.5360437097607255,
+            "test_weighted_f1": 0.6880869336506226,
+            "is_best": false,
+            "val_macro_precision": 0.4955,
+            "val_macro_recall": 0.6231
+          },
+          {
+            "model_name": "Decision Tree",
+            "model_key": "decision_tree",
+            "initial_fit_seconds": 4.81,
+            "tuning_search_seconds": 107.73,
+            "best_params": {
+              "class_weight": null,
+              "max_depth": 20,
+              "min_samples_leaf": 1
+            },
+            "val_accuracy": 0.9058426656875345,
+            "val_balanced_accuracy": 0.8351223653570969,
+            "val_macro_f1": 0.8558323232223796,
+            "val_weighted_f1": 0.9051165198606951,
+            "test_accuracy": 0.9063360565448871,
+            "test_balanced_accuracy": 0.8315636650786005,
+            "test_macro_precision": 0.8847586781095246,
+            "test_macro_recall": 0.8315636650786005,
+            "test_macro_f1": 0.854806864006136,
+            "test_weighted_f1": 0.9056070950733776,
+            "is_best": false,
+            "val_macro_precision": 0.8829,
+            "val_macro_recall": 0.8351
+          },
+          {
+            "model_name": "Random Forest",
+            "model_key": "random_forest",
+            "initial_fit_seconds": 57.62,
+            "tuning_search_seconds": 1461.21,
+            "best_params": {
+              "max_depth": 24,
+              "min_samples_leaf": 1,
+              "n_estimators": 150
+            },
+            "val_accuracy": 0.9225950064255554,
+            "val_balanced_accuracy": 0.8485344892828902,
+            "val_macro_f1": 0.8823747376128308,
+            "val_weighted_f1": 0.9215241812317622,
+            "test_accuracy": 0.9220557187442628,
+            "test_balanced_accuracy": 0.8439535034141541,
+            "test_macro_precision": 0.9337803630053374,
+            "test_macro_recall": 0.8439535034141541,
+            "test_macro_f1": 0.8791915885485817,
+            "test_weighted_f1": 0.9208831087610854,
+            "is_best": false,
+            "val_macro_precision": 0.9335,
+            "val_macro_recall": 0.8485
+          },
+          {
+            "model_name": "HistGradientBoosting",
+            "model_key": "hist_gradient_boosting",
+            "initial_fit_seconds": 30.02,
+            "tuning_search_seconds": 1128.79,
+            "best_params": {
+              "learning_rate": 0.05,
+              "max_iter": 300,
+              "max_leaf_nodes": 127
+            },
+            "val_accuracy": 0.9457843767211309,
+            "val_balanced_accuracy": 0.921318046694732,
+            "val_macro_f1": 0.931536136952475,
+            "val_weighted_f1": 0.945670555864026,
+            "test_accuracy": 0.9469088489076556,
+            "test_balanced_accuracy": 0.9213851423519788,
+            "test_macro_precision": 0.9460727376092544,
+            "test_macro_recall": 0.9213851423519788,
+            "test_macro_f1": 0.9332059363358728,
+            "test_weighted_f1": 0.9467921337249438,
+            "is_best": true,
+            "val_macro_precision": 0.9426,
+            "val_macro_recall": 0.9213
+          }
+        ],
+        "reference_baselines": [
+          {
+            "model_name": "Majority Baseline (reference)",
+            "model_key": "majority_baseline",
+            "initial_fit_seconds": 0.02,
+            "tuning_search_seconds": 0.0,
+            "best_params": {},
+            "val_accuracy": 0.48747016706443913,
+            "val_balanced_accuracy": 0.14285714285714285,
+            "val_macro_f1": 0.09363360265887342,
+            "val_weighted_f1": 0.31950511551676436,
+            "test_accuracy": 0.48747016706443913,
+            "test_balanced_accuracy": 0.14285714285714285,
+            "test_macro_precision": 0.06963859529491988,
+            "test_macro_recall": 0.14285714285714285,
+            "test_macro_f1": 0.09363360265887342,
+            "test_weighted_f1": 0.31950511551676436,
+            "is_best": false,
+            "val_macro_precision": 0.0696,
+            "val_macro_recall": 0.1429,
+            "is_reference_baseline": true
+          }
+        ],
+        "source_file": "results/classification/model_comparison.csv",
+        "notes": [
+          "Majority Baseline (reference) is separated under reference_baselines and not counted among the 6 trained models.",
+          "val_macro_precision and val_macro_recall in model_comparison.csv are 4-decimal historical exports."
+        ]
+      }
+    },
+    {
+      "check": "dataset_detail_classification",
+      "method": "GET",
+      "path": "/api/v1/datasets/classification",
+      "status_code": 200,
+      "http_elapsed_ms": 27.57,
+      "content_type": "application/json",
+      "body_summary": {
+        "project": "classification",
+        "dataset_name": "UCI Covertype (Forest Cover Type)",
+        "counts": {
+          "record_count_before": 581012,
+          "record_count_after": 581012,
+          "train_count": 406708,
+          "validation_count": 87152,
+          "test_count": 87152,
+          "total_count": 581012
+        },
+        "figure_count": 12,
+        "limitation_count": 6,
+        "response_bytes": 12118
+      }
+    },
+    {
+      "check": "dataset_quality_classification",
+      "method": "GET",
+      "path": "/api/v1/datasets/classification/quality",
+      "status_code": 200,
+      "http_elapsed_ms": 25.22,
+      "content_type": "application/json",
+      "body": {
+        "project": "classification",
+        "source_file": "results/classification/data_quality.json",
+        "dataset_name": "UCI Covertype (Forest Cover Type)",
+        "source_url": "https://archive.ics.uci.edu/dataset/31/covertype",
+        "record_count_before": 581012,
+        "record_count_after": 581012,
+        "missing_values_before": 0,
+        "missing_values_after": 0,
+        "duplicate_count_before": 0,
+        "duplicate_count_after": 0,
+        "steps": [
+          {
+            "step": "load_verified_raw",
+            "decision": "Load verified payload (581,012 x 55); no rows removed.",
+            "records_before": 581012,
+            "records_after": 581012
+          },
+          {
+            "step": "missing_values_check",
+            "decision": "No missing values found; no imputation performed (inventing values is prohibited).",
+            "missing_before": 0,
+            "missing_after": 0
+          },
+          {
+            "step": "duplicate_feature_rows_check",
+            "decision": "0 rows involved in exact feature duplicates (0 groups, 0 with conflicting labels). No deduplication required; partitioning still uses group-aware assignment so identical vectors can never cross evaluation partitions.",
+            "duplicate_rows_before": 0,
+            "duplicate_rows_after": 0
+          },
+          {
+            "step": "indicator_group_validation",
+            "decision": "Wilderness (4) and soil (40) one-hot groups validated: every row has exactly one active column per group; values are strictly binary. Groups kept as-is (already correctly encoded)."
+          },
+          {
+            "step": "unusual_values_review",
+            "decision": "All continuous values fall within physically plausible ranges documented by UCI; no removals (unusual values are legitimate observations, e.g. zero hydrology distance)."
+          }
+        ],
+        "notes": "Computed from the actual verified payload. No values were invented, no rows dropped, no unusual values removed without justification.",
+        "details": {
+          "project": "classification",
+          "dataset_name": "UCI Covertype (Forest Cover Type)",
+          "source_url": "https://archive.ics.uci.edu/dataset/31/covertype",
+          "record_count_before": 581012,
+          "record_count_after": 581012,
+          "missing_values_before": 0,
+          "missing_values_after": 0,
+          "duplicate_count_before": 0,
+          "duplicate_count_after": 0,
+          "duplicate_feature_groups": 0,
+          "conflicting_label_groups": 0,
+          "excluded_records": 0,
+          "steps": [
+            {
+              "step": "load_verified_raw",
+              "decision": "Load verified payload (581,012 x 55); no rows removed.",
+              "records_before": 581012,
+              "records_after": 581012
+            },
+            {
+              "step": "missing_values_check",
+              "decision": "No missing values found; no imputation performed (inventing values is prohibited).",
+              "missing_before": 0,
+              "missing_after": 0
+            },
+            {
+              "step": "duplicate_feature_rows_check",
+              "decision": "0 rows involved in exact feature duplicates (0 groups, 0 with conflicting labels). No deduplication required; partitioning still uses group-aware assignment so identical vectors can never cross evaluation partitions.",
+              "duplicate_rows_before": 0,
+              "duplicate_rows_after": 0
+            },
+            {
+              "step": "indicator_group_validation",
+              "decision": "Wilderness (4) and soil (40) one-hot groups validated: every row has exactly one active column per group; values are strictly binary. Groups kept as-is (already correctly encoded)."
+            },
+            {
+              "step": "unusual_values_review",
+              "decision": "All continuous values fall within physically plausible ranges documented by UCI; no removals (unusual values are legitimate observations, e.g. zero hydrology distance)."
+            }
+          ],
+          "continuous_feature_stats": {
+            "Elevation": {
+              "min": 1859.0,
+              "max": 3858.0,
+              "mean": 2959.365300544567,
+              "std": 279.98449330479303,
+              "zeros": 0
+            },
+            "Aspect": {
+              "min": 0.0,
+              "max": 360.0,
+              "mean": 155.65680743254873,
+              "std": 111.91362469395143,
+              "zeros": 4914
+            },
+            "Slope": {
+              "min": 0.0,
+              "max": 66.0,
+              "mean": 14.103703537964792,
+              "std": 7.488235370340397,
+              "zeros": 656
+            },
+            "Horizontal_Distance_To_Hydrology": {
+              "min": 0.0,
+              "max": 1397.0,
+              "mean": 269.42821662891646,
+              "std": 212.54917268195098,
+              "zeros": 24603
+            },
+            "Vertical_Distance_To_Hydrology": {
+              "min": -173.0,
+              "max": 601.0,
+              "mean": 46.418855376481034,
+              "std": 58.29518145988836,
+              "zeros": 38665
+            },
+            "Horizontal_Distance_To_Roadways": {
+              "min": 0.0,
+              "max": 7117.0,
+              "mean": 2350.1466114297123,
+              "std": 1559.2535280530851,
+              "zeros": 124
+            },
+            "Hillshade_9am": {
+              "min": 0.0,
+              "max": 254.0,
+              "mean": 212.14604861861716,
+              "std": 26.769865767977976,
+              "zeros": 13
+            },
+            "Hillshade_Noon": {
+              "min": 0.0,
+              "max": 254.0,
+              "mean": 223.31871630878535,
+              "std": 19.768680141362314,
+              "zeros": 5
+            },
+            "Hillshade_3pm": {
+              "min": 0.0,
+              "max": 254.0,
+              "mean": 142.52826275533036,
+              "std": 38.27449629358343,
+              "zeros": 1338
+            },
+            "Horizontal_Distance_To_Fire_Points": {
+              "min": 0.0,
+              "max": 7173.0,
+              "mean": 1980.2912263430014,
+              "std": 1324.1940702203592,
+              "zeros": 51
+            }
+          },
+          "feature_scale_spread": {
+            "max_std": 1559.2535280530851,
+            "min_std": 7.488235370340397,
+            "note": "Continuous features are on very different scales (e.g. Roadways std ~1559 vs Hillshade_Noon std ~20); scaling is required for distance/gradient-based models."
+          },
+          "indicator_groups": {
+            "wilderness_area": {
+              "columns": 4,
+              "binary_values_only": true,
+              "rows_with_exactly_one_active": 581012,
+              "rows_with_zero_active": 0,
+              "rows_with_multiple_active": 0,
+              "column_sums": {
+                "Wilderness_Area_1": 260796,
+                "Wilderness_Area_2": 29884,
+                "Wilderness_Area_3": 253364,
+                "Wilderness_Area_4": 36968
+              }
+            },
+            "soil_type": {
+              "columns": 40,
+              "binary_values_only": true,
+              "rows_with_exactly_one_active": 581012,
+              "rows_with_zero_active": 0,
+              "rows_with_multiple_active": 0,
+              "unused_columns": [],
+              "column_sums": {
+                "Soil_Type_1": 3031,
+                "Soil_Type_2": 7525,
+                "Soil_Type_3": 4823,
+                "Soil_Type_4": 12396,
+                "Soil_Type_5": 1597,
+                "Soil_Type_6": 6575,
+                "Soil_Type_7": 105,
+                "Soil_Type_8": 179,
+                "Soil_Type_9": 1147,
+                "Soil_Type_10": 32634,
+                "Soil_Type_11": 12410,
+                "Soil_Type_12": 29971,
+                "Soil_Type_13": 17431,
+                "Soil_Type_14": 599,
+                "Soil_Type_15": 3,
+                "Soil_Type_16": 2845,
+                "Soil_Type_17": 3422,
+                "Soil_Type_18": 1899,
+                "Soil_Type_19": 4021,
+                "Soil_Type_20": 9259,
+                "Soil_Type_21": 838,
+                "Soil_Type_22": 33373,
+                "Soil_Type_23": 57752,
+                "Soil_Type_24": 21278,
+                "Soil_Type_25": 474,
+                "Soil_Type_26": 2589,
+                "Soil_Type_27": 1086,
+                "Soil_Type_28": 946,
+                "Soil_Type_29": 115247,
+                "Soil_Type_30": 30170,
+                "Soil_Type_31": 25666,
+                "Soil_Type_32": 52519,
+                "Soil_Type_33": 45154,
+                "Soil_Type_34": 1611,
+                "Soil_Type_35": 1891,
+                "Soil_Type_36": 119,
+                "Soil_Type_37": 298,
+                "Soil_Type_38": 15573,
+                "Soil_Type_39": 13806,
+                "Soil_Type_40": 8750
+              }
+            }
+          },
+          "class_distribution": {
+            "1": {
+              "count": 211840,
+              "fraction": 0.36460520608868663
+            },
+            "2": {
+              "count": 283301,
+              "fraction": 0.48759922342395684
+            },
+            "3": {
+              "count": 35754,
+              "fraction": 0.06153745533655071
+            },
+            "4": {
+              "count": 2747,
+              "fraction": 0.004727957426008413
+            },
+            "5": {
+              "count": 9493,
+              "fraction": 0.016338733107061472
+            },
+            "6": {
+              "count": 17367,
+              "fraction": 0.02989094889606411
+            },
+            "7": {
+              "count": 20510,
+              "fraction": 0.03530047572167184
+            }
+          },
+          "class_imbalance": {
+            "majority_fraction": 0.48759922342395684,
+            "minority_fraction": 0.004727957426008413,
+            "imbalance_ratio_majority_to_minority": 103.13105205678923
+          },
+          "high_correlations_abs_ge_0_5": [
+            {
+              "left": "Hillshade_9am",
+              "right": "Hillshade_3pm",
+              "pearson_r": -0.7803
+            },
+            {
+              "left": "Aspect",
+              "right": "Hillshade_3pm",
+              "pearson_r": 0.6469
+            },
+            {
+              "left": "Horizontal_Distance_To_Hydrology",
+              "right": "Vertical_Distance_To_Hydrology",
+              "pearson_r": 0.6062
+            },
+            {
+              "left": "Hillshade_Noon",
+              "right": "Hillshade_3pm",
+              "pearson_r": 0.5943
+            },
+            {
+              "left": "Aspect",
+              "right": "Hillshade_9am",
+              "pearson_r": -0.5793
+            },
+            {
+              "left": "Slope",
+              "right": "Hillshade_Noon",
+              "pearson_r": -0.5269
+            }
+          ],
+          "constant_features": [],
+          "cleaning_decisions": [
+            "Load verified payload (581,012 x 55); no rows removed.",
+            "No missing values found; no imputation performed (inventing values is prohibited).",
+            "0 rows involved in exact feature duplicates (0 groups, 0 with conflicting labels). No deduplication required; partitioning still uses group-aware assignment so identical vectors can never cross evaluation partitions.",
+            "Wilderness (4) and soil (40) one-hot groups validated: every row has exactly one active column per group; values are strictly binary. Groups kept as-is (already correctly encoded).",
+            "All continuous values fall within physically plausible ranges documented by UCI; no removals (unusual values are legitimate observations, e.g. zero hydrology distance)."
+          ],
+          "notes": "Computed from the actual verified payload. No values were invented, no rows dropped, no unusual values removed without justification."
+        }
+      }
+    },
+    {
+      "check": "dataset_splits_classification",
+      "method": "GET",
+      "path": "/api/v1/datasets/classification/splits",
+      "status_code": 200,
+      "http_elapsed_ms": 25.81,
+      "content_type": "application/json",
+      "body": {
+        "project": "classification",
+        "source_file": "results/classification/split_summary.json",
+        "strategy": "stratified_group_70_15_15 (group-aware: identical feature vectors co-located in a single partition; groups are singletons for this dataset because it contains no duplicate feature rows)",
+        "random_state": 42,
+        "train_count": 406708,
+        "validation_count": 87152,
+        "test_count": 87152,
+        "total_count": 581012,
+        "details": {
+          "project": "classification",
+          "strategy": "stratified_group_70_15_15 (group-aware: identical feature vectors co-located in a single partition; groups are singletons for this dataset because it contains no duplicate feature rows)",
+          "random_state": 42,
+          "train_count": 406708,
+          "validation_count": 87152,
+          "test_count": 87152,
+          "total_count": 581012,
+          "train_fraction": 0.699999311546061,
+          "validation_fraction": 0.1500003442269695,
+          "test_fraction": 0.1500003442269695,
+          "target_distribution": {
+            "train": {
+              "1": 148266,
+              "2": 198333,
+              "3": 25033,
+              "4": 1923,
+              "5": 6638,
+              "6": 12163,
+              "7": 14352
+            },
+            "validation": {
+              "1": 31787,
+              "2": 42484,
+              "3": 5361,
+              "4": 412,
+              "5": 1427,
+              "6": 2602,
+              "7": 3079
+            },
+            "test": {
+              "1": 31787,
+              "2": 42484,
+              "3": 5360,
+              "4": 412,
+              "5": 1428,
+              "6": 2602,
+              "7": 3079
+            }
+          },
+          "partition_isolation": {
+            "groups_total": 581012,
+            "groups_per_split": {
+              "train": 406708,
+              "validation": 87152,
+              "test": 87152
+            },
+            "cross_partition_groups": 0,
+            "isolated": true
+          },
+          "limitations": [
+            "Random stratified split over 30x30 m cells; the dataset provides no coordinates or geographic group identifiers, so spatial/block generalization cannot be evaluated and is not claimed.",
+            "Identical feature vectors are kept in one partition (group-aware assignment); with zero duplicates in this dataset the groups are singletons.",
+            "Class weighting (where used) is applied inside the estimator during training only; validation/test partitions are never resampled or re-weighted."
+          ]
+        },
+        "grouping_audit_summary": null,
+        "limitations": [
+          "Acquisition provenance: official UCI and scikit-learn figshare transports were unreachable in the acquisition sandbox; data came from a hash-pinned GitHub mirror (Alsaxian/coverType) validated against official UCI covtype.info statistics.",
+          "Historical test exposure: the held-out test partition was evaluated during a pre-freeze smoke run (capped grids) prior to the final executed notebook run (disclosed in A2-CP04-R1 and A2-CP04-R2). Reported test figures are held-out partition results under a fixed protocol, not an independent unseen-test validation.",
+          "Geographic generalization limitation: random stratified group split over 30x30 m cells provides no spatial coordinates or geographic block IDs; spatial/block generalization is not evaluated and is not claimed.",
+          "CSV precision note: val_macro_precision and val_macro_recall in results/classification/model_comparison.csv are four-decimal historical exports from the training execution, whereas models/classification/metadata.json holds full-precision values.",
+          "Probability calibration: predicted probabilities come directly from model.predict_proba() and are NOT claimed to be calibrated certainty.",
+          "Reference baseline: the majority-class predictor is reported separately as a reference baseline and is not counted among the six required trained model families."
+        ]
+      }
+    },
+    {
+      "check": "dataset_examples_classification",
+      "method": "GET",
+      "path": "/api/v1/datasets/classification/examples",
+      "status_code": 200,
+      "http_elapsed_ms": 26.17,
+      "content_type": "application/json",
+      "body": {
+        "project": "classification",
+        "source_file": "models/classification/metadata.json#input_schema.user_facing.examples",
+        "count": 3,
+        "examples": [
+          {
+            "example_id": "clf_demo_1",
+            "wilderness_area_name": "Rawah Wilderness Area",
+            "soil_type_name": "Como - Legault families complex, extremely stony",
+            "input": {
+              "Elevation": 2596,
+              "Aspect": 51,
+              "Slope": 3,
+              "Horizontal_Distance_To_Hydrology": 258,
+              "Vertical_Distance_To_Hydrology": 0,
+              "Horizontal_Distance_To_Roadways": 510,
+              "Hillshade_9am": 221,
+              "Hillshade_Noon": 232,
+              "Hillshade_3pm": 148,
+              "Horizontal_Distance_To_Fire_Points": 6279,
+              "Wilderness_Area": 1,
+              "Soil_Type": 29
+            }
+          },
+          {
+            "example_id": "clf_demo_2",
+            "wilderness_area_name": "Cache la Poudre Wilderness Area",
+            "soil_type_name": "Haploborolis - Rock outcrop complex, rubbly",
+            "input": {
+              "Elevation": 2206,
+              "Aspect": 125,
+              "Slope": 32,
+              "Horizontal_Distance_To_Hydrology": 60,
+              "Vertical_Distance_To_Hydrology": 23,
+              "Horizontal_Distance_To_Roadways": 1358,
+              "Hillshade_9am": 253,
+              "Hillshade_Noon": 198,
+              "Hillshade_3pm": 46,
+              "Horizontal_Distance_To_Fire_Points": 933,
+              "Wilderness_Area": 4,
+              "Soil_Type": 3
+            }
+          },
+          {
+            "example_id": "clf_demo_3",
+            "wilderness_area_name": "Comanche Peak Wilderness Area",
+            "soil_type_name": "Catamount family - Rock outcrop - Leighcan family complex, extremely stony",
+            "input": {
+              "Elevation": 2975,
+              "Aspect": 129,
+              "Slope": 13,
+              "Horizontal_Distance_To_Hydrology": 228,
+              "Vertical_Distance_To_Hydrology": 57,
+              "Horizontal_Distance_To_Roadways": 2460,
+              "Hillshade_9am": 241,
+              "Hillshade_Noon": 232,
+              "Hillshade_3pm": 117,
+              "Horizontal_Distance_To_Fire_Points": 1770,
+              "Wilderness_Area": 3,
+              "Soil_Type": 32
+            }
+          }
+        ],
+        "notes": [
+          "Real published user-facing Covertype examples (10 continuous measurements plus one Wilderness_Area and one Soil_Type choice). Can be posted directly to POST /api/v1/predict/classification."
+        ]
+      }
+    },
+    {
+      "check": "model_detail_images",
+      "method": "GET",
+      "path": "/api/v1/models/images",
+      "status_code": 200,
+      "http_elapsed_ms": 26.39,
+      "content_type": "application/json",
+      "body": {
+        "project": "images",
+        "phase": "A3",
+        "title": "Plant Disease Image Classification (PlantVillage)",
+        "task_type": "image_classification",
+        "model_name": "RandomForestClassifier (full 1808-d feature vector)",
+        "model_library": "scikit-learn",
+        "model_class": "sklearn.ensemble._forest.RandomForestClassifier",
+        "target": "plant_disease_class",
+        "random_state": 42,
+        "training_notebook": "notebooks/03_plant_disease_classification.ipynb",
+        "trained_at": "2026-12-14T23:07:02.371148+00:00",
+        "training_source_revision": "e936d84704898d8081dada1d3db69704d828c587",
+        "artifact_publication_revision": null,
+        "dataset_manifest": "data/plant_disease/manifest.json",
+        "feature_count": 1808,
+        "class_count": 38,
+        "selected_hyperparameters": {
+          "n_estimators": 200,
+          "max_depth": 24,
+          "min_samples_leaf": 1
+        },
+        "selection_metric": "validation macro_f1",
+        "has_predict_proba": true,
+        "confidence_policy": "The saved model exposes predict_proba(); confidence is the predicted class probability aligned via model.classes_.",
+        "artifact": {
+          "project": "images",
+          "ready": true,
+          "status": "ready",
+          "model_exists": true,
+          "metadata_exists": true,
+          "metadata_valid": true,
+          "expected_sha256": "fa520efffc1e9f701a4572f822b594e9c6c03812885b47767652c971ff7e7f13",
+          "actual_sha256": "fa520efffc1e9f701a4572f822b594e9c6c03812885b47767652c971ff7e7f13",
+          "sha256_match": true,
+          "expected_size_bytes": 90406263,
+          "actual_size_bytes": 90406263,
+          "size_match": true,
+          "artifact_path": "models/images/best_model.joblib",
+          "metadata_path": "models/images/metadata.json",
+          "model_name": "RandomForestClassifier (full 1808-d feature vector)",
+          "model_class": "sklearn.ensemble._forest.RandomForestClassifier",
+          "task_type": "image_classification",
+          "verified_at_utc": "2026-12-14T23:42:06.324607+00:00",
+          "verification_duration_ms": 86.517,
+          "errors": []
+        },
+        "validation_metrics": {
+          "accuracy": 0.8091531021467328,
+          "balanced_accuracy": 0.6764105442028582,
+          "macro_precision": 0.8165506768298442,
+          "macro_recall": 0.6764105442028582,
+          "macro_f1": 0.7109163662810287,
+          "weighted_f1": 0.7923592823015625
+        },
+        "test_metrics": {
+          "accuracy": 0.7986472424557752,
+          "balanced_accuracy": 0.6802965882798429,
+          "macro_precision": 0.8047078753702787,
+          "macro_recall": 0.6802965882798429,
+          "macro_f1": 0.7046084561133746,
+          "weighted_f1": 0.780913144837781
+        },
+        "notes": "Laboratory PlantVillage data, not field validation. CP03 and R1 test partitions were previously observed. Inferred groups are not verified physical leaf IDs.",
+        "limitations": [
+          "Laboratory vs. field limitation: the model was trained and evaluated on laboratory-style PlantVillage leaf photographs with controlled backgrounds and lighting. It is NOT independently validated for real agricultural field conditions.",
+          "Prior test exposure: CP03 and R1 test partitions were previously observed before the final R2 execution. Test metrics must not be presented as a previously unseen external test.",
+          "Incomplete verified physical-leaf identities: 40,483 eligible images map via the authors' leaf-map.json, 2,025 via verified aliases (Apple frogeye spot / Tomato target spot), 1,563 via conservative inferred sequences, and 10,213 via derived filename keys (8,869 unverified singletons and 1,344 unverified non-singleton images). Inferred groups do not establish verified physical leaf independence.",
+          "Remaining ambiguous grouping candidates: two GH_HL leaf-number filenames appear in Tomato___Late_blight while the documented GH_HL rule applies to Tomato___healthy (cb3bd866-dd84-4f7e-9226-b4a2a2c7f2ae___GH_HL Leaf 173.2.JPG and d674cbf6-0cdc-407a-97ea-c3f53f2c51e4___GH_HL Leaf 170.JPG). No cross-class edge is inferred because class labels conflict.",
+          "Acquisition & redistribution: huggingface.co was unreachable in the acquisition sandbox, so data was acquired from the pinned official GitHub repository (spMohanty/PlantVillage-Dataset @ 7f7ecc7e1eaca78107e3affe7cb5abd9427e139a, raw/color only). Raw images are not redistributed in Git or served by this API.",
+          "Confidence interpretation: confidence is the raw predicted-class probability from model.predict_proba() when available (null otherwise). Decision scores are never converted into probabilities. Probabilities are NOT calibrated certainty."
+        ],
+        "figures": [
+          {
+            "asset_id": "class_distribution",
+            "filename": "class_distribution.png",
+            "url": "/api/v1/datasets/images/figures/class_distribution.png",
+            "size_bytes": 164850,
+            "media_type": "image/png"
+          },
+          {
+            "asset_id": "confusion_matrices",
+            "filename": "confusion_matrices.png",
+            "url": "/api/v1/datasets/images/figures/confusion_matrices.png",
+            "size_bytes": 28104,
+            "media_type": "image/png"
+          },
+          {
+            "asset_id": "hog",
+            "filename": "hog.png",
+            "url": "/api/v1/datasets/images/figures/hog.png",
+            "size_bytes": 31182,
+            "media_type": "image/png"
+          },
+          {
+            "asset_id": "minority_class_recall",
+            "filename": "minority_class_recall.png",
+            "url": "/api/v1/datasets/images/figures/minority_class_recall.png",
+            "size_bytes": 53093,
+            "media_type": "image/png"
+          },
+          {
+            "asset_id": "model_comparison",
+            "filename": "model_comparison.png",
+            "url": "/api/v1/datasets/images/figures/model_comparison.png",
+            "size_bytes": 25395,
+            "media_type": "image/png"
+          },
+          {
+            "asset_id": "prediction_examples",
+            "filename": "prediction_examples.png",
+            "url": "/api/v1/datasets/images/figures/prediction_examples.png",
+            "size_bytes": 653976,
+            "media_type": "image/png"
+          },
+          {
+            "asset_id": "preprocessing",
+            "filename": "preprocessing.png",
+            "url": "/api/v1/datasets/images/figures/preprocessing.png",
+            "size_bytes": 207846,
+            "media_type": "image/png"
+          },
+          {
+            "asset_id": "representative_images",
+            "filename": "representative_images.png",
+            "url": "/api/v1/datasets/images/figures/representative_images.png",
+            "size_bytes": 755952,
+            "media_type": "image/png"
+          }
+        ]
+      }
+    },
+    {
+      "check": "model_schema_images",
+      "method": "GET",
+      "path": "/api/v1/models/images/schema",
+      "status_code": 200,
+      "http_elapsed_ms": 32.73,
+      "content_type": "application/json",
+      "body_summary": {
+        "project": "images",
+        "model_name": "RandomForestClassifier (full 1808-d feature vector)",
+        "task_type": "image_classification",
+        "extra_keys": [
+          "api_limits",
+          "class_details",
+          "class_label_map",
+          "class_names",
+          "confidence_policy",
+          "field_limitation",
+          "has_predict_proba",
+          "inference_limits"
+        ]
+      }
+    },
+    {
+      "check": "model_metrics_images",
+      "method": "GET",
+      "path": "/api/v1/models/images/metrics",
+      "status_code": 200,
+      "http_elapsed_ms": 27.1,
+      "content_type": "application/json",
+      "body": {
+        "project": "images",
+        "model_name": "RandomForestClassifier (full 1808-d feature vector)",
+        "selection_metric": "macro_f1",
+        "validation": {
+          "accuracy": 0.8091531021467328,
+          "balanced_accuracy": 0.6764105442028582,
+          "macro_precision": 0.8165506768298442,
+          "macro_recall": 0.6764105442028582,
+          "macro_f1": 0.7109163662810287,
+          "weighted_f1": 0.7923592823015625
+        },
+        "test": {
+          "accuracy": 0.7986472424557752,
+          "balanced_accuracy": 0.6802965882798429,
+          "macro_precision": 0.8047078753702787,
+          "macro_recall": 0.6802965882798429,
+          "macro_f1": 0.7046084561133746,
+          "weighted_f1": 0.780913144837781
+        },
+        "additional_populations": {
+          "tuning_cv": {
+            "linear_svc": {
+              "best_params": {
+                "C": 0.005,
+                "class_weight": "balanced"
+              },
+              "best_cv_macro_f1": 0.5641140374489777
+            },
+            "random_forest": {
+              "best_params": {
+                "n_estimators": 200,
+                "max_depth": 24,
+                "min_samples_leaf": 1
+              },
+              "best_cv_macro_f1": 0.5506099192504124
+            },
+            "knn": {
+              "best_params": {
+                "n_neighbors": 5,
+                "weights": "distance",
+                "metric": "manhattan"
+              },
+              "best_cv_macro_f1": 0.5199518652773856
+            }
+          }
+        },
+        "reference_baselines": {},
+        "cross_check": {
+          "matches_comparison_csv": true,
+          "comparison_file": "results/images/model_comparison.csv",
+          "checks": {
+            "validation.accuracy": true,
+            "test.accuracy": true,
+            "validation.balanced_accuracy": true,
+            "test.balanced_accuracy": true,
+            "validation.macro_precision": true,
+            "test.macro_precision": true,
+            "validation.macro_recall": true,
+            "test.macro_recall": true,
+            "validation.macro_f1": true,
+            "test.macro_f1": true,
+            "validation.weighted_f1": true,
+            "test.weighted_f1": true
+          },
+          "notes": []
+        },
+        "limitations": [
+          "Laboratory vs. field limitation: the model was trained and evaluated on laboratory-style PlantVillage leaf photographs with controlled backgrounds and lighting. It is NOT independently validated for real agricultural field conditions.",
+          "Prior test exposure: CP03 and R1 test partitions were previously observed before the final R2 execution. Test metrics must not be presented as a previously unseen external test.",
+          "Incomplete verified physical-leaf identities: 40,483 eligible images map via the authors' leaf-map.json, 2,025 via verified aliases (Apple frogeye spot / Tomato target spot), 1,563 via conservative inferred sequences, and 10,213 via derived filename keys (8,869 unverified singletons and 1,344 unverified non-singleton images). Inferred groups do not establish verified physical leaf independence.",
+          "Remaining ambiguous grouping candidates: two GH_HL leaf-number filenames appear in Tomato___Late_blight while the documented GH_HL rule applies to Tomato___healthy (cb3bd866-dd84-4f7e-9226-b4a2a2c7f2ae___GH_HL Leaf 173.2.JPG and d674cbf6-0cdc-407a-97ea-c3f53f2c51e4___GH_HL Leaf 170.JPG). No cross-class edge is inferred because class labels conflict.",
+          "Acquisition & redistribution: huggingface.co was unreachable in the acquisition sandbox, so data was acquired from the pinned official GitHub repository (spMohanty/PlantVillage-Dataset @ 7f7ecc7e1eaca78107e3affe7cb5abd9427e139a, raw/color only). Raw images are not redistributed in Git or served by this API.",
+          "Confidence interpretation: confidence is the raw predicted-class probability from model.predict_proba() when available (null otherwise). Decision scores are never converted into probabilities. Probabilities are NOT calibrated certainty."
+        ]
+      }
+    },
+    {
+      "check": "model_comparison_images",
+      "method": "GET",
+      "path": "/api/v1/models/images/comparison",
+      "status_code": 200,
+      "http_elapsed_ms": 26.3,
+      "content_type": "application/json",
+      "body": {
+        "project": "images",
+        "phase": "A3",
+        "required_model_families": 3,
+        "evaluated_model_families": 3,
+        "selected_model": "RandomForestClassifier (full 1808-d feature vector)",
+        "selection_metric": "validation macro_f1",
+        "models": [
+          {
+            "model_name": "LinearSVC (StandardScaler -> PCA(256) -> LinearSVC)",
+            "model_family": "linear_svc",
+            "validation_accuracy": 0.7537154989384289,
+            "validation_balanced_accuracy": 0.7215534896178817,
+            "validation_macro_precision": 0.6569804475646045,
+            "validation_macro_recall": 0.7215534896178817,
+            "validation_macro_f1": 0.672072852634108,
+            "validation_weighted_f1": 0.7488266325848049,
+            "test_accuracy": 0.7395074575095387,
+            "test_balanced_accuracy": 0.7184745160635051,
+            "test_macro_precision": 0.6410282451904066,
+            "test_macro_recall": 0.7184745160635051,
+            "test_macro_f1": 0.6585110116260873,
+            "test_weighted_f1": 0.7324858324139844,
+            "fit_seconds": 57.09,
+            "validation_predict_seconds": 0.11825439999665832,
+            "test_predict_seconds": 0.3350006999971811,
+            "is_best": false
+          },
+          {
+            "model_name": "RandomForestClassifier (full 1808-d feature vector)",
+            "model_family": "random_forest",
+            "validation_accuracy": 0.8091531021467328,
+            "validation_balanced_accuracy": 0.6764105442028582,
+            "validation_macro_precision": 0.8165506768298442,
+            "validation_macro_recall": 0.6764105442028582,
+            "validation_macro_f1": 0.7109163662810287,
+            "validation_weighted_f1": 0.7923592823015625,
+            "test_accuracy": 0.7986472424557752,
+            "test_balanced_accuracy": 0.6802965882798429,
+            "test_macro_precision": 0.8047078753702787,
+            "test_macro_recall": 0.6802965882798429,
+            "test_macro_f1": 0.7046084561133746,
+            "test_weighted_f1": 0.780913144837781,
+            "fit_seconds": 503.78,
+            "validation_predict_seconds": 0.8094691000005696,
+            "test_predict_seconds": 2.2355578999995487,
+            "is_best": true
+          },
+          {
+            "model_name": "KNeighborsClassifier (StandardScaler -> KNN)",
+            "model_family": "knn",
+            "validation_accuracy": 0.7270582684595424,
+            "validation_balanced_accuracy": 0.6380940151793999,
+            "validation_macro_precision": 0.6765594011974002,
+            "validation_macro_recall": 0.6380940151793999,
+            "validation_macro_f1": 0.6263047685812564,
+            "validation_weighted_f1": 0.7091035428084065,
+            "test_accuracy": 0.7076829691293791,
+            "test_balanced_accuracy": 0.6252365250998623,
+            "test_macro_precision": 0.6862932217556047,
+            "test_macro_recall": 0.6252365250998623,
+            "test_macro_f1": 0.6195113204212676,
+            "test_weighted_f1": 0.6856883114728108,
+            "fit_seconds": 1.27,
+            "validation_predict_seconds": 202.4015539999964,
+            "test_predict_seconds": 560.8249714999984,
+            "is_best": false
+          }
+        ],
+        "reference_baselines": [],
+        "source_file": "results/images/model_comparison.csv",
+        "notes": [
+          "All 3 evaluated image models use the same R2 group-aware split and 1808-d features."
+        ]
+      }
+    },
+    {
+      "check": "dataset_detail_images",
+      "method": "GET",
+      "path": "/api/v1/datasets/images",
+      "status_code": 200,
+      "http_elapsed_ms": 26.69,
+      "content_type": "application/json",
+      "body_summary": {
+        "project": "images",
+        "dataset_name": "PlantVillage",
+        "counts": {
+          "record_count_before": 54305,
+          "record_count_after": 54284,
+          "train_count": 38513,
+          "validation_count": 4239,
+          "test_count": 11532,
+          "total_count": 54284,
+          "detailed_counts": {
+            "total_images_on_disk": 54305,
+            "excluded_images": 21,
+            "eligible_images": 54284,
+            "test": 11532,
+            "train_pool": 42752,
+            "validation": 4239,
+            "train_fit": 38513,
+            "tuning_subset": 10859
+          }
+        },
+        "figure_count": 8,
+        "limitation_count": 6,
+        "response_bytes": 19848
+      }
+    },
+    {
+      "check": "dataset_quality_images",
+      "method": "GET",
+      "path": "/api/v1/datasets/images/quality",
+      "status_code": 200,
+      "http_elapsed_ms": 26.13,
+      "content_type": "application/json",
+      "body": {
+        "project": "images",
+        "source_file": "results/images/data_quality.json",
+        "dataset_name": "PlantVillage",
+        "source_url": "https://github.com/spMohanty/PlantVillage-Dataset.git",
+        "record_count_before": 54305,
+        "record_count_after": 54284,
+        "missing_values_before": {
+          "not_applicable": "image files"
+        },
+        "missing_values_after": {
+          "not_applicable": "image files"
+        },
+        "duplicate_count_before": 21,
+        "duplicate_count_after": 0,
+        "steps": [
+          "Pinned inventory verification required",
+          "All files decoded for exact pixel hashing; any decode failure aborts preparation",
+          "Exact decoded-pixel duplicate exclusions",
+          "R2 grouping closure and deterministic split"
+        ],
+        "notes": [
+          "Prior near-duplicate analyses are historical; no exhaustive physical-identity claim."
+        ],
+        "details": {
+          "dataset_name": "PlantVillage",
+          "duplicate_count_after": 0,
+          "duplicate_count_before": 21,
+          "missing_values_after": {
+            "not_applicable": "image files"
+          },
+          "missing_values_before": {
+            "not_applicable": "image files"
+          },
+          "notes": [
+            "Prior near-duplicate analyses are historical; no exhaustive physical-identity claim."
+          ],
+          "project": "images",
+          "record_count_after": 54284,
+          "record_count_before": 54305,
+          "source_url": "https://github.com/spMohanty/PlantVillage-Dataset.git",
+          "steps": [
+            "Pinned inventory verification required",
+            "All files decoded for exact pixel hashing; any decode failure aborts preparation",
+            "Exact decoded-pixel duplicate exclusions",
+            "R2 grouping closure and deterministic split"
+          ],
+          "unreadable_files_after": 0,
+          "unreadable_files_before": 0
+        }
+      }
+    },
+    {
+      "check": "dataset_splits_images",
+      "method": "GET",
+      "path": "/api/v1/datasets/images/splits",
+      "status_code": 200,
+      "http_elapsed_ms": 26.2,
+      "content_type": "application/json",
+      "body": {
+        "project": "images",
+        "source_file": "results/images/split_summary.json",
+        "strategy": "leaf_group_aware: authors' official held-out test assignment (data_distribution_for_SVM/test_mapping.txt) with conservative group-completion repair; group-safe class-stratified validation fold and 3-fold CV inside the training partition; group-safe class-stratified tuning subset inside train_fit",
+        "random_state": 42,
+        "train_count": 38513,
+        "validation_count": 4239,
+        "test_count": 11532,
+        "total_count": 54284,
+        "details": {
+          "project": "images",
+          "dataset_name": "PlantVillage",
+          "strategy": "leaf_group_aware: authors' official held-out test assignment (data_distribution_for_SVM/test_mapping.txt) with conservative group-completion repair; group-safe class-stratified validation fold and 3-fold CV inside the training partition; group-safe class-stratified tuning subset inside train_fit",
+          "random_state": 42,
+          "counts": {
+            "total_images_on_disk": 54305,
+            "excluded_images": 21,
+            "eligible_images": 54284,
+            "test": 11532,
+            "train_pool": 42752,
+            "validation": 4239,
+            "train_fit": 38513,
+            "tuning_subset": 10859
+          },
+          "train_count": 38513,
+          "validation_count": 4239,
+          "test_count": 11532,
+          "total_count": 54284,
+          "notes": [
+            "train_count is train_fit: the fit partition after removing the validation subset.",
+            "train_pool = train_fit + validation = all eligible training-partition images.",
+            "The frozen winner remains fitted on train_fit; validation is not used for fitting, and the held-out test partition is opened once for final reporting.",
+            "Validation subset is a 1/10 class-stratified group-safe fold of the training pool.",
+            "The tuning subset is a whole-leaf-group, class-stratified subset of train_fit only.",
+            "R2 inferred sequence IDs are not verified physical leaf identities; prior test exposure is disclosed."
+          ],
+          "target_distribution": {
+            "all_eligible": {
+              "Apple___Apple_scab": 630,
+              "Apple___Black_rot": 621,
+              "Apple___Cedar_apple_rust": 275,
+              "Apple___healthy": 1638,
+              "Blueberry___healthy": 1502,
+              "Cherry_(including_sour)___Powdery_mildew": 1052,
+              "Cherry_(including_sour)___healthy": 854,
+              "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": 513,
+              "Corn_(maize)___Common_rust_": 1192,
+              "Corn_(maize)___Northern_Leaf_Blight": 985,
+              "Corn_(maize)___healthy": 1162,
+              "Grape___Black_rot": 1180,
+              "Grape___Esca_(Black_Measles)": 1383,
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 1076,
+              "Grape___healthy": 423,
+              "Orange___Haunglongbing_(Citrus_greening)": 5507,
+              "Peach___Bacterial_spot": 2297,
+              "Peach___healthy": 360,
+              "Pepper,_bell___Bacterial_spot": 997,
+              "Pepper,_bell___healthy": 1478,
+              "Potato___Early_blight": 1000,
+              "Potato___Late_blight": 1000,
+              "Potato___healthy": 152,
+              "Raspberry___healthy": 371,
+              "Soybean___healthy": 5090,
+              "Squash___Powdery_mildew": 1835,
+              "Strawberry___Leaf_scorch": 1109,
+              "Strawberry___healthy": 456,
+              "Tomato___Bacterial_spot": 2127,
+              "Tomato___Early_blight": 1000,
+              "Tomato___Late_blight": 1901,
+              "Tomato___Leaf_Mold": 952,
+              "Tomato___Septoria_leaf_spot": 1771,
+              "Tomato___Spider_mites Two-spotted_spider_mite": 1676,
+              "Tomato___Target_Spot": 1404,
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 5357,
+              "Tomato___Tomato_mosaic_virus": 373,
+              "Tomato___healthy": 1585
+            },
+            "train": {
+              "Apple___Apple_scab": 479,
+              "Apple___Black_rot": 471,
+              "Apple___Cedar_apple_rust": 191,
+              "Apple___healthy": 1232,
+              "Blueberry___healthy": 1142,
+              "Cherry_(including_sour)___Powdery_mildew": 778,
+              "Cherry_(including_sour)___healthy": 577,
+              "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": 344,
+              "Corn_(maize)___Common_rust_": 857,
+              "Corn_(maize)___Northern_Leaf_Blight": 658,
+              "Corn_(maize)___healthy": 669,
+              "Grape___Black_rot": 864,
+              "Grape___Esca_(Black_Measles)": 1031,
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 764,
+              "Grape___healthy": 313,
+              "Orange___Haunglongbing_(Citrus_greening)": 3936,
+              "Peach___Bacterial_spot": 1688,
+              "Peach___healthy": 312,
+              "Pepper,_bell___Bacterial_spot": 768,
+              "Pepper,_bell___healthy": 1051,
+              "Potato___Early_blight": 696,
+              "Potato___Late_blight": 716,
+              "Potato___healthy": 124,
+              "Raspberry___healthy": 183,
+              "Soybean___healthy": 3752,
+              "Squash___Powdery_mildew": 1302,
+              "Strawberry___Leaf_scorch": 819,
+              "Strawberry___healthy": 316,
+              "Tomato___Bacterial_spot": 1500,
+              "Tomato___Early_blight": 744,
+              "Tomato___Late_blight": 1259,
+              "Tomato___Leaf_Mold": 720,
+              "Tomato___Septoria_leaf_spot": 1305,
+              "Tomato___Spider_mites Two-spotted_spider_mite": 1212,
+              "Tomato___Target_Spot": 600,
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 3820,
+              "Tomato___Tomato_mosaic_virus": 264,
+              "Tomato___healthy": 1056
+            },
+            "validation": {
+              "Apple___Apple_scab": 41,
+              "Apple___Black_rot": 65,
+              "Apple___Cedar_apple_rust": 24,
+              "Apple___healthy": 140,
+              "Blueberry___healthy": 131,
+              "Cherry_(including_sour)___Powdery_mildew": 46,
+              "Cherry_(including_sour)___healthy": 75,
+              "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": 34,
+              "Corn_(maize)___Common_rust_": 102,
+              "Corn_(maize)___Northern_Leaf_Blight": 76,
+              "Corn_(maize)___healthy": 65,
+              "Grape___Black_rot": 96,
+              "Grape___Esca_(Black_Measles)": 120,
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 92,
+              "Grape___healthy": 31,
+              "Orange___Haunglongbing_(Citrus_greening)": 405,
+              "Peach___Bacterial_spot": 169,
+              "Peach___healthy": 27,
+              "Pepper,_bell___Bacterial_spot": 100,
+              "Pepper,_bell___healthy": 124,
+              "Potato___Early_blight": 80,
+              "Potato___Late_blight": 80,
+              "Potato___healthy": 12,
+              "Raspberry___healthy": 8,
+              "Soybean___healthy": 439,
+              "Squash___Powdery_mildew": 150,
+              "Strawberry___Leaf_scorch": 97,
+              "Strawberry___healthy": 40,
+              "Tomato___Bacterial_spot": 164,
+              "Tomato___Early_blight": 72,
+              "Tomato___Late_blight": 132,
+              "Tomato___Leaf_Mold": 92,
+              "Tomato___Septoria_leaf_spot": 154,
+              "Tomato___Spider_mites Two-spotted_spider_mite": 124,
+              "Tomato___Target_Spot": 56,
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 434,
+              "Tomato___Tomato_mosaic_virus": 31,
+              "Tomato___healthy": 111
+            },
+            "test": {
+              "Apple___Apple_scab": 110,
+              "Apple___Black_rot": 85,
+              "Apple___Cedar_apple_rust": 60,
+              "Apple___healthy": 266,
+              "Blueberry___healthy": 229,
+              "Cherry_(including_sour)___Powdery_mildew": 228,
+              "Cherry_(including_sour)___healthy": 202,
+              "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": 135,
+              "Corn_(maize)___Common_rust_": 233,
+              "Corn_(maize)___Northern_Leaf_Blight": 251,
+              "Corn_(maize)___healthy": 428,
+              "Grape___Black_rot": 220,
+              "Grape___Esca_(Black_Measles)": 232,
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 220,
+              "Grape___healthy": 79,
+              "Orange___Haunglongbing_(Citrus_greening)": 1166,
+              "Peach___Bacterial_spot": 440,
+              "Peach___healthy": 21,
+              "Pepper,_bell___Bacterial_spot": 129,
+              "Pepper,_bell___healthy": 303,
+              "Potato___Early_blight": 224,
+              "Potato___Late_blight": 204,
+              "Potato___healthy": 16,
+              "Raspberry___healthy": 180,
+              "Soybean___healthy": 899,
+              "Squash___Powdery_mildew": 383,
+              "Strawberry___Leaf_scorch": 193,
+              "Strawberry___healthy": 100,
+              "Tomato___Bacterial_spot": 463,
+              "Tomato___Early_blight": 184,
+              "Tomato___Late_blight": 510,
+              "Tomato___Leaf_Mold": 140,
+              "Tomato___Septoria_leaf_spot": 312,
+              "Tomato___Spider_mites Two-spotted_spider_mite": 340,
+              "Tomato___Target_Spot": 748,
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 1103,
+              "Tomato___Tomato_mosaic_virus": 78,
+              "Tomato___healthy": 418
+            },
+            "train_pool": {
+              "Apple___Apple_scab": 520,
+              "Apple___Black_rot": 536,
+              "Apple___Cedar_apple_rust": 215,
+              "Apple___healthy": 1372,
+              "Blueberry___healthy": 1273,
+              "Cherry_(including_sour)___Powdery_mildew": 824,
+              "Cherry_(including_sour)___healthy": 652,
+              "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": 378,
+              "Corn_(maize)___Common_rust_": 959,
+              "Corn_(maize)___Northern_Leaf_Blight": 734,
+              "Corn_(maize)___healthy": 734,
+              "Grape___Black_rot": 960,
+              "Grape___Esca_(Black_Measles)": 1151,
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 856,
+              "Grape___healthy": 344,
+              "Orange___Haunglongbing_(Citrus_greening)": 4341,
+              "Peach___Bacterial_spot": 1857,
+              "Peach___healthy": 339,
+              "Pepper,_bell___Bacterial_spot": 868,
+              "Pepper,_bell___healthy": 1175,
+              "Potato___Early_blight": 776,
+              "Potato___Late_blight": 796,
+              "Potato___healthy": 136,
+              "Raspberry___healthy": 191,
+              "Soybean___healthy": 4191,
+              "Squash___Powdery_mildew": 1452,
+              "Strawberry___Leaf_scorch": 916,
+              "Strawberry___healthy": 356,
+              "Tomato___Bacterial_spot": 1664,
+              "Tomato___Early_blight": 816,
+              "Tomato___Late_blight": 1391,
+              "Tomato___Leaf_Mold": 812,
+              "Tomato___Septoria_leaf_spot": 1459,
+              "Tomato___Spider_mites Two-spotted_spider_mite": 1336,
+              "Tomato___Target_Spot": 656,
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 4254,
+              "Tomato___Tomato_mosaic_virus": 295,
+              "Tomato___healthy": 1167
+            },
+            "tuning_subset": {
+              "Apple___Apple_scab": 126,
+              "Apple___Black_rot": 119,
+              "Apple___Cedar_apple_rust": 52,
+              "Apple___healthy": 347,
+              "Blueberry___healthy": 322,
+              "Cherry_(including_sour)___Powdery_mildew": 181,
+              "Cherry_(including_sour)___healthy": 162,
+              "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": 98,
+              "Corn_(maize)___Common_rust_": 240,
+              "Corn_(maize)___Northern_Leaf_Blight": 186,
+              "Corn_(maize)___healthy": 190,
+              "Grape___Black_rot": 240,
+              "Grape___Esca_(Black_Measles)": 287,
+              "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 212,
+              "Grape___healthy": 88,
+              "Orange___Haunglongbing_(Citrus_greening)": 1151,
+              "Peach___Bacterial_spot": 487,
+              "Peach___healthy": 91,
+              "Pepper,_bell___Bacterial_spot": 226,
+              "Pepper,_bell___healthy": 287,
+              "Potato___Early_blight": 196,
+              "Potato___Late_blight": 200,
+              "Potato___healthy": 36,
+              "Raspberry___healthy": 48,
+              "Soybean___healthy": 1062,
+              "Squash___Powdery_mildew": 364,
+              "Strawberry___Leaf_scorch": 239,
+              "Strawberry___healthy": 86,
+              "Tomato___Bacterial_spot": 420,
+              "Tomato___Early_blight": 208,
+              "Tomato___Late_blight": 349,
+              "Tomato___Leaf_Mold": 200,
+              "Tomato___Septoria_leaf_spot": 369,
+              "Tomato___Spider_mites Two-spotted_spider_mite": 340,
+              "Tomato___Target_Spot": 168,
+              "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 1104,
+              "Tomato___Tomato_mosaic_virus": 74,
+              "Tomato___healthy": 304
+            }
+          },
+          "official_split": {
+            "source_file": "data_distribution_for_SVM/test_mapping.txt",
+            "source_sha256": "3a75ebb9a0e8ffb805f10734a45303dc5d5bcef94d949e9243a9af1a426026b2",
+            "official_test_images": 10547,
+            "official_test_eligible": 10544,
+            "retained_fraction": 0.999715558926709,
+            "added_to_test_by_group_completion": 988,
+            "added_to_test_class_distribution": {
+              "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": 31,
+              "Corn_(maize)___Northern_Leaf_Blight": 29,
+              "Corn_(maize)___healthy": 207,
+              "Squash___Powdery_mildew": 4,
+              "Tomato___Late_blight": 144,
+              "Tomato___Target_Spot": 491,
+              "Tomato___healthy": 82
+            },
+            "note": "The authors' test_mapping.txt assigns images to the held-out test side. Where an image's leaf group contained an official test image, the remaining images of that group were added to the test partition (never moved into training) so that no leaf group or exact duplicate crosses partitions."
+          },
+          "grouping": {
+            "group_count": 18469,
+            "group_counts_by_source": {
+              "conservative_inferred_sequence": 1070,
+              "derived_filename_key": 9455,
+              "verified_alias_apple_frogeye_spot": 71,
+              "verified_alias_target_spot": 351,
+              "verified_leaf_map": 7522
+            },
+            "group_source_image_counts": {
+              "conservative_inferred_sequence": 1563,
+              "derived_filename_key": 10213,
+              "verified_alias_apple_frogeye_spot": 621,
+              "verified_alias_target_spot": 1404,
+              "verified_leaf_map": 40483
+            },
+            "group_size_distribution": {
+              "1": 9626,
+              "2": 699,
+              "3": 229,
+              "4": 5828,
+              "5": 89,
+              "6": 412,
+              "7": 282,
+              "8": 323,
+              "9": 294,
+              "10": 213,
+              "11": 99,
+              "12": 87,
+              "13": 36,
+              "14": 51,
+              "15": 54,
+              "16": 17,
+              "17": 15,
+              "18": 25,
+              "19": 15,
+              "20": 28,
+              "21": 16,
+              "22": 14,
+              "23": 8,
+              "24": 5,
+              "25": 1,
+              "28": 1,
+              "29": 1,
+              "33": 1
+            },
+            "leaf_map_source": {
+              "path": "leaf_grouping/leaf-map.json",
+              "sha256": "3b4b253683c6911744959a3870a92509b1faa1ee34e9f8585e21d0fe6337a25b",
+              "bytes": 2429879,
+              "entries": 40328
+            },
+            "verification": {
+              "groups_crossing_test_train": 0,
+              "groups_crossing_validation_train_fit": 0,
+              "groups_crossing_cv_folds": 0,
+              "groups_crossing_tuning_validation": 0,
+              "tuning_groups_outside_train_fit": 0,
+              "exact_duplicate_excluded_count": 21,
+              "exact_duplicate_clusters": 21,
+              "classes_in_test": 38,
+              "classes_in_train_pool": 38,
+              "classes_in_validation": 38,
+              "classes_in_train_fit": 38,
+              "classes_in_tuning_subset": 38,
+              "previous_test_moved_out": 0,
+              "official_test_retained_fraction": 0.999715558926709
+            },
+            "cv_fold_sizes": {
+              "0": 12848,
+              "1": 12854,
+              "2": 12811
+            },
+            "tuning_subset_groups": 3648
+          },
+          "excluded_images": {
+            "count": 21,
+            "reason_counts": {
+              "exact_duplicate": 21
+            }
+          },
+          "split_assignment_digest_sha256": "63878c9fc1f62e5a5f55e531e76140152eeceb009df8b9d1c7216b78c0fd9f87"
+        },
+        "grouping_audit_summary": {
+          "source_file": "results/images/grouping_audit.json",
+          "source_counts": {
+            "conservative_inferred_sequence": 1563,
+            "derived_filename_key": 10213,
+            "verified_alias_apple_frogeye_spot": 621,
+            "verified_alias_target_spot": 1404,
+            "verified_leaf_map": 40483
+          },
+          "remaining_unverified_non_singleton_images": 1344,
+          "remaining_unverified_singleton_images": 8869,
+          "cross_class_ambiguous_candidates": [
+            {
+              "counterparts": [
+                {
+                  "cv_fold": -1,
+                  "path": "Tomato___healthy/1479f22a-c0d6-4dac-a752-578f575f276d___GH_HL Leaf 173.5.JPG",
+                  "split": "test"
+                }
+              ],
+              "cv_fold": 1,
+              "path": "Tomato___Late_blight/cb3bd866-dd84-4f7e-9226-b4a2a2c7f2ae___GH_HL Leaf 173.2.JPG",
+              "reason": "Same apparent series/number but conflicting class labels; physical identity not verified, cross-class union is not authorized without further evidence.",
+              "split": "train"
+            },
+            {
+              "counterparts": [
+                {
+                  "cv_fold": 2,
+                  "path": "Tomato___healthy/883b7c13-7aef-4ae9-bd70-065a16226e9d___GH_HL Leaf 170.1.JPG",
+                  "split": "train"
+                }
+              ],
+              "cv_fold": 2,
+              "path": "Tomato___Late_blight/d674cbf6-0cdc-407a-97ea-c3f53f2c51e4___GH_HL Leaf 170.JPG",
+              "reason": "Same apparent series/number but conflicting class labels; physical identity not verified, cross-class union is not authorized without further evidence.",
+              "split": "train"
+            }
+          ],
+          "unresolved_note": "Two GH_HL leaf-number names are in Tomato late blight while the documented GH_HL rule is scoped to Tomato healthy. Class labels conflict, so no cross-class edge is inferred without further evidence. Other unverified filename keys cannot establish physical independence.",
+          "split_digest": "63878c9fc1f62e5a5f55e531e76140152eeceb009df8b9d1c7216b78c0fd9f87"
+        },
+        "limitations": [
+          "Laboratory vs. field limitation: the model was trained and evaluated on laboratory-style PlantVillage leaf photographs with controlled backgrounds and lighting. It is NOT independently validated for real agricultural field conditions.",
+          "Prior test exposure: CP03 and R1 test partitions were previously observed before the final R2 execution. Test metrics must not be presented as a previously unseen external test.",
+          "Incomplete verified physical-leaf identities: 40,483 eligible images map via the authors' leaf-map.json, 2,025 via verified aliases (Apple frogeye spot / Tomato target spot), 1,563 via conservative inferred sequences, and 10,213 via derived filename keys (8,869 unverified singletons and 1,344 unverified non-singleton images). Inferred groups do not establish verified physical leaf independence.",
+          "Remaining ambiguous grouping candidates: two GH_HL leaf-number filenames appear in Tomato___Late_blight while the documented GH_HL rule applies to Tomato___healthy (cb3bd866-dd84-4f7e-9226-b4a2a2c7f2ae___GH_HL Leaf 173.2.JPG and d674cbf6-0cdc-407a-97ea-c3f53f2c51e4___GH_HL Leaf 170.JPG). No cross-class edge is inferred because class labels conflict.",
+          "Acquisition & redistribution: huggingface.co was unreachable in the acquisition sandbox, so data was acquired from the pinned official GitHub repository (spMohanty/PlantVillage-Dataset @ 7f7ecc7e1eaca78107e3affe7cb5abd9427e139a, raw/color only). Raw images are not redistributed in Git or served by this API.",
+          "Confidence interpretation: confidence is the raw predicted-class probability from model.predict_proba() when available (null otherwise). Decision scores are never converted into probabilities. Probabilities are NOT calibrated certainty."
+        ]
+      }
+    },
+    {
+      "check": "dataset_examples_images",
+      "method": "GET",
+      "path": "/api/v1/datasets/images/examples",
+      "status_code": 200,
+      "http_elapsed_ms": 26.22,
+      "content_type": "application/json",
+      "body": {
+        "project": "images",
+        "source_file": "results/images/demo_examples.json",
+        "count": 2,
+        "examples": [
+          {
+            "example_id": "img_demo_1",
+            "relative_path": "Apple___Apple_scab/03eccb1a-0368-4ac7-9f48-7546037b775a___FREC_Scab 3334.JPG",
+            "reference_predicted_class_name": "Apple___Apple_scab",
+            "reference_confidence": 0.14556820512820512,
+            "image_available_locally": false,
+            "reference_prediction_detail": {
+              "class_id": 0,
+              "class_name": "Apple___Apple_scab",
+              "confidence": 0.14556820512820512,
+              "disease": "Apple scab",
+              "is_healthy": false,
+              "label": "Apple | Apple scab",
+              "plant": "Apple"
+            }
+          },
+          {
+            "example_id": "img_demo_2",
+            "relative_path": "Apple___Apple_scab/0395b847-2c73-4674-826f-33a6afb5b4fe___FREC_Scab 3287.JPG",
+            "reference_predicted_class_name": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "reference_confidence": 0.12246415808481054,
+            "image_available_locally": false,
+            "reference_prediction_detail": {
+              "class_id": 35,
+              "class_name": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+              "confidence": 0.12246415808481054,
+              "disease": "Tomato Yellow Leaf Curl Virus",
+              "is_healthy": false,
+              "label": "Tomato | Tomato Yellow Leaf Curl Virus",
+              "plant": "Tomato"
+            }
+          }
+        ],
+        "notes": [
+          "Raw PlantVillage image bytes are NOT redistributed in Git or served by this API (image_available_locally=false). Upload a real leaf image via multipart/form-data to POST /api/v1/predict/images.",
+          "Notice the second documented example is a genuine model misclassification (Apple___Apple_scab predicted as Tomato___Tomato_Yellow_Leaf_Curl_Virus with low raw probability ~0.1225), preserved honestly from A3 evaluation."
+        ]
+      }
+    },
+    {
+      "check": "figure_ok",
+      "method": "GET",
+      "path": "/api/v1/datasets/regression/figures/01_missing_values.png",
+      "status_code": 200,
+      "http_elapsed_ms": 34.71,
+      "content_type": "image/png",
+      "body_bytes": 189236,
+      "png_signature_ok": true
+    },
+    {
+      "check": "figure_traversal",
+      "method": "GET",
+      "path": "/api/v1/datasets/regression/figures/%2e%2e%2f%2e%2e%2fmodels%2fregression%2fbest_model.joblib",
+      "status_code": 400,
+      "http_elapsed_ms": 27.74,
+      "content_type": "application/json",
+      "body": {
+        "error": {
+          "code": "INVALID_ASSET_NAME",
+          "message": "Path traversal and directory separators are not allowed.",
+          "details": null
+        }
+      }
+    },
+    {
+      "check": "unknown_project",
+      "method": "GET",
+      "path": "/api/v1/models/nonexistent",
+      "status_code": 404,
+      "http_elapsed_ms": 26.7,
+      "content_type": "application/json",
+      "body": {
+        "error": {
+          "code": "UNKNOWN_PROJECT",
+          "message": "Unknown project identifier 'nonexistent'. Valid identifiers: ['regression', 'classification', 'images'].",
+          "details": null
+        }
+      }
+    },
+    {
+      "check": "predict_regression",
+      "method": "POST",
+      "path": "/api/v1/predict/regression",
+      "status_code": 200,
+      "http_elapsed_ms": 1741.88,
+      "content_type": "application/json",
+      "body": {
+        "project": "regression",
+        "model_name": "Random Forest",
+        "station": "Aotizhongxin",
+        "issuance_timestamp": "2015-06-01 12:00:00",
+        "forecast_timestamp": "2015-06-01 13:00:00",
+        "timezone": "Asia/Shanghai (UTC+8)",
+        "horizon_hours": 1,
+        "prediction": 127.08629585102739,
+        "predictions": [
+          127.08629585102739
+        ],
+        "units": "ug/m^3",
+        "n": 1,
+        "history_hours_used": 168,
+        "artifact_sha256": "28b84ba98069bedff7afc48112ae1762ef94310027d80ce55a3048737518b002",
+        "elapsed_ms": 1704.743,
+        "timing_note": "Includes per-request Joblib artifact load and causal feature engineering inside src.regression.inference.predict."
+      }
+    },
+    {
+      "check": "predict_classification",
+      "method": "POST",
+      "path": "/api/v1/predict/classification",
+      "status_code": 200,
+      "http_elapsed_ms": 432.33,
+      "content_type": "application/json",
+      "body": {
+        "project": "classification",
+        "model_name": "HistGradientBoosting",
+        "predicted_class_id": 5,
+        "predicted_label": "Aspen",
+        "predictions": [
+          "Aspen"
+        ],
+        "n": 1,
+        "probabilities": {
+          "Spruce/Fir": 2.7765853226590447e-05,
+          "Lodgepole Pine": 0.010447402742367091,
+          "Ponderosa Pine": 2.81870618448704e-08,
+          "Cottonwood/Willow": 4.87895383115717e-11,
+          "Aspen": 0.9895247587249343,
+          "Douglas-fir": 3.886425845437895e-08,
+          "Krummholz": 5.57936206641097e-09
+        },
+        "probabilities_note": "Per-class probabilities come directly from model.predict_proba() aligned to model.classes_ when available (null otherwise). Probabilities are NOT calibrated certainty.",
+        "validation": {
+          "encoding_used": "user_facing_to_54_features",
+          "encoder": "src.classification.features.encode_user_record",
+          "encoded_feature_count": 54,
+          "continuous_ranges_source": "models/classification/metadata.json#input_schema.continuous_feature_ranges",
+          "wilderness_area_id": 1,
+          "wilderness_area_name": "Rawah Wilderness Area",
+          "soil_type_id": 29,
+          "soil_type_name": "Como - Legault families complex, extremely stony"
+        },
+        "artifact_sha256": "f208b9803aaac05cfdcd522ec7244133fefd7493436ce121cd15533fd8008912",
+        "elapsed_ms": 401.806,
+        "timing_note": "Includes per-request Joblib artifact load and explicit 54-feature encoding inside src.classification.inference.predict."
+      }
+    },
+    {
+      "check": "predict_images_sample1",
+      "method": "POST",
+      "path": "/api/v1/predict/images",
+      "status_code": 200,
+      "http_elapsed_ms": 3378.04,
+      "content_type": "application/json",
+      "body": {
+        "project": "images",
+        "model_name": "RandomForestClassifier (full 1808-d feature vector)",
+        "prediction": {
+          "class_id": 0,
+          "class_name": "Apple___Apple_scab",
+          "label": "Apple | Apple scab",
+          "plant": "Apple",
+          "disease": "Apple scab",
+          "is_healthy": false,
+          "confidence": 0.14556820512820512
+        },
+        "predictions": [
+          {
+            "class_id": 0,
+            "class_name": "Apple___Apple_scab",
+            "label": "Apple | Apple scab",
+            "plant": "Apple",
+            "disease": "Apple scab",
+            "is_healthy": false,
+            "confidence": 0.14556820512820512
+          }
+        ],
+        "n": 1,
+        "image_info": {
+          "format": "JPEG",
+          "width": 256,
+          "height": 256,
+          "size_bytes": 12286
+        },
+        "preprocessing": {
+          "image_size": [
+            64,
+            64
+          ],
+          "color_mode": "RGB",
+          "feature_extraction": "hog_color_texture",
+          "feature_dimension": 1808
+        },
+        "confidence_note": "Confidence is the raw predicted-class probability from model.predict_proba() aligned to model.classes_ when available (null otherwise). Decision scores are never converted into probabilities. Probabilities are NOT calibrated certainty.",
+        "field_limitation": "Evaluated on laboratory-style PlantVillage images with controlled backgrounds and lighting. This model is NOT independently validated for real agricultural field conditions.",
+        "artifact_sha256": "fa520efffc1e9f701a4572f822b594e9c6c03812885b47767652c971ff7e7f13",
+        "elapsed_ms": 3342.759,
+        "timing_note": "Includes per-request Joblib artifact load and 1808-d HOG/HSV/LBP/gray-stats feature extraction inside src.images.inference.predict."
+      }
+    },
+    {
+      "check": "predict_images_sample2",
+      "method": "POST",
+      "path": "/api/v1/predict/images",
+      "status_code": 200,
+      "http_elapsed_ms": 3305.57,
+      "content_type": "application/json",
+      "body": {
+        "project": "images",
+        "model_name": "RandomForestClassifier (full 1808-d feature vector)",
+        "prediction": {
+          "class_id": 35,
+          "class_name": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+          "label": "Tomato | Tomato Yellow Leaf Curl Virus",
+          "plant": "Tomato",
+          "disease": "Tomato Yellow Leaf Curl Virus",
+          "is_healthy": false,
+          "confidence": 0.12246415808481054
+        },
+        "predictions": [
+          {
+            "class_id": 35,
+            "class_name": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+            "label": "Tomato | Tomato Yellow Leaf Curl Virus",
+            "plant": "Tomato",
+            "disease": "Tomato Yellow Leaf Curl Virus",
+            "is_healthy": false,
+            "confidence": 0.12246415808481054
+          }
+        ],
+        "n": 1,
+        "image_info": {
+          "format": "JPEG",
+          "width": 256,
+          "height": 256,
+          "size_bytes": 16390
+        },
+        "preprocessing": {
+          "image_size": [
+            64,
+            64
+          ],
+          "color_mode": "RGB",
+          "feature_extraction": "hog_color_texture",
+          "feature_dimension": 1808
+        },
+        "confidence_note": "Confidence is the raw predicted-class probability from model.predict_proba() aligned to model.classes_ when available (null otherwise). Decision scores are never converted into probabilities. Probabilities are NOT calibrated certainty.",
+        "field_limitation": "Evaluated on laboratory-style PlantVillage images with controlled backgrounds and lighting. This model is NOT independently validated for real agricultural field conditions.",
+        "artifact_sha256": "fa520efffc1e9f701a4572f822b594e9c6c03812885b47767652c971ff7e7f13",
+        "elapsed_ms": 3270.713,
+        "timing_note": "Includes per-request Joblib artifact load and 1808-d HOG/HSV/LBP/gray-stats feature extraction inside src.images.inference.predict."
+      }
+    },
+    {
+      "check": "malformed_regression_short_history",
+      "method": "POST",
+      "path": "/api/v1/predict/regression",
+      "status_code": 422,
+      "http_elapsed_ms": 26.28,
+      "content_type": "application/json",
+      "body": {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "Request payload failed schema validation.",
+          "details": [
+            {
+              "loc": [
+                "body",
+                "history"
+              ],
+              "msg": "List should have at least 168 items after validation, not 167",
+              "type": "too_short"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "check": "malformed_classification_bad_wilderness",
+      "method": "POST",
+      "path": "/api/v1/predict/classification",
+      "status_code": 422,
+      "http_elapsed_ms": 25.68,
+      "content_type": "application/json",
+      "body": {
+        "error": {
+          "code": "INVALID_CATEGORICAL_CHOICE",
+          "message": "Wilderness_Area=99 is out of range; valid ids: [1, 2, 3, 4].",
+          "details": null
+        }
+      }
+    },
+    {
+      "check": "malformed_image_corrupt",
+      "method": "POST",
+      "path": "/api/v1/predict/images",
+      "status_code": 422,
+      "http_elapsed_ms": 49.37,
+      "content_type": "application/json",
+      "body": {
+        "error": {
+          "code": "CORRUPT_IMAGE",
+          "message": "Uploaded bytes could not be decoded as a valid image.",
+          "details": null
+        }
+      }
+    },
+    {
+      "check": "malformed_image_unsupported_mime",
+      "method": "POST",
+      "path": "/api/v1/predict/images",
+      "status_code": 415,
+      "http_elapsed_ms": 25.1,
+      "content_type": "application/json",
+      "body": {
+        "error": {
+          "code": "UNSUPPORTED_MEDIA_TYPE",
+          "message": "Unsupported upload content type 'text/plain'. Upload a leaf image (JPEG, PNG, WEBP, BMP, or TIFF).",
+          "details": {
+            "allowed_content_types": [
+              "application/octet-stream",
+              "image/bmp",
+              "image/jpeg",
+              "image/jpg",
+              "image/png",
+              "image/tiff",
+              "image/webp",
+              "image/x-ms-bmp"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

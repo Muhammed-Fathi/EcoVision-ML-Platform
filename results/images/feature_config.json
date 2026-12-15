@@ -1,0 +1,94 @@
+{
+  "accepted_inputs": [
+    "image path (str or pathlib.Path)",
+    "image bytes (bytes / bytearray)",
+    "PIL.Image.Image",
+    "numpy.ndarray (H,W) grayscale or (H,W,3)/(H,W,4) RGB(A)",
+    "list of any of the above (batch)"
+  ],
+  "color_mode": "RGB",
+  "feature_dimension": 1808,
+  "feature_extraction": "hog_color_texture",
+  "feature_extraction_config": {
+    "color_mode": "RGB",
+    "gray_stats_enabled": true,
+    "hog_block_norm": "L2-Hys",
+    "hog_cells_per_block": [
+      2,
+      2
+    ],
+    "hog_orientations": 9,
+    "hog_pixels_per_cell": [
+      8,
+      8
+    ],
+    "hsv_h_bins": 12,
+    "hsv_s_bins": 8,
+    "hsv_v_bins": 8,
+    "image_size": [
+      64,
+      64
+    ],
+    "lbp_bins": 10,
+    "lbp_method": "uniform",
+    "lbp_points": 8,
+    "lbp_radius": 1,
+    "pixel_scale": 0.00392156862745098,
+    "resize_resample": "bilinear"
+  },
+  "feature_extraction_version": "v1",
+  "feature_groups": [
+    {
+      "description": "HOG on grayscale (orientations=9, pixels_per_cell=(8, 8), cells_per_block=(2, 2), block_norm=L2-Hys)",
+      "dim": 1764,
+      "end": 1764,
+      "name": "hog",
+      "start": 0
+    },
+    {
+      "description": "Hue histogram density (bins over [0,1])",
+      "dim": 12,
+      "end": 1776,
+      "name": "hsv_h",
+      "start": 1764
+    },
+    {
+      "description": "Saturation histogram density (bins over [0,1])",
+      "dim": 8,
+      "end": 1784,
+      "name": "hsv_s",
+      "start": 1776
+    },
+    {
+      "description": "Value histogram density (bins over [0,1])",
+      "dim": 8,
+      "end": 1792,
+      "name": "hsv_v",
+      "start": 1784
+    },
+    {
+      "description": "Uniform LBP (P=8, R=1) histogram over bins 0..9",
+      "dim": 10,
+      "end": 1802,
+      "name": "lbp",
+      "start": 1792
+    },
+    {
+      "description": "[mean, std, mean|dx|, mean|dy|, p05, p95] of grayscale",
+      "dim": 6,
+      "end": 1808,
+      "name": "gray_stats",
+      "start": 1802
+    }
+  ],
+  "image_size": [
+    64,
+    64
+  ],
+  "image_size_units": "[width, height] in pixels after deterministic resize",
+  "input_type": "leaf_image",
+  "limits": {
+    "max_image_pixels": 40000000,
+    "max_input_bytes": 67108864
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "source_revision": "7f7ecc7e1eaca78107e3affe7cb5abd9427e139a",
+  "split_digest": "46444eeb69afd6903d175ca74d19c2abe0de789505aa4ec41a1dbebc1efc58d6",
+  "coverage_per_class": {
+    "Apple___Apple_scab": {
+      "verified": 630,
+      "unverified": 0
+    },
+    "Apple___Black_rot": {
+      "verified": 621,
+      "unverified": 0
+    },
+    "Apple___Cedar_apple_rust": {
+      "verified": 275,
+      "unverified": 0
+    },
+    "Apple___healthy": {
+      "verified": 1638,
+      "unverified": 0
+    },
+    "Blueberry___healthy": {
+      "verified": 1502,
+      "unverified": 0
+    },
+    "Cherry_(including_sour)___Powdery_mildew": {
+      "verified": 1052,
+      "unverified": 0
+    },
+    "Cherry_(including_sour)___healthy": {
+      "verified": 854,
+      "unverified": 0
+    },
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+      "verified": 0,
+      "unverified": 513
+    },
+    "Corn_(maize)___Common_rust_": {
+      "verified": 0,
+      "unverified": 1192
+    },
+    "Corn_(maize)___Northern_Leaf_Blight": {
+      "verified": 0,
+      "unverified": 985
+    },
+    "Corn_(maize)___healthy": {
+      "verified": 0,
+      "unverified": 1162
+    },
+    "Grape___Black_rot": {
+      "verified": 1180,
+      "unverified": 0
+    },
+    "Grape___Esca_(Black_Measles)": {
+      "verified": 1383,
+      "unverified": 0
+    },
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+      "verified": 1076,
+      "unverified": 0
+    },
+    "Grape___healthy": {
+      "verified": 0,
+      "unverified": 423
+    },
+    "Orange___Haunglongbing_(Citrus_greening)": {
+      "verified": 5507,
+      "unverified": 0
+    },
+    "Peach___Bacterial_spot": {
+      "verified": 2297,
+      "unverified": 0
+    },
+    "Peach___healthy": {
+      "verified": 360,
+      "unverified": 0
+    },
+    "Pepper,_bell___Bacterial_spot": {
+      "verified": 997,
+      "unverified": 0
+    },
+    "Pepper,_bell___healthy": {
+      "verified": 1476,
+      "unverified": 2
+    },
+    "Potato___Early_blight": {
+      "verified": 1000,
+      "unverified": 0
+    },
+    "Potato___Late_blight": {
+      "verified": 1000,
+      "unverified": 0
+    },
+    "Potato___healthy": {
+      "verified": 152,
+      "unverified": 0
+    },
+    "Raspberry___healthy": {
+      "verified": 371,
+      "unverified": 0
+    },
+    "Soybean___healthy": {
+      "verified": 5090,
+      "unverified": 0
+    },
+    "Squash___Powdery_mildew": {
+      "verified": 0,
+      "unverified": 1835
+    },
+    "Strawberry___Leaf_scorch": {
+      "verified": 776,
+      "unverified": 333
+    },
+    "Strawberry___healthy": {
+      "verified": 456,
+      "unverified": 0
+    },
+    "Tomato___Bacterial_spot": {
+      "verified": 2127,
+      "unverified": 0
+    },
+    "Tomato___Early_blight": {
+      "verified": 999,
+      "unverified": 1
+    },
+    "Tomato___Late_blight": {
+      "verified": 920,
+      "unverified": 981
+    },
+    "Tomato___Leaf_Mold": {
+      "verified": 952,
+      "unverified": 0
+    },
+    "Tomato___Septoria_leaf_spot": {
+      "verified": 1000,
+      "unverified": 771
+    },
+    "Tomato___Spider_mites Two-spotted_spider_mite": {
+      "verified": 1676,
+      "unverified": 0
+    },
+    "Tomato___Target_Spot": {
+      "verified": 1404,
+      "unverified": 0
+    },
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+      "verified": 2738,
+      "unverified": 2619
+    },
+    "Tomato___Tomato_mosaic_virus": {
+      "verified": 0,
+      "unverified": 373
+    },
+    "Tomato___healthy": {
+      "verified": 999,
+      "unverified": 586
+    }
+  },
+  "coverage_per_partition": {
+    "train": {
+      "verified": 30434,
+      "unverified": 8222
+    },
+    "validation": {
+      "verified": 3407,
+      "unverified": 915
+    },
+    "test": {
+      "verified": 8667,
+      "unverified": 2639
+    }
+  },
+  "lookup_status": {
+    "unique_class_match": 40483,
+    "other_class_only": 621,
+    "no_key": 13180
+  },
+  "lookup_examples": {
+    "other_class_only": [
+      {
+        "class": "Apple___Black_rot",
+        "key": "jr_frge.s 8727",
+        "entries": [
+          "Apple_Frogeye Spot:::56.0"
+        ]
+      },
+      {
+        "class": "Apple___Black_rot",
+        "key": "jr_frge.s 8593",
+        "entries": [
+          "Apple_Frogeye Spot:::35.0"
+        ]
+      },
+      {
+        "class": "Apple___Black_rot",
+        "key": "jr_frge.s 2734",
+        "entries": [
+          "Apple_Frogeye Spot:::1.0"
+        ]
+      },
+      {
+        "class": "Apple___Black_rot",
+        "key": "jr_frge.s 3079",
+        "entries": [
+          "Apple_Frogeye Spot:::30.0"
+        ]
+      },
+      {
+        "class": "Apple___Black_rot",
+        "key": "jr_frge.s 3024",
+        "entries": [
+          "Apple_Frogeye Spot:::25.0"
+        ]
+      },
+      {
+        "class": "Apple___Black_rot",
+        "key": "jr_frge.s 2948",
+        "entries": [
+          "Apple_Frogeye Spot:::18.0"
+        ]
+      },
+      {
+        "class": "Apple___Black_rot",
+        "key": "jr_frge.s 2828",
+        "entries": [
+          "Apple_Frogeye Spot:::8.0"
+        ]
+      },
+      {
+        "class": "Apple___Black_rot",
+        "key": "jr_frge.s 8584",
+        "entries": [
+          "Apple_Frogeye Spot:::34.0"
+        ]
+      }
+    ],
+    "no_key": [
+      {
+        "class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "key": "rs_glsp 9357",
+        "entries": []
+      },
+      {
+        "class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "key": "rs_glsp 4655",
+        "entries": []
+      },
+      {
+        "class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "key": "rs_glsp 4378",
+        "entries": []
+      },
+      {
+        "class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "key": "rs_glsp 4287",
+        "entries": []
+      },
+      {
+        "class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "key": "rs_glsp 9276",
+        "entries": []
+      },
+      {
+        "class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "key": "rs_glsp 4631",
+        "entries": []
+      },
+      {
+        "class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "key": "rs_glsp 4480",
+        "entries": []
+      },
+      {
+        "class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "key": "rs_glsp 7313",
+        "entries": []
+      }
+    ]
+  },
+  "official_test_paths": 10547,
+  "eligible_official_test": 10544,
+  "excluded_exact_duplicate_count": 21,
+  "group_crossing_checks": {
+    "groups_crossing_test_train": 0,
+    "groups_crossing_validation_train_fit": 0,
+    "groups_crossing_cv_folds": 0,
+    "groups_crossing_tuning_validation": 0,
+    "tuning_groups_outside_train_fit": 0,
+    "exact_duplicate_excluded_count": 21,
+    "exact_duplicate_clusters": 21,
+    "classes_in_test": 38,
+    "classes_in_train_pool": 38,
+    "classes_in_validation": 38,
+    "classes_in_train_fit": 38,
+    "classes_in_tuning_subset": 38,
+    "official_test_retained_fraction": 0.999715558926709
+  },
+  "near_duplicate_audit": {
+    "scope": "same-class eligible images, exhaustive dHash Hamming <= 2 candidates, cross-boundary full-resolution RGB MAE < 2",
+    "candidate_counts": {
+      "same_partition_and_fold": 84,
+      "cv_fold": 48,
+      "test/validation": 9,
+      "test/train": 50,
+      "train/validation": 25
+    },
+    "cross_boundary_mae_lt_2": {},
+    "low_mae_examples": [
+      {
+        "a": "Tomato___Late_blight/1f2dc4ae-5264-443a-a103-67fafb37bc70___GHLB_PS Leaf 26.1 Day 16.jpg",
+        "b": "Tomato___Late_blight/b68b50e0-52b1-4ba0-98df-8080ffaf3a70___GHLB_PS Leaf 26 Day 16.jpg",
+        "boundary": "cv_fold",
+        "mae": 5.9907,
+        "dhash_hamming": 1
+      }
+    ],
+    "limitations": "dHash threshold and pixel MAE cannot detect all same-leaf photographs; this is not proof of physical independence."
+  },
+  "qualification": "Derived filename groups are not verified physical leaves; unmatched photos may cross evaluation boundaries."
+}

@@ -1,0 +1,21 @@
+{
+  "filtered_csv_count": 31,
+  "filtered_csv_rows": 42520,
+  "filtered_map_keys": 40328,
+  "leaf_map_keys": 40328,
+  "mismatched_keys": 0,
+  "extra_leaf_map_keys": 0,
+  "root_leaf_map_sha256": "3b4b253683c6911744959a3870a92509b1faa1ee34e9f8585e21d0fe6337a25b",
+  "group_leaf_map_sha256": "3b4b253683c6911744959a3870a92509b1faa1ee34e9f8585e21d0fe6337a25b",
+  "root_map_matches_group_map": true,
+  "aliases_per_image": {
+    "Apple___Black_rot": {
+      "verified_alias_apple_frogeye_spot": 621
+    },
+    "Tomato___Target_Spot": {
+      "verified_alias_target_spot": 1404
+    }
+  },
+  "upstream_code_executed": false,
+  "notes": "Filtered CSVs parsed as data using the inspected author aggregation logic. Raw worksheets were inspected but are not additional verified group IDs."
+}
