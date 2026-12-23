@@ -42,6 +42,9 @@ from backend.services.examples import ExamplesService
 from backend.services.local_datasets import LocalDatasetService
 from backend.services.predictions import PredictionService
 from backend.services.results import ResultsService
+from src.neural_knowledge.service.config import NeuralServiceConfig
+from src.neural_knowledge.service.router import router as neural_knowledge_router
+from src.neural_knowledge.service.service import NeuralKnowledgeService
 
 logger = logging.getLogger("ecovision.backend")
 
@@ -198,6 +201,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     examples_service = ExamplesService(registry)
     prediction_service = PredictionService(registry, settings=resolved_settings)
     local_dataset_service = LocalDatasetService(resolved_settings, registry, prediction_service)
+    # Components load lazily on first use and only when explicitly enabled.
+    # Neural inference takes a slot from the same limit as classical inference.
+    neural_knowledge_service = NeuralKnowledgeService(
+        NeuralServiceConfig.from_settings(resolved_settings),
+        inference_slot=prediction_service.inference_slot,
+    )
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -231,6 +240,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.examples_service = examples_service
     app.state.prediction_service = prediction_service
     app.state.local_dataset_service = local_dataset_service
+    app.state.neural_knowledge_service = neural_knowledge_service
 
     # Pure ASGI request-body bounding middleware (runs before JSON/multipart parsing).
     app.add_middleware(
@@ -339,6 +349,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(classification.router, prefix=API_PREFIX)
     app.include_router(images.router, prefix=API_PREFIX)
     app.include_router(local_datasets.router, prefix=API_PREFIX)
+    app.include_router(neural_knowledge_router, prefix=API_PREFIX)
 
     return app
 
@@ -373,21 +384,23 @@ class RequestBodyLimitMiddleware:
     def __init__(self, app: ASGIApp, *, settings: Settings) -> None:
         self.app = app
         self.settings = settings
-        self.route_limits: dict[str, tuple[int, str, dict[str, Any]]] = {
-            f"{API_PREFIX}/predict/images": (
-                settings.max_image_upload_bytes + settings.multipart_overhead_bytes,
-                (
-                    f"Multipart request body exceeds the maximum allowed budget "
-                    f"({settings.max_image_upload_bytes + settings.multipart_overhead_bytes} bytes; "
-                    f"{settings.max_image_upload_bytes} bytes image limit + "
-                    f"{settings.multipart_overhead_bytes} bytes multipart overhead)."
-                ),
-                {
-                    "max_body_bytes": settings.max_image_upload_bytes + settings.multipart_overhead_bytes,
-                    "max_image_upload_bytes": settings.max_image_upload_bytes,
-                    "multipart_overhead_bytes": settings.multipart_overhead_bytes,
-                },
+        image_upload_limit = (
+            settings.max_image_upload_bytes + settings.multipart_overhead_bytes,
+            (
+                f"Multipart request body exceeds the maximum allowed budget "
+                f"({settings.max_image_upload_bytes + settings.multipart_overhead_bytes} bytes; "
+                f"{settings.max_image_upload_bytes} bytes image limit + "
+                f"{settings.multipart_overhead_bytes} bytes multipart overhead)."
             ),
+            {
+                "max_body_bytes": settings.max_image_upload_bytes + settings.multipart_overhead_bytes,
+                "max_image_upload_bytes": settings.max_image_upload_bytes,
+                "multipart_overhead_bytes": settings.multipart_overhead_bytes,
+            },
+        )
+        self.route_limits: dict[str, tuple[int, str, dict[str, Any]]] = {
+            f"{API_PREFIX}/predict/images": image_upload_limit,
+            f"{API_PREFIX}/neural-knowledge/predict": image_upload_limit,
             f"{API_PREFIX}/predict/regression": (
                 settings.max_json_body_bytes,
                 (

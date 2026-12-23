@@ -1,0 +1,522 @@
+{
+  "schema_version": "1.0",
+  "status": "CANDIDATE_SELECTED",
+  "partition": "validation",
+  "inputs": {
+    "model_sha256": "ab70419804a946a54b790f5f4f934285ab3a0f01ee17508cf3e23e0cfda40c77",
+    "index_sha256": "d318827f93317da2b4e98428592971fc3f753c7c063a81925a9c70801fabe0e6",
+    "split_manifest_sha256": "38aa9688ee8d6c06869c9da256d63132f4f9fe6e1c71c876417d8c69e9505df7",
+    "class_map_sha256": "71dedf3af61f1c348b6f72a6ee6e4169523f4325c0c4c823ae56e2131cfca66e",
+    "dataset_manifest_sha256": "49a567532540161480caab9fab59bab2a9fe6b28b851a979e691c5a40d59acea",
+    "validation_outputs_sha256": "a11d03ff342d093862f5283f85a5f45f6bfefb65f15af049ff8eec51cc55707e",
+    "validation_cases_sha256": "6c9cf915f78d28ef7cb45c87405149faf81da138343c948feaa9241fe88c4ead"
+  },
+  "score_type": "temperature_scaled_softmax",
+  "temperature": 0.5408735256274,
+  "index": {
+    "cases": 38513,
+    "leaf_groups": 13039,
+    "classes_without_cases": []
+  },
+  "criteria": {
+    "min_accuracy": 0.9,
+    "min_coverage": 0.5,
+    "accuracy_test": "lower bound of the group-aware 95% uncertainty interval (leaf groups as clusters)",
+    "objective": "greatest coverage, then higher accuracy, then the stricter rule"
+  },
+  "grid": {
+    "k": 5,
+    "min_agreement": [
+      3,
+      4,
+      5
+    ],
+    "min_score": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      0.96,
+      0.97,
+      0.98,
+      0.99
+    ],
+    "min_similarity": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      0.96,
+      0.97,
+      0.98,
+      0.99
+    ],
+    "sweep_sha256": "6feb022423a2eeabf22ae6d6a47c3f4d3606766626a6fa136593255e0b1f55c7"
+  },
+  "classifier_only": {
+    "images": 4239,
+    "leaf_groups": 1449,
+    "errors": 7,
+    "coverage": 1.0,
+    "accuracy": 0.998348667138476,
+    "accuracy_low95": 0.995823756928982,
+    "accuracy_high95": 0.9993480440645663,
+    "uncertainty_method": "cluster_robust_logit_wald",
+    "accuracy_screening_low95": 0.9945621026956288,
+    "accuracy_screening_high95": 0.9994998636662111
+  },
+  "selected": {
+    "min_agreement": 3,
+    "min_score": 0.65,
+    "min_similarity": 0.65,
+    "images": 4237,
+    "leaf_groups": 1449,
+    "errors": 6,
+    "coverage": 0.9995281906109932,
+    "accuracy": 0.998583903705452,
+    "accuracy_low95": 0.9964337746123668,
+    "accuracy_high95": 0.9994384193404603,
+    "uncertainty_method": "cluster_robust_logit_wald",
+    "accuracy_screening_low95": 0.9949253137606124,
+    "accuracy_screening_high95": 0.9996058817569332
+  },
+  "limitations": [
+    "Validation images also guided model selection and any temperature fit, so these figures are likely to be somewhat optimistic.",
+    "Images come from the PlantVillage dataset. These figures do not describe field photos.",
+    "The accuracy bounds are group-aware uncertainty bounds, not formal confidence intervals for field performance: leaf groups are treated as the sampling clusters (cluster-robust linearization, with a Wilson screening bound at the group count at the 0/1 boundary). Some groups are inferred from file names, so a few may still split one physical leaf.",
+    "Per-class coverage is thin: validation contains few leaf groups per class, so classes flagged few_leaf_groups in per_class have very uncertain supported accuracy even when overall coverage is high.",
+    "The best of many grid points is reported, which also favours optimistic figures."
+  ],
+  "classifier_only_at_same_coverage": {
+    "images": 4237,
+    "leaf_groups": 1449,
+    "errors": 7,
+    "coverage": 0.9995281906109932,
+    "accuracy": 0.9983478876563606,
+    "accuracy_low95": 0.995821787137377,
+    "accuracy_high95": 0.9993477365541015,
+    "uncertainty_method": "cluster_robust_logit_wald",
+    "accuracy_screening_low95": 0.9945609103867288,
+    "accuracy_screening_high95": 0.9994995011329385
+  },
+  "images_failing_rule": {
+    "R7_ENOUGH_GROUPS": 0,
+    "R8_SCORE": 1,
+    "R9_AGREEMENT": 2,
+    "R10_SIMILARITY": 2
+  },
+  "per_class": [
+    {
+      "class_id": 0,
+      "class_name": "Apple___Apple_scab",
+      "images": 41,
+      "leaf_groups": 7,
+      "few_leaf_groups": true,
+      "images_supported": 41,
+      "supported_as_this_class": 41,
+      "supported_as_this_class_and_right": 41
+    },
+    {
+      "class_id": 1,
+      "class_name": "Apple___Black_rot",
+      "images": 65,
+      "leaf_groups": 8,
+      "few_leaf_groups": true,
+      "images_supported": 65,
+      "supported_as_this_class": 65,
+      "supported_as_this_class_and_right": 65
+    },
+    {
+      "class_id": 2,
+      "class_name": "Apple___Cedar_apple_rust",
+      "images": 24,
+      "leaf_groups": 6,
+      "few_leaf_groups": true,
+      "images_supported": 24,
+      "supported_as_this_class": 24,
+      "supported_as_this_class_and_right": 24
+    },
+    {
+      "class_id": 3,
+      "class_name": "Apple___healthy",
+      "images": 140,
+      "leaf_groups": 21,
+      "few_leaf_groups": true,
+      "images_supported": 140,
+      "supported_as_this_class": 140,
+      "supported_as_this_class_and_right": 140
+    },
+    {
+      "class_id": 4,
+      "class_name": "Blueberry___healthy",
+      "images": 131,
+      "leaf_groups": 15,
+      "few_leaf_groups": true,
+      "images_supported": 131,
+      "supported_as_this_class": 131,
+      "supported_as_this_class_and_right": 131
+    },
+    {
+      "class_id": 5,
+      "class_name": "Cherry_(including_sour)___Powdery_mildew",
+      "images": 46,
+      "leaf_groups": 3,
+      "few_leaf_groups": true,
+      "images_supported": 46,
+      "supported_as_this_class": 46,
+      "supported_as_this_class_and_right": 46
+    },
+    {
+      "class_id": 6,
+      "class_name": "Cherry_(including_sour)___healthy",
+      "images": 75,
+      "leaf_groups": 9,
+      "few_leaf_groups": true,
+      "images_supported": 75,
+      "supported_as_this_class": 75,
+      "supported_as_this_class_and_right": 75
+    },
+    {
+      "class_id": 7,
+      "class_name": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "images": 34,
+      "leaf_groups": 32,
+      "few_leaf_groups": false,
+      "images_supported": 34,
+      "supported_as_this_class": 37,
+      "supported_as_this_class_and_right": 34
+    },
+    {
+      "class_id": 8,
+      "class_name": "Corn_(maize)___Common_rust_",
+      "images": 102,
+      "leaf_groups": 102,
+      "few_leaf_groups": false,
+      "images_supported": 102,
+      "supported_as_this_class": 102,
+      "supported_as_this_class_and_right": 102
+    },
+    {
+      "class_id": 9,
+      "class_name": "Corn_(maize)___Northern_Leaf_Blight",
+      "images": 76,
+      "leaf_groups": 68,
+      "few_leaf_groups": false,
+      "images_supported": 76,
+      "supported_as_this_class": 73,
+      "supported_as_this_class_and_right": 73
+    },
+    {
+      "class_id": 10,
+      "class_name": "Corn_(maize)___healthy",
+      "images": 65,
+      "leaf_groups": 37,
+      "few_leaf_groups": false,
+      "images_supported": 65,
+      "supported_as_this_class": 65,
+      "supported_as_this_class_and_right": 65
+    },
+    {
+      "class_id": 11,
+      "class_name": "Grape___Black_rot",
+      "images": 96,
+      "leaf_groups": 24,
+      "few_leaf_groups": true,
+      "images_supported": 96,
+      "supported_as_this_class": 96,
+      "supported_as_this_class_and_right": 96
+    },
+    {
+      "class_id": 12,
+      "class_name": "Grape___Esca_(Black_Measles)",
+      "images": 120,
+      "leaf_groups": 30,
+      "few_leaf_groups": false,
+      "images_supported": 120,
+      "supported_as_this_class": 120,
+      "supported_as_this_class_and_right": 120
+    },
+    {
+      "class_id": 13,
+      "class_name": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "images": 92,
+      "leaf_groups": 23,
+      "few_leaf_groups": true,
+      "images_supported": 92,
+      "supported_as_this_class": 92,
+      "supported_as_this_class_and_right": 92
+    },
+    {
+      "class_id": 14,
+      "class_name": "Grape___healthy",
+      "images": 31,
+      "leaf_groups": 31,
+      "few_leaf_groups": false,
+      "images_supported": 31,
+      "supported_as_this_class": 31,
+      "supported_as_this_class_and_right": 31
+    },
+    {
+      "class_id": 15,
+      "class_name": "Orange___Haunglongbing_(Citrus_greening)",
+      "images": 405,
+      "leaf_groups": 75,
+      "few_leaf_groups": false,
+      "images_supported": 405,
+      "supported_as_this_class": 405,
+      "supported_as_this_class_and_right": 405
+    },
+    {
+      "class_id": 16,
+      "class_name": "Peach___Bacterial_spot",
+      "images": 169,
+      "leaf_groups": 24,
+      "few_leaf_groups": true,
+      "images_supported": 169,
+      "supported_as_this_class": 169,
+      "supported_as_this_class_and_right": 169
+    },
+    {
+      "class_id": 17,
+      "class_name": "Peach___healthy",
+      "images": 27,
+      "leaf_groups": 4,
+      "few_leaf_groups": true,
+      "images_supported": 27,
+      "supported_as_this_class": 27,
+      "supported_as_this_class_and_right": 27
+    },
+    {
+      "class_id": 18,
+      "class_name": "Pepper,_bell___Bacterial_spot",
+      "images": 100,
+      "leaf_groups": 18,
+      "few_leaf_groups": true,
+      "images_supported": 100,
+      "supported_as_this_class": 100,
+      "supported_as_this_class_and_right": 100
+    },
+    {
+      "class_id": 19,
+      "class_name": "Pepper,_bell___healthy",
+      "images": 124,
+      "leaf_groups": 13,
+      "few_leaf_groups": true,
+      "images_supported": 124,
+      "supported_as_this_class": 124,
+      "supported_as_this_class_and_right": 124
+    },
+    {
+      "class_id": 20,
+      "class_name": "Potato___Early_blight",
+      "images": 80,
+      "leaf_groups": 20,
+      "few_leaf_groups": true,
+      "images_supported": 80,
+      "supported_as_this_class": 80,
+      "supported_as_this_class_and_right": 80
+    },
+    {
+      "class_id": 21,
+      "class_name": "Potato___Late_blight",
+      "images": 80,
+      "leaf_groups": 20,
+      "few_leaf_groups": true,
+      "images_supported": 79,
+      "supported_as_this_class": 78,
+      "supported_as_this_class_and_right": 78
+    },
+    {
+      "class_id": 22,
+      "class_name": "Potato___healthy",
+      "images": 12,
+      "leaf_groups": 3,
+      "few_leaf_groups": true,
+      "images_supported": 12,
+      "supported_as_this_class": 12,
+      "supported_as_this_class_and_right": 12
+    },
+    {
+      "class_id": 23,
+      "class_name": "Raspberry___healthy",
+      "images": 8,
+      "leaf_groups": 1,
+      "few_leaf_groups": true,
+      "images_supported": 8,
+      "supported_as_this_class": 8,
+      "supported_as_this_class_and_right": 8
+    },
+    {
+      "class_id": 24,
+      "class_name": "Soybean___healthy",
+      "images": 439,
+      "leaf_groups": 43,
+      "few_leaf_groups": false,
+      "images_supported": 439,
+      "supported_as_this_class": 439,
+      "supported_as_this_class_and_right": 439
+    },
+    {
+      "class_id": 25,
+      "class_name": "Squash___Powdery_mildew",
+      "images": 150,
+      "leaf_groups": 149,
+      "few_leaf_groups": false,
+      "images_supported": 150,
+      "supported_as_this_class": 150,
+      "supported_as_this_class_and_right": 150
+    },
+    {
+      "class_id": 26,
+      "class_name": "Strawberry___Leaf_scorch",
+      "images": 97,
+      "leaf_groups": 33,
+      "few_leaf_groups": false,
+      "images_supported": 97,
+      "supported_as_this_class": 97,
+      "supported_as_this_class_and_right": 97
+    },
+    {
+      "class_id": 27,
+      "class_name": "Strawberry___healthy",
+      "images": 40,
+      "leaf_groups": 10,
+      "few_leaf_groups": true,
+      "images_supported": 40,
+      "supported_as_this_class": 40,
+      "supported_as_this_class_and_right": 40
+    },
+    {
+      "class_id": 28,
+      "class_name": "Tomato___Bacterial_spot",
+      "images": 164,
+      "leaf_groups": 41,
+      "few_leaf_groups": false,
+      "images_supported": 164,
+      "supported_as_this_class": 164,
+      "supported_as_this_class_and_right": 164
+    },
+    {
+      "class_id": 29,
+      "class_name": "Tomato___Early_blight",
+      "images": 72,
+      "leaf_groups": 18,
+      "few_leaf_groups": true,
+      "images_supported": 72,
+      "supported_as_this_class": 72,
+      "supported_as_this_class_and_right": 72
+    },
+    {
+      "class_id": 30,
+      "class_name": "Tomato___Late_blight",
+      "images": 132,
+      "leaf_groups": 69,
+      "few_leaf_groups": false,
+      "images_supported": 131,
+      "supported_as_this_class": 132,
+      "supported_as_this_class_and_right": 131
+    },
+    {
+      "class_id": 31,
+      "class_name": "Tomato___Leaf_Mold",
+      "images": 92,
+      "leaf_groups": 23,
+      "few_leaf_groups": true,
+      "images_supported": 92,
+      "supported_as_this_class": 92,
+      "supported_as_this_class_and_right": 92
+    },
+    {
+      "class_id": 32,
+      "class_name": "Tomato___Septoria_leaf_spot",
+      "images": 154,
+      "leaf_groups": 88,
+      "few_leaf_groups": false,
+      "images_supported": 154,
+      "supported_as_this_class": 154,
+      "supported_as_this_class_and_right": 154
+    },
+    {
+      "class_id": 33,
+      "class_name": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "images": 124,
+      "leaf_groups": 31,
+      "few_leaf_groups": false,
+      "images_supported": 124,
+      "supported_as_this_class": 126,
+      "supported_as_this_class_and_right": 124
+    },
+    {
+      "class_id": 34,
+      "class_name": "Tomato___Target_Spot",
+      "images": 56,
+      "leaf_groups": 14,
+      "few_leaf_groups": true,
+      "images_supported": 56,
+      "supported_as_this_class": 56,
+      "supported_as_this_class_and_right": 56
+    },
+    {
+      "class_id": 35,
+      "class_name": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "images": 434,
+      "leaf_groups": 260,
+      "few_leaf_groups": false,
+      "images_supported": 434,
+      "supported_as_this_class": 432,
+      "supported_as_this_class_and_right": 432
+    },
+    {
+      "class_id": 36,
+      "class_name": "Tomato___Tomato_mosaic_virus",
+      "images": 31,
+      "leaf_groups": 31,
+      "few_leaf_groups": false,
+      "images_supported": 31,
+      "supported_as_this_class": 31,
+      "supported_as_this_class_and_right": 31
+    },
+    {
+      "class_id": 37,
+      "class_name": "Tomato___healthy",
+      "images": 111,
+      "leaf_groups": 45,
+      "few_leaf_groups": false,
+      "images_supported": 111,
+      "supported_as_this_class": 111,
+      "supported_as_this_class_and_right": 111
+    }
+  ]
+}

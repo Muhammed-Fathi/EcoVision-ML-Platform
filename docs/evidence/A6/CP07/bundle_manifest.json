@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0",
+  "source_revision": "2b573710d341a24b160e1a4388e89b99da34b3be",
+  "working_tree_dirty": false,
+  "files": [
+    {
+      "path": "constraints.txt",
+      "sha256": "8717e74a2220ee8ae4be15400bcc66df8c74f53989ba2642afb1398ed9f29066",
+      "size_bytes": 722
+    },
+    {
+      "path": "data/plant_disease/manifest.json",
+      "sha256": "49a567532540161480caab9fab59bab2a9fe6b28b851a979e691c5a40d59acea",
+      "size_bytes": 8818399
+    },
+    {
+      "path": "models/images/metadata.json",
+      "sha256": "c8934aa31947ea58dc1f575b191768d39c1f619cb057633d918ac2bf3e64d9f0",
+      "size_bytes": 23512
+    },
+    {
+      "path": "requirements-neural.txt",
+      "sha256": "62f3c7fa0e98ba14d3e1fcfcd4f387815d80ac2d9ee886d0cb2f5b8961b32358",
+      "size_bytes": 859
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "eb3986f4776c1cddb71be1fbf20210b3a45f62071cda16a44608605039d1d4b6",
+      "size_bytes": 669
+    },
+    {
+      "path": "results/images/split_manifest.csv",
+      "sha256": "38aa9688ee8d6c06869c9da256d63132f4f9fe6e1c71c876417d8c69e9505df7",
+      "size_bytes": 10882010
+    },
+    {
+      "path": "scripts/download_plant_disease.py",
+      "sha256": "94cd94bf3ddbbceec901bbc32507fb0546131dccd7a423bc8600b93766a7f267",
+      "size_bytes": 42862
+    },
+    {
+      "path": "scripts/neural_knowledge/select_policy.py",
+      "sha256": "88390626fbb9bc540a6a06e0142e33c21941f6af0ecfb27684e3329802760019",
+      "size_bytes": 22169
+    },
+    {
+      "path": "scripts/neural_training/README.md",
+      "sha256": "a9a1e52414075d845c2f7d01e804f053f0e19ddd8a6cb03bb524f70c5094a5e0",
+      "size_bytes": 3618
+    },
+    {
+      "path": "scripts/neural_training/_common.py",
+      "sha256": "17a5c225762ae8cfaa4f92f5afb4694769475f889a88d71ab5da7c36ab6d5054",
+      "size_bytes": 2279
+    },
+    {
+      "path": "scripts/neural_training/benchmark.py",
+      "sha256": "9c36d1bbe42282801d23415f8ae43919960d67195d4e740b69e306a4aabe1b36",
+      "size_bytes": 4052
+    },
+    {
+      "path": "scripts/neural_training/export_case_index.py",
+      "sha256": "05d130f50044212cab774b83689cbbefb5b03afcdedfef88ae43d88dd56df10d",
+      "size_bytes": 2693
+    },
+    {
+      "path": "scripts/neural_training/fetch_pretrained_weights.py",
+      "sha256": "b82e83cfa5fc8a0d49a01423ef792e6ff85ac9e2766826d5e850a9ad2da4d87c",
+      "size_bytes": 2056
+    },
+    {
+      "path": "scripts/neural_training/make_kaggle_source_bundle.py",
+      "sha256": "0eab921081c0a10e8bbe8014efbd03cfdfd3833d05e4e9f6a64cf5aa1d8f6d3b",
+      "size_bytes": 6640
+    },
+    {
+      "path": "scripts/neural_training/run_full_pipeline.py",
+      "sha256": "7cec37831dd805e4aaa1b45b76ace3b6427058477d2759b73bc5c5d1ef40566e",
+      "size_bytes": 3627
+    },
+    {
+      "path": "scripts/neural_training/select_model.py",
+      "sha256": "64529124384c56d4bf8b4acfe31991ed3110c88ecb783969a1e0c97f854b56ba",
+      "size_bytes": 2510
+    },
+    {
+      "path": "scripts/neural_training/train.py",
+      "sha256": "f3583715d8e4c5b1d37f17de0fbe9d4f42069b7acf985cac8e47a90afe98e715",
+      "size_bytes": 5548
+    },
+    {
+      "path": "scripts/neural_training/tune.py",
+      "sha256": "8f9cdbd8a665d8af544350e1a0db8fafe85d598ca2442016f028c952ceadf82f",
+      "size_bytes": 5711
+    },
+    {
+      "path": "scripts/neural_training/verify_data.py",
+      "sha256": "43639379a2eff247ce664aaec7924fba20a946cd1019264a182dad283edd28d6",
+      "size_bytes": 2628
+    },
+    {
+      "path": "src/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "src/neural_knowledge/knowledge/__init__.py",
+      "sha256": "fba2b67532a660b31d1c2b6a3b088d13a7206b3bff84695d0c3dd7da42203264",
+      "size_bytes": 322
+    },
+    {
+      "path": "src/neural_knowledge/knowledge/_common.py",
+      "sha256": "f8237489a9968da6eb9cd5716b98f68cc1e0fe32ea916cb010f446e233c09ac6",
+      "size_bytes": 1906
+    },
+    {
+      "path": "src/neural_knowledge/knowledge/facts.py",
+      "sha256": "fc63efa63d8c264b3e03adbd5d9a6e91d686c7aa768cf37bfd9db4b7fdb8bc68",
+      "size_bytes": 5278
+    },
+    {
+      "path": "src/neural_knowledge/knowledge/reasoning.py",
+      "sha256": "162de6d07fde316f0159cfdcf8b9025739748c735e5bf168c2dc328ca7f52a09",
+      "size_bytes": 16084
+    },
+    {
+      "path": "src/neural_knowledge/knowledge/retrieval.py",
+      "sha256": "f9aea32d93f08485d45ee75af8366bafa6870e0ee1a41fb4fc44089c296eada7",
+      "size_bytes": 18244
+    },
+    {
+      "path": "src/neural_knowledge/model/__init__.py",
+      "sha256": "10a9a46458644e8dc81ba853dfccbb0676d1dd8e82df1d5ef40a291b8f29aacc",
+      "size_bytes": 201
+    },
+    {
+      "path": "src/neural_knowledge/model/architectures.py",
+      "sha256": "eb30bca617cd667cd38d5c59bc35da9cdb8378aee629aefbcb12d3d366610db7",
+      "size_bytes": 8860
+    },
+    {
+      "path": "src/neural_knowledge/model/artifacts.py",
+      "sha256": "b1deb100911f4b9630b239e11873096c048e315eaddc0774fed428ec285b09d5",
+      "size_bytes": 10763
+    },
+    {
+      "path": "src/neural_knowledge/model/cases.py",
+      "sha256": "b3d3b22db6115096be084ec6ec84cf196e89211b2086141bd0a373a4f039c6cf",
+      "size_bytes": 10018
+    },
+    {
+      "path": "src/neural_knowledge/model/data.py",
+      "sha256": "a3c9e44f838f28ecc30bc2a8745aff24d4344331453954593c7e36b0d3b11162",
+      "size_bytes": 15671
+    },
+    {
+      "path": "src/neural_knowledge/model/metrics.py",
+      "sha256": "7c2eb40ca3f30e8f21517b0c2e7796545f53c9a5d52dc0817798a5c31aef1ae3",
+      "size_bytes": 4659
+    },
+    {
+      "path": "src/neural_knowledge/model/plots.py",
+      "sha256": "a6d77abbc371af2aa90d35f41089468f17fd2e26b97de61b97aad3e8b3f20ebf",
+      "size_bytes": 2490
+    },
+    {
+      "path": "src/neural_knowledge/model/preprocessing.py",
+      "sha256": "a1727f3ed60413a6a10cbb3ca1cb53a23217e725cdb98d96d02d4b2b55b1e012",
+      "size_bytes": 4323
+    },
+    {
+      "path": "src/neural_knowledge/model/runtime.py",
+      "sha256": "eb2765244a65045de1acaa18c41b288a3c3069092744e4629c26e1fe0f309ee6",
+      "size_bytes": 6279
+    },
+    {
+      "path": "src/neural_knowledge/model/selection.py",
+      "sha256": "b0823f266289530236db0809505963d93a51328630e487d1e01ff42f24d2557c",
+      "size_bytes": 9272
+    },
+    {
+      "path": "src/neural_knowledge/model/spec.py",
+      "sha256": "9e5defdb1f0b7637fe6f9434bc960ce7dce0ec0fd7675ef51403d5749fc7966c",
+      "size_bytes": 3981
+    },
+    {
+      "path": "src/neural_knowledge/model/torch_data.py",
+      "sha256": "9b89512ca868d9d81f71197a8d72a946819f377542e09aeb8c8b0e34a751b9a9",
+      "size_bytes": 3932
+    },
+    {
+      "path": "src/neural_knowledge/model/training.py",
+      "sha256": "8bca11215526b63ceaff36fe51ee4fe69820a305c4e7260c398710538941bd95",
+      "size_bytes": 25504
+    },
+    {
+      "path": "src/neural_knowledge/model/weights.py",
+      "sha256": "2a4280e072f3925a236e2fd60c9bfefdae507da6e92c80dba7a63dbcde1e3ec6",
+      "size_bytes": 4209
+    }
+  ],
+  "file_count": 39,
+  "total_bytes": 19984560
+}

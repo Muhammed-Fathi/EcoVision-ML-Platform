@@ -1,0 +1,82 @@
+{
+  "ranking_rule": "validation macro-F1, then validation balanced accuracy, then lower median CPU latency",
+  "ranking": [
+    {
+      "rank": 1,
+      "architecture": "efficientnet_b0",
+      "run_kind": "full",
+      "run_name": "efficientnet_b0-full",
+      "train_images": 38513,
+      "validation_images": 4239,
+      "epochs_run": 15,
+      "best_epoch": 13,
+      "pretrained": true,
+      "val_macro_f1": 0.997556,
+      "val_balanced_accuracy": 0.998182,
+      "val_accuracy": 0.998349,
+      "parameters": 4176381,
+      "conv_linear_macs": 384703456,
+      "train_seconds": 2990.4,
+      "median_latency_ms": 44.05,
+      "p90_latency_ms": 46.86
+    },
+    {
+      "rank": 2,
+      "architecture": "custom_cnn",
+      "run_kind": "full",
+      "run_name": "custom_cnn-full",
+      "train_images": 38513,
+      "validation_images": 4239,
+      "epochs_run": 30,
+      "best_epoch": 30,
+      "pretrained": false,
+      "val_macro_f1": 0.995463,
+      "val_balanced_accuracy": 0.996186,
+      "val_accuracy": 0.995754,
+      "parameters": 1590593,
+      "conv_linear_macs": 349463296,
+      "train_seconds": 5686.1,
+      "median_latency_ms": 18.02,
+      "p90_latency_ms": 18.66
+    },
+    {
+      "rank": 3,
+      "architecture": "mobilenet_v3_small",
+      "run_kind": "full",
+      "run_name": "mobilenet_v3_small-full",
+      "train_images": 38513,
+      "validation_images": 4239,
+      "epochs_run": 15,
+      "best_epoch": 13,
+      "pretrained": true,
+      "val_macro_f1": 0.994891,
+      "val_balanced_accuracy": 0.99475,
+      "val_accuracy": 0.996226,
+      "parameters": 1653921,
+      "conv_linear_macs": 55622336,
+      "train_seconds": 2907.3,
+      "median_latency_ms": 10.26,
+      "p90_latency_ms": 10.73
+    }
+  ],
+  "selected_run": "efficientnet_b0-full",
+  "selected_architecture": "efficientnet_b0",
+  "qualified": true,
+  "latency_conditions": {
+    "device": "cpu",
+    "threads": 1,
+    "batch_size": 1,
+    "iterations": 30
+  },
+  "calibration": {
+    "method": "temperature_scaling",
+    "fitted_on": "validation",
+    "temperature": 0.5408735256274,
+    "nll_uncalibrated": 0.08077317940740146,
+    "nll_calibrated": 0.008599517689224939,
+    "ece_uncalibrated": 0.07206530027985075,
+    "ece_calibrated": 0.0012156867493271686,
+    "adopted": true
+  },
+  "model_sha256": "ab70419804a946a54b790f5f4f934285ab3a0f01ee17508cf3e23e0cfda40c77"
+}

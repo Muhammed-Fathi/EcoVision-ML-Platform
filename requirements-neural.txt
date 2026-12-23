@@ -1,0 +1,16 @@
+# A6 CP01 - optional neural dependencies (Python 3.11.x).
+# The base application does NOT need these. Install them only to train, or to
+# serve the experimental neural-knowledge feature (torch is imported lazily).
+#
+#   pip install -r requirements-neural.txt -c constraints.txt
+#
+# Linux CPU-only: PyPI's Linux torch wheel pulls ~3 GB of CUDA libraries. To
+# avoid them, install the CPU wheels first, then this file (availability of these
+# versions on that index was not verified from the CP01 sandbox):
+#   pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cpu
+# NVIDIA GPU on Windows: PyPI's Windows wheels are CPU-only. First install
+# torch/torchvision from the CUDA index shown for your driver at
+# https://pytorch.org/get-started/locally/ , then this file.
+-r requirements.txt
+torch==2.14.1
+torchvision==0.29.1

@@ -99,6 +99,17 @@ class PredictionService:
         self.settings = settings
         self._semaphore = threading.BoundedSemaphore(settings.max_concurrent_inferences)
 
+    @property
+    def inference_slot(self) -> threading.BoundedSemaphore:
+        """Public shared inference-concurrency slot (CP05A conflict G).
+
+        Other in-process services (for example the experimental neural
+        knowledge service) acquire this slot instead of reaching for the
+        private ``_semaphore``. Acquiring/releasing it counts against the same
+        ``max_concurrent_inferences`` limit as classical inference.
+        """
+        return self._semaphore
+
     def _run_guarded(self, fn: Callable[[], dict[str, Any]]) -> tuple[dict[str, Any], float]:
         acquired = self._semaphore.acquire(timeout=self.settings.inference_timeout_seconds)
         if not acquired:

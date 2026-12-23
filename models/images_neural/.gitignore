@@ -1,0 +1,5 @@
+# Model artifacts stay local until central review approves publication
+# (A6 contract: "Unapproved artifacts stay local/staged").
+*
+!.gitignore
+!README.md

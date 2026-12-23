@@ -1,0 +1,45 @@
+class_ids,url,accessed_date,text_on_page
+0,https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/apple-scab,2026-12-22,"Leaf spots are round, olive-green, and up to 1/2 inch across."
+1,https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/black-rot-of-apple,2026-12-22,circular spots with purplish or reddish edges and light tan interiors
+2,https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/cedar-apple-rust,2026-12-22,"Leaf spots are first yellow then turn bright orange-red, often with a bright red border."
+2,https://cfaes.osu.edu/fact-sheet/cedar-apple-rust,2026-12-22,a common plant disease caused by the fungal pathogen Gymnosporangium juniperi-virginianae
+3 4 6 10 14 17 19 22 23 24 27 37,https://arxiv.org/abs/1511.08060,2026-12-22,12 crop species also have images of healthy leaves that are not visibly affected by a disease.
+3,https://plants.ces.ncsu.edu/plants/malus-domestica/,2026-12-22,Very variable leaf shape and size.
+4,https://landscapeplants.oregonstate.edu/plants/vaccinium-corymbosum,2026-12-22,"Leaves simple, alternate, 2.5-10 cm long, pubescence on midrib and veins, margin entire or serrated"
+5,https://treefruit.wsu.edu/disease-management/cherry-powdery-mildew/,2026-12-22,"light roughly-circular, powdery looking patches on young, susceptible leaves"
+6,https://landscapeplants.oregonstate.edu/plants/prunus-avium,2026-12-22,"oblong-ovate, 6-15 cm long, margin unequally serrate, the upper surface is dark green and rugose (wrinkled)"
+7,https://extension.umn.edu/agriculture/crop-production/corn/gray-leaf-spot-on-corn,2026-12-22,"rectangular lesions, about 1/8 inch wide by up to 2 inches to 3 inches long and gray to brown in appearance"
+8,https://extension.umn.edu/agriculture/crop-production/corn/common-rust-on-corn,2026-12-22,"rust-colored to dark brown, elongated pustules on both leaf surfaces"
+9,https://extension.umn.edu/agriculture/crop-production/corn/northern-corn-leaf-blight,2026-12-22,canoe-shaped lesions 1 inch to 6 inches long
+10,https://plants.ces.ncsu.edu/plants/zea-mays/,2026-12-22,Leaf Shape: Lanceolate Linear; Leaf Margin: Entire Undulate; Leaf Length: > 6 inches (fields of the page's leaf table)
+11,https://ohioline.osu.edu/factsheet/plpath-fru-24,2026-12-22,Enlarged spots (lesions) have a dark brownish-red border with tan to dark brown centers
+12,https://ipm.ucanr.edu/agriculture/grape/esca-black-measles/,2026-12-22,"which start out as dark red in red cultivars and yellow in white cultivars, dry and become necrotic"
+12 13,https://cafs.famu.edu/departments-and-centers/research/center-for-viticulture-and-small-fruit-research/pdf/Post-Harvest-Vineyard-Management-fact-sheet.pdf,2026-12-22,"Leaf blight (formerly known as Isariopsis leaf spot), is caused by the fungus Pseudocercospora vitis."
+13,https://ccmedia.fdacs.gov/content/download/11097/file/pp90.pdf,2026-12-22,"dark brown, angular leaf spots with a slight yellow halo, which later become dry, brittle and black"
+14,https://plants.ces.ncsu.edu/plants/vitis-vinifera/,2026-12-22,"Large palmately lobed leaves, 3-5 in long with defined teeth."
+15,https://ipm.ucanr.edu/agriculture/citrus/huanglongbing/,2026-12-22,non-symmetrical mottled leaves (shades of yellow and green on either side of the mid-rib)
+16,https://planthealthportal.defra.gov.uk/assets/factsheets/X.-abricola-pv-pruni-Factsheet-Accesibility-version.pdf,2026-12-22,"These develop into brown to black spots, often with a pale green to yellow halo, evident on both leaf surfaces."
+17,https://plants.ces.ncsu.edu/plants/prunus-persica/,2026-12-22,The leaves tend to curl inward along the central vein
+18,https://extension.wvu.edu/lawn-gardening-pests/plant-disease/fruit-vegetable-diseases/bacterial-leaf-spot-of-pepper,2026-12-22,can quickly change from green to dark brown and enlarge into spots that are up to 1/4 inch in diameter with slightly raised margins
+18 28,https://content.ces.ncsu.edu/bacterial-spot-of-pepper-and-tomato,2026-12-22,spots are dark brown to black and circular on leaves and stems. Spots rarely develop to more than 3 mm in diameter.
+19,https://plants.ces.ncsu.edu/plants/capsicum-annuum/,2026-12-22,"Ovate leaves (to 3"" long) that are deep green."
+20,https://vegpath.plantpath.wisc.edu/diseases/potato-early-blight/,2026-12-22,"circular dark-brown spots on leaves and stems that can later develop concentric, target-like rings"
+20 29,https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato,2026-12-22,Larger spots have target-like concentric rings. The tissue around spots often turns yellow.
+21,https://vegpath.plantpath.wisc.edu/diseases/potato-late-blight/,2026-12-22,"Leaf symptoms include circular, necrotic or brown lesions surrounded by collapsed pale or chlorotic (pale green to yellow) tissue"
+21 30,https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight,2026-12-22,"Leaves have large, dark brown blotches with a green-gray edge; not confined by major leaf veins."
+22,https://plants.ces.ncsu.edu/plants/solanum-tuberosum/,2026-12-22,"Leaves dark green, pinnately compound, with six to eight leaflets, sparsely to densely hairy."
+23,https://plants.ces.ncsu.edu/plants/rubus-idaeus/,2026-12-22,"usually pinnately divided into 3-5 leaflets, infrequently undivided, with pleated wrinkles. Undersides are lighter and fuzzy."
+24,https://plants.ces.ncsu.edu/plants/glycine-max/,2026-12-22,Leaf Color: Green; Leaf Type: Compound; Leaf Arrangement: Alternate; Hairs Present: Yes (fields of the page's leaf table)
+25,https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/powdery-mildew-of-cucurbits,2026-12-22,"White powdery spots can form on both upper and lower leaf surfaces, and quickly expand into large blotches."
+26,https://ohioline.osu.edu/factsheet/plpath-fru-35,2026-12-22,"numerous small, irregular, purplish spots or ""blotches"" that develop on the upper surface of leaves"
+27,https://plants.ces.ncsu.edu/plants/fragaria-x-ananassa/,2026-12-22,"The leaves are trifoliate, dark green with paler and hairy undersides."
+29 30,https://content.ces.ncsu.edu/early-blight-of-tomato,2026-12-22,Several fungal diseases occur on the foliage of tomato and can make identification difficult.
+31,https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold,2026-12-22,Olive-green to brown velvety mold forms on the lower leaf surface below leaf spots.
+32,https://content.ces.ncsu.edu/septoria-leaf-spot-of-tomato,2026-12-22,"It can be difficult to distinguish among numerous fungal, foliar leaf spots on tomato."
+33,https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/spider-mites,2026-12-22,"This injury produces tiny white or yellow spots, giving leaves and needles a stippled or mottled appearance."
+33,https://www.canr.msu.edu/news/diagnosing-mite-problems-in-tomatoes,2026-12-22,Fine white or yellow stippling that progresses to bronzing
+34,https://ask.ifas.ufl.edu/publication/PP351,2026-12-22,the centers become light brown to gray with dark outer concentric rings
+35,https://ipm.ucanr.edu/agriculture/tomato/tomato-yellow-leaf-curl/,2026-12-22,Leaves of infected plants are small and curl upward; and show strong crumpling and interveinal and marginal yellowing.
+36,https://pnwhandbooks.org/plantdisease/host-disease/tomato-solanum-lycopersicum-tomato-mosaic,2026-12-22,"Often, foliage mottles with alternating light and dark green areas."
+36,https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-viruses,2026-12-22,Plant viruses can only be identified by lab testing.
+37,https://plants.ces.ncsu.edu/plants/solanum-lycopersicum/,2026-12-22,"densely hairy green compound leaves, 4 to 10 inches long with 5 to 9 leaflets"

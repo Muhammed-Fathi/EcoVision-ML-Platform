@@ -281,3 +281,11 @@ docs/evidence/_scratch/
 *.temp
 *.bak
 .tmp/
+
+# --- A6 owner-local staging (genuine artifacts stay OUTSIDE Git; CP07-R1) ---
+# Root-level staging directories used by the local import runbook. Narrowly
+# scoped to these exact dirs so accidental commits of case index payloads,
+# validation outputs, or a locally reviewed policy copy are refused by Git.
+/case_index/
+/validation_outputs/
+/policy_selection/

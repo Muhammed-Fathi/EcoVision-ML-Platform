@@ -1,0 +1,4 @@
+rank,architecture,run_kind,run_name,train_images,validation_images,epochs_run,best_epoch,pretrained,val_macro_f1,val_balanced_accuracy,val_accuracy,parameters,conv_linear_macs,train_seconds,median_latency_ms,p90_latency_ms
+1,efficientnet_b0,full,efficientnet_b0-full,38513,4239,15,13,True,0.997556,0.998182,0.998349,4176381,384703456,2990.4,44.05,46.86
+2,custom_cnn,full,custom_cnn-full,38513,4239,30,30,False,0.995463,0.996186,0.995754,1590593,349463296,5686.1,18.02,18.66
+3,mobilenet_v3_small,full,mobilenet_v3_small-full,38513,4239,15,13,True,0.994891,0.99475,0.996226,1653921,55622336,2907.3,10.26,10.73

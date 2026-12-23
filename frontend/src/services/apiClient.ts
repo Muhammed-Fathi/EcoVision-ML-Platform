@@ -32,6 +32,7 @@ import type {
   RegressionPredictResponse,
   RegressionSchemaResponse,
 } from '../types/api';
+import type { NeuralPredictResponse, NeuralStatusResponse } from '../types/neuralKnowledge';
 
 const API_BASE = '/api/v1';
 
@@ -263,6 +264,21 @@ export const apiClient = {
     const formData = new FormData();
     formData.append('file', file);
     return requestJson<ImagePredictResponse>('/predict/images', {
+      method: 'POST',
+      body: formData,
+      signal,
+    });
+  },
+
+  // --- Opt-in experimental neural-knowledge analysis (A6) ---
+  getNeuralKnowledgeStatus(signal?: AbortSignal) {
+    return requestJson<NeuralStatusResponse>('/neural-knowledge/status', { signal });
+  },
+
+  analyzeWithNeuralKnowledge(file: File, signal?: AbortSignal) {
+    const formData = new FormData();
+    formData.append('image', file);
+    return requestJson<NeuralPredictResponse>('/neural-knowledge/predict', {
       method: 'POST',
       body: formData,
       signal,

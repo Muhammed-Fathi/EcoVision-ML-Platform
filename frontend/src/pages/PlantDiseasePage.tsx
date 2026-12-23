@@ -14,6 +14,8 @@ import {
 import { useEffect, useRef, useState, type ChangeEvent, type DragEvent } from 'react';
 import { DatasetComparisonCard } from '../components/DatasetComparisonCard';
 import { ExportResultBar } from '../components/ExportResultBar';
+import { EngineSwitch, type AnalysisEngine } from '../components/neural-knowledge/EngineSwitch';
+import { NeuralKnowledgeWorkspace } from '../components/neural-knowledge/NeuralKnowledgeWorkspace';
 import { PageTransition } from '../components/PageTransition';
 import { PlantLocalDatasetBrowser } from '../components/PlantLocalDatasetBrowser';
 import { ErrorState, LoadingState } from '../components/StatePanels';
@@ -68,6 +70,7 @@ export function PlantDiseasePage() {
   const [localResultMeta, setLocalResultMeta] = useState<Omit<LocalImagePredictResponse, 'prediction_response'> | null>(null);
   const [showRefs, setShowRefs] = useState(false);
   const [showScope, setShowScope] = useState(false);
+  const [engine, setEngine] = useState<AnalysisEngine>('classical');
 
   const limits = schemaQuery.data?.extra.api_limits;
   const maxBytes = limits?.max_upload_bytes ?? 10 * 1024 * 1024;
@@ -299,6 +302,29 @@ export function PlantDiseasePage() {
     );
   }
 
+  if (engine === 'neural') {
+    return (
+      <PageTransition>
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <StatusBadge tone="warning">Experimental</StatusBadge>
+            <StatusBadge tone="neutral">Neural embeddings + training-case evidence</StatusBadge>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+            AI Plant Scanner
+          </h1>
+          <p className="text-sm text-ink-secondary max-w-2xl">
+            An opt-in neural analysis checked against similar training cases. It is separate from
+            the classical A3 model, is not validated for field use, and is not a diagnosis or
+            treatment guide.
+          </p>
+        </div>
+        <EngineSwitch value={engine} onChange={setEngine} />
+        <NeuralKnowledgeWorkspace />
+      </PageTransition>
+    );
+  }
+
   const examples = examplesQuery.data?.examples ?? [];
 
   const presentation = result ? resolveImageUncertaintyPresentation(result, schemaPolicy) : null;
@@ -350,6 +376,8 @@ export function PlantDiseasePage() {
           </button>
         </p>
       </div>
+
+      <EngineSwitch value={engine} onChange={setEngine} />
 
       {policyInvalid && (
         <div data-testid="image-policy-invalid-banner">

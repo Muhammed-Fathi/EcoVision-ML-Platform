@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "status": "CANDIDATE_PENDING_CENTRAL_REVIEW",
+  "enabled": false,
+  "review": null,
+  "model_sha256": "ab70419804a946a54b790f5f4f934285ab3a0f01ee17508cf3e23e0cfda40c77",
+  "index_sha256": "d318827f93317da2b4e98428592971fc3f753c7c063a81925a9c70801fabe0e6",
+  "split_manifest_sha256": "38aa9688ee8d6c06869c9da256d63132f4f9fe6e1c71c876417d8c69e9505df7",
+  "validation_evidence_sha256": "c4d8895f61e38b86bfafdfe62ce98a45f355213fced35baafacb4cd4f439abb9",
+  "selection_split": "validation",
+  "score_type": "temperature_scaled_softmax",
+  "k": 5,
+  "min_agreement": 3,
+  "min_score": 0.65,
+  "min_similarity": 0.65
+}

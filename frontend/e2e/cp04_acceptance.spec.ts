@@ -180,7 +180,10 @@ test.describe('EcoVision A5.1 CP03/CP04 Integrated Acceptance', () => {
       }
     } else {
       await expect(page.getByTestId('local-dataset-unavailable')).toBeVisible();
-      await expect(page.getByText(/ECOVISION_LOCAL_PLANT_DATASET_DIR/i)).toBeVisible();
+      // CP05A: scope to the unavailable-dataset card — the env var name appears
+      // twice inside it (code chip + hint sentence), so a page-level getByText
+      // is ambiguous under strict mode.
+      await expect(page.getByTestId('local-dataset-unavailable')).toContainText(/ECOVISION_LOCAL_PLANT_DATASET_DIR/i);
       await page.getByRole('button', { name: /Switch to Upload Your Own Image/i }).click();
       await expect(page.getByText(/Drop a leaf photograph here to scan/i)).toBeVisible();
     }
@@ -243,7 +246,7 @@ test.describe('EcoVision A5.1 CP03/CP04 Integrated Acceptance', () => {
       await expect(page.getByTestId('dataset-comparison-card')).toContainText(/Abs Error:/i);
     } else {
       await expect(page.getByTestId('local-dataset-unavailable')).toBeVisible();
-      await expect(page.getByText(/ECOVISION_LOCAL_AIR_QUALITY_DIR/i)).toBeVisible();
+      await expect(page.getByTestId('local-dataset-unavailable')).toContainText(/ECOVISION_LOCAL_AIR_QUALITY_DIR/i);
     }
 
     // Verify Custom Observation template links + target-leakage rejection on JSON import.
@@ -325,7 +328,7 @@ test.describe('EcoVision A5.1 CP03/CP04 Integrated Acceptance', () => {
       await expect(page.getByTestId('dataset-comparison-card')).toContainText(/Not Scored \(No Ground Truth\)/i);
     } else {
       await expect(page.getByTestId('local-dataset-unavailable')).toBeVisible();
-      await expect(page.getByText(/ECOVISION_LOCAL_FOREST_DATA_PATH/i)).toBeVisible();
+      await expect(page.getByTestId('local-dataset-unavailable')).toContainText(/ECOVISION_LOCAL_FOREST_DATA_PATH/i);
     }
 
     // Importing a custom file containing Cover_Type strips the target cleanly.

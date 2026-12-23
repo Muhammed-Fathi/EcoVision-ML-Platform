@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0",
+  "kind": "cp06_frozen_artifact_audit",
+  "status": "PASS",
+  "checked_at_utc": "2026-12-23T10:09:34+00:00",
+  "gate": {
+    "mode": "AUTHORIZED",
+    "heldout_image_bytes_read": false,
+    "policy_production_activated_by_evaluator": false
+  },
+  "authorization": {
+    "scope": "CP06_FINAL_HELDOUT_EVALUATION_ONLY",
+    "status": "AUTHORIZED",
+    "authorized_by": "EcoVision A6 Central Review (ChatGPT)",
+    "authorized_on": "2026-12-23",
+    "model_sha256": "ab70419804a946a54b790f5f4f934285ab3a0f01ee17508cf3e23e0cfda40c77",
+    "index_sha256": "d318827f93317da2b4e98428592971fc3f753c7c063a81925a9c70801fabe0e6",
+    "validation_report_sha256": "c4d8895f61e38b86bfafdfe62ce98a45f355213fced35baafacb4cd4f439abb9",
+    "split_manifest_sha256": "38aa9688ee8d6c06869c9da256d63132f4f9fe6e1c71c876417d8c69e9505df7",
+    "evaluator_commit": "9fb0df1a877b4e8fa9aa2f762144390ccb6c68c7",
+    "result_zip_sha256": "6f2525134ca73e36285c4786c2d8b7149d95748d444d4fbec2f5f44efc5e7702",
+    "authorization_file": "central_authorization.json",
+    "authorization_file_sha256": "333e0347c6944c841bb4b6e5f9e63f164c1d418e9a2017d670506b5a0c1f6784"
+  },
+  "model": {
+    "architecture": "efficientnet_b0",
+    "run_kind": "full",
+    "model_sha256": "ab70419804a946a54b790f5f4f934285ab3a0f01ee17508cf3e23e0cfda40c77",
+    "checkpoint_sha256": "ab70419804a946a54b790f5f4f934285ab3a0f01ee17508cf3e23e0cfda40c77",
+    "artifact_manifest_sha256": "3f6a4c0c0a2aa361b80467bd5fa3e3fdcf1c4d8787be5754a9b8477de31b8f0f",
+    "class_map_sha256": "71dedf3af61f1c348b6f72a6ee6e4169523f4325c0c4c823ae56e2131cfca66e",
+    "preprocessing_sha256": "97cca4993f0afedf3427380ca44881ebbdeffbe46f9b4605bd769ade8c12a90e",
+    "score_type": "temperature_scaled_softmax",
+    "temperature": 0.5408735256274,
+    "weights_provenance": {
+      "pretrained": true,
+      "architecture": "efficientnet_b0",
+      "weights_id": "torchvision.models.EfficientNet_B0_Weights.IMAGENET1K_V1",
+      "url": "https://download.pytorch.org/models/efficientnet_b0_rwightman-7f5810bc.pth",
+      "sha256_prefix": "7f5810bc",
+      "sha256": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934",
+      "size_bytes": 21444401,
+      "integrity_check": "SHA-256 starts with the digest prefix embedded in the official filename",
+      "license_note": "torchvision code is BSD-3-Clause. torchvision states that pre-trained models may carry terms derived from their training data (ImageNet-1k, distributed for non-commercial research/education); the user is responsible for checking the permitted use."
+    },
+    "recorded_validation": {
+      "n": 4239,
+      "classes_present": 38,
+      "accuracy": 0.998348667138476,
+      "balanced_accuracy": 0.9981820531804895,
+      "macro_precision": 0.9970558034187255,
+      "macro_recall": 0.9981820531804895,
+      "macro_f1": 0.9975559409742781,
+      "weighted_f1": 0.998356624213194
+    },
+    "data": {
+      "train_images": 38513,
+      "validation_images": 4239,
+      "split_manifest_sha256": "38aa9688ee8d6c06869c9da256d63132f4f9fe6e1c71c876417d8c69e9505df7",
+      "inventory_digest_sha256": "2ffd30e9502df7518ccf0481c6f6aa82ac8f478a538c8a27e48967abef7300ae",
+      "source_revision": "7f7ecc7e1eaca78107e3affe7cb5abd9427e139a"
+    }
+  },
+  "index": {
+    "index_sha256": "d318827f93317da2b4e98428592971fc3f753c7c063a81925a9c70801fabe0e6",
+    "cases": 38513,
+    "leaf_groups": 13039,
+    "classes_without_cases": [],
+    "complete_train_split": true,
+    "manifest_complete_train_split_claim": true,
+    "exact_train_split_membership_verified": true,
+    "expected_train_cases": 38513,
+    "image_hashes_checked_against_inventory": 38513
+  },
+  "policy": {
+    "file": "policy_candidate.json",
+    "policy_sha256": "62b1d4b4889218846eabdb5c532f679da244ce4f297333ab9766a67418a25d77",
+    "status": "CANDIDATE_PENDING_CENTRAL_REVIEW",
+    "enabled": false,
+    "production_activated": false,
+    "selection_split": "validation",
+    "score_type": "temperature_scaled_softmax",
+    "thresholds": {
+      "k": 5,
+      "min_agreement": 3,
+      "min_score": 0.65,
+      "min_similarity": 0.65
+    }
+  },
+  "validation_report": {
+    "file": "validation_report.json",
+    "validation_report_sha256": "c4d8895f61e38b86bfafdfe62ce98a45f355213fced35baafacb4cd4f439abb9",
+    "status": "CANDIDATE_SELECTED",
+    "partition": "validation",
+    "score_type": "temperature_scaled_softmax",
+    "temperature": 0.5408735256274,
+    "criteria": {
+      "min_accuracy": 0.9,
+      "min_coverage": 0.5,
+      "accuracy_test": "lower bound of the group-aware 95% uncertainty interval (leaf groups as clusters)",
+      "objective": "greatest coverage, then higher accuracy, then the stricter rule"
+    },
+    "selected": {
+      "min_agreement": 3,
+      "min_score": 0.65,
+      "min_similarity": 0.65,
+      "images": 4237,
+      "leaf_groups": 1449,
+      "errors": 6,
+      "coverage": 0.9995281906109932,
+      "accuracy": 0.998583903705452,
+      "accuracy_low95": 0.9964337746123668,
+      "accuracy_high95": 0.9994384193404603,
+      "uncertainty_method": "cluster_robust_logit_wald",
+      "accuracy_screening_low95": 0.9949253137606124,
+      "accuracy_screening_high95": 0.9996058817569332
+    },
+    "inputs": {
+      "model_sha256": "ab70419804a946a54b790f5f4f934285ab3a0f01ee17508cf3e23e0cfda40c77",
+      "index_sha256": "d318827f93317da2b4e98428592971fc3f753c7c063a81925a9c70801fabe0e6",
+      "split_manifest_sha256": "38aa9688ee8d6c06869c9da256d63132f4f9fe6e1c71c876417d8c69e9505df7",
+      "class_map_sha256": "71dedf3af61f1c348b6f72a6ee6e4169523f4325c0c4c823ae56e2131cfca66e",
+      "dataset_manifest_sha256": "49a567532540161480caab9fab59bab2a9fe6b28b851a979e691c5a40d59acea",
+      "validation_outputs_sha256": "a11d03ff342d093862f5283f85a5f45f6bfefb65f15af049ff8eec51cc55707e",
+      "validation_cases_sha256": "6c9cf915f78d28ef7cb45c87405149faf81da138343c948feaa9241fe88c4ead"
+    }
+  },
+  "bindings": {
+    "model_sha256": "ab70419804a946a54b790f5f4f934285ab3a0f01ee17508cf3e23e0cfda40c77",
+    "index_sha256": "d318827f93317da2b4e98428592971fc3f753c7c063a81925a9c70801fabe0e6",
+    "validation_report_sha256": "c4d8895f61e38b86bfafdfe62ce98a45f355213fced35baafacb4cd4f439abb9",
+    "policy_sha256": "62b1d4b4889218846eabdb5c532f679da244ce4f297333ab9766a67418a25d77",
+    "split_manifest_sha256": "38aa9688ee8d6c06869c9da256d63132f4f9fe6e1c71c876417d8c69e9505df7",
+    "split_manifest_git_blob_sha1": "8c44903d68d2e01eee0ad79b76c5f3ec20612359",
+    "result_zip_sha256": "6f2525134ca73e36285c4786c2d8b7149d95748d444d4fbec2f5f44efc5e7702",
+    "inventory_digest_sha256": "2ffd30e9502df7518ccf0481c6f6aa82ac8f478a538c8a27e48967abef7300ae",
+    "dataset_source_revision": "7f7ecc7e1eaca78107e3affe7cb5abd9427e139a"
+  },
+  "split": {
+    "counts": {
+      "train": 38513,
+      "validation": 4239,
+      "test": 11532
+    },
+    "eligible_images": 54284,
+    "images_in_inventory": 54305,
+    "groups_per_split": {
+      "train": 13039,
+      "validation": 1449,
+      "test": 3981
+    },
+    "groups_crossing_splits": 0,
+    "sequence_keys_crossing_splits": 0,
+    "byte_duplicates_crossing_splits": 0,
+    "split_assignment_digest_sha256": "63878c9fc1f62e5a5f55e531e76140152eeceb009df8b9d1c7216b78c0fd9f87"
+  },
+  "source_provenance": {
+    "training_source_revision": {
+      "git_head": "2b573710d341a24b160e1a4388e89b99da34b3be",
+      "uncommitted_model_code": false,
+      "provenance": "kaggle_source_bundle",
+      "bundle_manifest_sha256": "122cb7acbe3e8864aeb661e4e69367711b4bca4dd06ce02726d51d1fa74dbe3c",
+      "bundle_file_count": 39
+    },
+    "expected_training_source_revision": "2b573710d341a24b160e1a4388e89b99da34b3be"
+  },
+  "result_zip": {
+    "file": "a6_result_bundle.zip",
+    "sha256": "6f2525134ca73e36285c4786c2d8b7149d95748d444d4fbec2f5f44efc5e7702",
+    "size_bytes": 41812762
+  }
+}

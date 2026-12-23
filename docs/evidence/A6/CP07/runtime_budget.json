@@ -1,0 +1,24 @@
+{
+  "train_images": 38513,
+  "quota_hours": 30,
+  "device": "cuda:0",
+  "note": "estimate only; tuned epochs may differ",
+  "architectures": {
+    "custom_cnn": {
+      "default_epochs": 30,
+      "benchmark_images_per_second": 491.98,
+      "estimated_full_training_hours": 0.82
+    },
+    "mobilenet_v3_small": {
+      "default_epochs": 15,
+      "benchmark_images_per_second": 425.39,
+      "estimated_full_training_hours": 0.47
+    },
+    "efficientnet_b0": {
+      "default_epochs": 15,
+      "benchmark_images_per_second": 197.7,
+      "estimated_full_training_hours": 1.01
+    }
+  },
+  "estimated_total_hours": 2.3
+}

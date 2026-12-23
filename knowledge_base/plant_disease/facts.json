@@ -1,0 +1,1381 @@
+{
+  "schema_version": "1.0",
+  "classes": [
+    {
+      "class_id": 0,
+      "class_name": "Apple___Apple_scab",
+      "plant": "Apple",
+      "condition": "Apple scab",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "A leaf and fruit disease of apple and crabapple, caused by the fungus Venturia inaequalis.",
+      "typical_visual_signs": [
+        "Round, olive-green, velvety leaf spots up to 1/2 inch (13 mm) across, with fringed borders.",
+        "Spots often form along the leaf veins.",
+        "Older spots turn dark brown to black, grow and merge.",
+        "Leaves with many spots turn yellow and drop."
+      ],
+      "limitations": [
+        "Spots change from olive-green to dark brown or black as they age, so one photo shows only one stage."
+      ],
+      "sources": [
+        {
+          "title": "Apple scab of apples and crabapples",
+          "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/apple-scab",
+          "publisher": "University of Minnesota Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 1,
+      "class_name": "Apple___Black_rot",
+      "plant": "Apple",
+      "condition": "Black rot",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "A fungal disease that causes leaf spots, fruit rot and branch cankers on apple. Its main cause is Diplodia seriata, also called Botryosphaeria obtusa.",
+      "typical_visual_signs": [
+        "\"Frog-eye\" leaf spots: circular, with a purplish or reddish edge and a light tan center."
+      ],
+      "limitations": [
+        "Fruit rot and branch cankers are also typical of this disease, but a leaf photo cannot show them."
+      ],
+      "sources": [
+        {
+          "title": "Black rot of apple",
+          "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/black-rot-of-apple",
+          "publisher": "University of Minnesota Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 2,
+      "class_name": "Apple___Cedar_apple_rust",
+      "plant": "Apple",
+      "condition": "Cedar-apple rust",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "A leaf and fruit disease of apple and crabapple, caused by the fungus Gymnosporangium juniperi-virginianae. The fungus also needs red cedar or juniper to complete its life cycle.",
+      "typical_visual_signs": [
+        "Leaf spots that start yellow and turn bright orange-red, often with a bright red border.",
+        "Small, raised, black dots in the center of mature spots on the upper surface.",
+        "Very short, finger-like tubes on the underside, directly below the spots."
+      ],
+      "limitations": [
+        "Related rust diseases, such as hawthorn rust and juniper broom rust, also cause yellow to orange spots on apple leaves."
+      ],
+      "sources": [
+        {
+          "title": "Cedar-apple rust and related rust diseases",
+          "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/cedar-apple-rust",
+          "publisher": "University of Minnesota Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        },
+        {
+          "title": "Cedar-Apple Rust",
+          "url": "https://cfaes.osu.edu/fact-sheet/cedar-apple-rust",
+          "publisher": "The Ohio State University, CFAES Knowledge Hub",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 3,
+      "class_name": "Apple___healthy",
+      "plant": "Apple",
+      "condition": "Healthy",
+      "condition_type": "healthy",
+      "is_healthy": true,
+      "description": "An apple leaf that is not visibly affected by a disease.",
+      "typical_visual_signs": [
+        "No visible signs of a disease.",
+        "Simple, green, elliptical to egg-shaped leaves, 3 to 6 inches (8 to 15 cm) long."
+      ],
+      "limitations": [
+        "The label means that no disease is visible. It does not guarantee a healthy plant.",
+        "Healthy apple leaves vary a lot in shape and size."
+      ],
+      "sources": [
+        {
+          "title": "An open access repository of images on plant health to enable the development of mobile disease diagnostics",
+          "url": "https://arxiv.org/abs/1511.08060",
+          "publisher": "arXiv (D. P. Hughes, M. Salathé)",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        },
+        {
+          "title": "Malus domestica (Apple, Apples)",
+          "url": "https://plants.ces.ncsu.edu/plants/malus-domestica/",
+          "publisher": "North Carolina Extension Gardener Plant Toolbox, NC State Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 4,
+      "class_name": "Blueberry___healthy",
+      "plant": "Blueberry",
+      "condition": "Healthy",
+      "condition_type": "healthy",
+      "is_healthy": true,
+      "description": "A blueberry leaf that is not visibly affected by a disease.",
+      "typical_visual_signs": [
+        "No visible signs of a disease.",
+        "Simple leaves, 2.5 to 10 cm long, with a smooth or toothed edge.",
+        "Fine hairs on the midrib and veins."
+      ],
+      "limitations": [
+        "The label means that no disease is visible. It does not guarantee a healthy plant.",
+        "These leaf traits describe highbush blueberry, the major commercial type. Other blueberries can differ."
+      ],
+      "sources": [
+        {
+          "title": "An open access repository of images on plant health to enable the development of mobile disease diagnostics",
+          "url": "https://arxiv.org/abs/1511.08060",
+          "publisher": "arXiv (D. P. Hughes, M. Salathé)",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        },
+        {
+          "title": "Vaccinium corymbosum (Highbush Blueberry)",
+          "url": "https://landscapeplants.oregonstate.edu/plants/vaccinium-corymbosum",
+          "publisher": "Oregon State University, Landscape Plants",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 5,
+      "class_name": "Cherry_(including_sour)___Powdery_mildew",
+      "plant": "Cherry (including sour)",
+      "condition": "Powdery mildew",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "A leaf and fruit disease of sweet and sour cherry, caused by the fungus Podosphaera clandestina.",
+      "typical_visual_signs": [
+        "Light, roughly circular, powdery patches, first on young leaves.",
+        "Leaves may curl upward. In severe cases they may pucker and twist.",
+        "New leaves can be small, pale and distorted."
+      ],
+      "limitations": [
+        "The disease tends to start on the underside of a leaf, so a photo of the upper side can miss it early on."
+      ],
+      "sources": [
+        {
+          "title": "Cherry Powdery Mildew",
+          "url": "https://treefruit.wsu.edu/disease-management/cherry-powdery-mildew/",
+          "publisher": "Washington State University Tree Fruit Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 6,
+      "class_name": "Cherry_(including_sour)___healthy",
+      "plant": "Cherry (including sour)",
+      "condition": "Healthy",
+      "condition_type": "healthy",
+      "is_healthy": true,
+      "description": "A cherry leaf that is not visibly affected by a disease.",
+      "typical_visual_signs": [
+        "No visible signs of a disease.",
+        "Simple, oblong to egg-shaped leaves, 6 to 15 cm long, with uneven teeth along the edge.",
+        "A dark green, wrinkled upper surface."
+      ],
+      "limitations": [
+        "The label means that no disease is visible. It does not guarantee a healthy plant.",
+        "These leaf traits describe sweet cherry. The class also covers sour cherry, which can differ."
+      ],
+      "sources": [
+        {
+          "title": "An open access repository of images on plant health to enable the development of mobile disease diagnostics",
+          "url": "https://arxiv.org/abs/1511.08060",
+          "publisher": "arXiv (D. P. Hughes, M. Salathé)",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        },
+        {
+          "title": "Prunus avium (Sweet Cherry, Mazzard)",
+          "url": "https://landscapeplants.oregonstate.edu/plants/prunus-avium",
+          "publisher": "Oregon State University, Landscape Plants",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 7,
+      "class_name": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "plant": "Corn (maize)",
+      "condition": "Gray leaf spot (Cercospora leaf spot)",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "A leaf disease of corn caused by the fungus Cercospora zeae-maydis.",
+      "typical_visual_signs": [
+        "Small dead spots with halos at first.",
+        "Later, gray to brown rectangular lesions about 1/8 inch (3 mm) wide and up to 2 to 3 inches (5 to 8 cm) long.",
+        "Mature lesions usually have distinct, parallel edges and are usually limited on the sides by leaf veins."
+      ],
+      "limitations": [
+        "It can be confused with northern corn leaf spot.",
+        "Lesion shape and color vary widely between corn hybrids."
+      ],
+      "sources": [
+        {
+          "title": "Gray leaf spot on corn",
+          "url": "https://extension.umn.edu/agriculture/crop-production/corn/gray-leaf-spot-on-corn",
+          "publisher": "University of Minnesota Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 8,
+      "class_name": "Corn_(maize)___Common_rust_",
+      "plant": "Corn (maize)",
+      "condition": "Common rust",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "A leaf disease of corn caused by the rust fungus Puccinia sorghi.",
+      "typical_visual_signs": [
+        "Elongated pustules, rust-colored to dark brown, on both leaf surfaces.",
+        "The pustules hold cinnamon-brown spores and darken as they age.",
+        "In severe cases, leaves may turn yellow and die."
+      ],
+      "limitations": [
+        "Pustules on both leaf surfaces help separate it from southern rust, so a photo of one side cannot rule southern rust out."
+      ],
+      "sources": [
+        {
+          "title": "Common rust on corn",
+          "url": "https://extension.umn.edu/agriculture/crop-production/corn/common-rust-on-corn",
+          "publisher": "University of Minnesota Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 9,
+      "class_name": "Corn_(maize)___Northern_Leaf_Blight",
+      "plant": "Corn (maize)",
+      "condition": "Northern corn leaf blight",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "A leaf disease of corn caused by the fungus Exserohilum turcicum.",
+      "typical_visual_signs": [
+        "Canoe-shaped lesions 1 to 6 inches (2.5 to 15 cm) long.",
+        "Lesions have gray-green margins at first and later turn tan, sometimes with dark areas of fungal spores.",
+        "Lesions begin on the lower leaves and spread upward."
+      ],
+      "limitations": [
+        "It can be confused with Goss's leaf blight on some hybrids, and perhaps with Stewart's wilt.",
+        "Lesion size can vary between corn hybrids."
+      ],
+      "sources": [
+        {
+          "title": "Northern corn leaf blight",
+          "url": "https://extension.umn.edu/agriculture/crop-production/corn/northern-corn-leaf-blight",
+          "publisher": "University of Minnesota Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 10,
+      "class_name": "Corn_(maize)___healthy",
+      "plant": "Corn (maize)",
+      "condition": "Healthy",
+      "condition_type": "healthy",
+      "is_healthy": true,
+      "description": "A corn leaf that is not visibly affected by a disease.",
+      "typical_visual_signs": [
+        "No visible signs of a disease.",
+        "Smooth, long and narrow leaves, more than 6 inches (15 cm) long, with a smooth or wavy edge."
+      ],
+      "limitations": [
+        "The label means that no disease is visible. It does not guarantee a healthy plant.",
+        "Variegated corn varieties have naturally patterned leaves."
+      ],
+      "sources": [
+        {
+          "title": "An open access repository of images on plant health to enable the development of mobile disease diagnostics",
+          "url": "https://arxiv.org/abs/1511.08060",
+          "publisher": "arXiv (D. P. Hughes, M. Salathé)",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        },
+        {
+          "title": "Zea mays (Corn, Indian corn, Maize)",
+          "url": "https://plants.ces.ncsu.edu/plants/zea-mays/",
+          "publisher": "North Carolina Extension Gardener Plant Toolbox, NC State Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 11,
+      "class_name": "Grape___Black_rot",
+      "plant": "Grape",
+      "condition": "Black rot",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "A disease of grape leaves, shoots and fruit, caused by the fungus Guignardia bidwellii.",
+      "typical_visual_signs": [
+        "Small yellow spots at first.",
+        "Larger spots have a dark brownish-red border and a tan to dark brown center.",
+        "Tiny black dots appear in the spot, usually in a ring near its border."
+      ],
+      "limitations": [
+        "The black dots appear as the infection develops, so young spots may lack them."
+      ],
+      "sources": [
+        {
+          "title": "Grape Black Rot",
+          "url": "https://ohioline.osu.edu/factsheet/plpath-fru-24",
+          "publisher": "Ohio State University Extension, Ohioline",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 12,
+      "class_name": "Grape___Esca_(Black_Measles)",
+      "plant": "Grape",
+      "condition": "Esca (black measles)",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "One of the grapevine trunk diseases, which are caused by wood-infecting fungi. Phaeomoniella chlamydospora and Phaeoacremonium species have been linked to it.",
+      "typical_visual_signs": [
+        "Stripes between the leaf veins, dark red at first in red cultivars and yellow in white cultivars.",
+        "The stripes then dry out and die. In severe cases the pattern looks like tiger stripes.",
+        "Affected leaves can dry completely and drop early."
+      ],
+      "limitations": [
+        "Leaf signs are inconsistent from year to year.",
+        "Mild cases can be confused with other diseases or with nutrient deficiencies."
+      ],
+      "sources": [
+        {
+          "title": "Esca (Black Measles) / Grape / Agriculture: Pest Management Guidelines",
+          "url": "https://ipm.ucanr.edu/agriculture/grape/esca-black-measles/",
+          "publisher": "University of California Statewide Integrated Pest Management Program (UC IPM)",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        },
+        {
+          "title": "\"To do list\" for post-harvest vineyard management in Florida",
+          "url": "https://cafs.famu.edu/departments-and-centers/research/center-for-viticulture-and-small-fruit-research/pdf/Post-Harvest-Vineyard-Management-fact-sheet.pdf",
+          "publisher": "Florida A&M University, Center for Viticulture and Small Fruit Research",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 13,
+      "class_name": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "plant": "Grape",
+      "condition": "Leaf blight (Isariopsis leaf spot)",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "A fairly minor leaf disease of grape, formerly known as Isariopsis leaf spot. The cited sources name its fungus differently: Pseudocercospora vitis or, in an older text, Isariopsis clavispora.",
+      "typical_visual_signs": [
+        "Dark brown, angular spots up to 1/4 inch (6 mm) across with a slight yellow halo, or larger irregular spots that start dull red to brown.",
+        "Older spots turn black, dry and brittle.",
+        "Spots generally appear first on shaded, lower leaves."
+      ],
+      "limitations": [
+        "Sources differ on the size and color of young spots."
+      ],
+      "sources": [
+        {
+          "title": "Leaf Blight of Grape in Florida",
+          "url": "https://ccmedia.fdacs.gov/content/download/11097/file/pp90.pdf",
+          "publisher": "Florida Department of Agriculture and Consumer Services, Division of Plant Industry",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        },
+        {
+          "title": "\"To do list\" for post-harvest vineyard management in Florida",
+          "url": "https://cafs.famu.edu/departments-and-centers/research/center-for-viticulture-and-small-fruit-research/pdf/Post-Harvest-Vineyard-Management-fact-sheet.pdf",
+          "publisher": "Florida A&M University, Center for Viticulture and Small Fruit Research",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 14,
+      "class_name": "Grape___healthy",
+      "plant": "Grape",
+      "condition": "Healthy",
+      "condition_type": "healthy",
+      "is_healthy": true,
+      "description": "A grape leaf that is not visibly affected by a disease.",
+      "typical_visual_signs": [
+        "No visible signs of a disease.",
+        "Large, green, hand-shaped (palmately lobed) leaves with clear teeth, 3 to 5 inches (8 to 13 cm) long.",
+        "The underside may be slightly fuzzy."
+      ],
+      "limitations": [
+        "The label means that no disease is visible. It does not guarantee a healthy plant.",
+        "These leaf traits describe Vitis vinifera. Other grape species can differ."
+      ],
+      "sources": [
+        {
+          "title": "An open access repository of images on plant health to enable the development of mobile disease diagnostics",
+          "url": "https://arxiv.org/abs/1511.08060",
+          "publisher": "arXiv (D. P. Hughes, M. Salathé)",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        },
+        {
+          "title": "Vitis vinifera (Common Grape, Common Grape Vine, European Wine Grape, Grape, Purpleleaf Grape, Vine, Wine Grape)",
+          "url": "https://plants.ces.ncsu.edu/plants/vitis-vinifera/",
+          "publisher": "North Carolina Extension Gardener Plant Toolbox, NC State Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 15,
+      "class_name": "Orange___Haunglongbing_(Citrus_greening)",
+      "plant": "Orange",
+      "condition": "Huanglongbing (citrus greening)",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "A major disease of citrus, associated with Candidatus Liberibacter bacteria that small insects called psyllids spread.",
+      "typical_visual_signs": [
+        "Uneven mottling, with different shades of yellow and green on either side of the midrib.",
+        "Yellow shoots.",
+        "Thick, leathery leaves with an enlarged, corky midrib."
+      ],
+      "limitations": [
+        "Signs vary and can resemble several other citrus disorders, including citrus stubborn disease.",
+        "Laboratory (PCR) tests are used to confirm it."
+      ],
+      "sources": [
+        {
+          "title": "Huanglongbing / Citrus / Agriculture: Pest Management Guidelines",
+          "url": "https://ipm.ucanr.edu/agriculture/citrus/huanglongbing/",
+          "publisher": "University of California Statewide Integrated Pest Management Program (UC IPM)",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 16,
+      "class_name": "Peach___Bacterial_spot",
+      "plant": "Peach",
+      "condition": "Bacterial spot",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "A disease of the leaves, fruit and stems of peach and other Prunus species, caused by the bacterium Xanthomonas arboricola pv. pruni.",
+      "typical_visual_signs": [
+        "Small, water-soaked spots at first, clearer on the lower surface.",
+        "Later, brown to black spots on both surfaces, often with a pale green to yellow halo and often more numerous toward the leaf tip.",
+        "Diseased areas often drop out and leave small holes (\"shot-hole\").",
+        "Leaves can turn yellow and drop early."
+      ],
+      "limitations": [
+        "Other bacteria, several fungi, copper sprays and boron toxicity can also cause leaf spots on Prunus."
+      ],
+      "sources": [
+        {
+          "title": "Plant Pest Factsheet: Bacterial spot and canker of Prunus, Xanthomonas arboricola pv. pruni",
+          "url": "https://planthealthportal.defra.gov.uk/assets/factsheets/X.-abricola-pv-pruni-Factsheet-Accesibility-version.pdf",
+          "publisher": "UK Plant Health Information Portal, Department for Environment, Food and Rural Affairs (Defra)",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 17,
+      "class_name": "Peach___healthy",
+      "plant": "Peach",
+      "condition": "Healthy",
+      "condition_type": "healthy",
+      "is_healthy": true,
+      "description": "A peach leaf that is not visibly affected by a disease.",
+      "typical_visual_signs": [
+        "No visible signs of a disease.",
+        "Narrow, green leaves with a long, pointed tip and a toothed edge, 2 to 6 inches (5 to 15 cm) long."
+      ],
+      "limitations": [
+        "The label means that no disease is visible. It does not guarantee a healthy plant.",
+        "Healthy peach leaves tend to curl inward along the central vein and turn yellow in autumn, so neither sign alone shows a disease."
+      ],
+      "sources": [
+        {
+          "title": "An open access repository of images on plant health to enable the development of mobile disease diagnostics",
+          "url": "https://arxiv.org/abs/1511.08060",
+          "publisher": "arXiv (D. P. Hughes, M. Salathé)",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        },
+        {
+          "title": "Prunus persica (Clingstone peach, Common Peach, Freestone peach, Nectarine, Peach, White peach)",
+          "url": "https://plants.ces.ncsu.edu/plants/prunus-persica/",
+          "publisher": "North Carolina Extension Gardener Plant Toolbox, NC State Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 18,
+      "class_name": "Pepper,_bell___Bacterial_spot",
+      "plant": "Pepper, bell",
+      "condition": "Bacterial spot",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "A disease of pepper and tomato leaves, stems and fruit, caused by Xanthomonas bacteria.",
+      "typical_visual_signs": [
+        "Water-soaked spots at first, which can quickly turn from green to dark brown.",
+        "Spots up to 1/4 inch (6 mm) across, with slightly raised, irregular and somewhat angular edges.",
+        "Dry spots can fall out, which leaves the leaf looking tattered.",
+        "Infected leaves drop early."
+      ],
+      "limitations": [
+        "Spot size varies between cultivars, from many small spots to a few large ones."
+      ],
+      "sources": [
+        {
+          "title": "Bacterial Leaf Spot of Pepper",
+          "url": "https://extension.wvu.edu/lawn-gardening-pests/plant-disease/fruit-vegetable-diseases/bacterial-leaf-spot-of-pepper",
+          "publisher": "West Virginia University Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        },
+        {
+          "title": "Bacterial Spot of Pepper and Tomato",
+          "url": "https://content.ces.ncsu.edu/bacterial-spot-of-pepper-and-tomato",
+          "publisher": "NC State Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 19,
+      "class_name": "Pepper,_bell___healthy",
+      "plant": "Pepper, bell",
+      "condition": "Healthy",
+      "condition_type": "healthy",
+      "is_healthy": true,
+      "description": "A bell pepper leaf that is not visibly affected by a disease.",
+      "typical_visual_signs": [
+        "No visible signs of a disease.",
+        "Simple, glossy, deep green leaves with a smooth edge, egg-shaped to lance-shaped, up to 3 inches (8 cm) long."
+      ],
+      "limitations": [
+        "The label means that no disease is visible. It does not guarantee a healthy plant.",
+        "Some pepper cultivars have purple or shiny black leaves."
+      ],
+      "sources": [
+        {
+          "title": "An open access repository of images on plant health to enable the development of mobile disease diagnostics",
+          "url": "https://arxiv.org/abs/1511.08060",
+          "publisher": "arXiv (D. P. Hughes, M. Salathé)",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        },
+        {
+          "title": "Capsicum annuum (Cayenne Pepper, Cayenne Peppers, Chili Pepper, Chili Peppers, Christmas Pepper, Christmas Peppers, Ornamental Pepper, Ornamental Peppers, Red Pepper, Red Peppers, Sweet Pepper, Sweet Peppers)",
+          "url": "https://plants.ces.ncsu.edu/plants/capsicum-annuum/",
+          "publisher": "North Carolina Extension Gardener Plant Toolbox, NC State Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 20,
+      "class_name": "Potato___Early_blight",
+      "plant": "Potato",
+      "condition": "Early blight",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "A disease of potato leaves, stems and tubers caused by the fungus Alternaria solani.",
+      "typical_visual_signs": [
+        "Small, dark brown to black spots, round or irregular, usually on older, lower leaves first.",
+        "Spots grow up to 3/8 inch (10 mm) across, with dark rings that alternate with light tan bands like a target.",
+        "Veins often limit larger spots, which can make them angular."
+      ],
+      "limitations": [
+        "Young spots may be confused with brown spot or black dot, which do not develop the dark rings."
+      ],
+      "sources": [
+        {
+          "title": "Potato Early Blight",
+          "url": "https://vegpath.plantpath.wisc.edu/diseases/potato-early-blight/",
+          "publisher": "University of Wisconsin–Madison, Vegetable Pathology",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        },
+        {
+          "title": "Early blight in tomato and potato",
+          "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+          "publisher": "University of Minnesota Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "typical_visual_signs"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 21,
+      "class_name": "Potato___Late_blight",
+      "plant": "Potato",
+      "condition": "Late blight",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "A fast-spreading disease of potato leaves, stems and tubers, caused by Phytophthora infestans, a fungus-like water mold.",
+      "typical_visual_signs": [
+        "Small, light to dark green, water-soaked spots at first, often near leaf tips or edges.",
+        "Spots grow quickly into large, dark brown or black patches that often look greasy and are not limited by the leaf veins.",
+        "A pale green to yellow border often surrounds them.",
+        "In cool, wet weather, a white, mildew-like zone appears at their edge."
+      ],
+      "limitations": [
+        "In warm, dry weather the patches become dry and tan and stop producing spores.",
+        "Positive identification uses microscopic examination or a PCR test."
+      ],
+      "sources": [
+        {
+          "title": "Potato Late Blight",
+          "url": "https://vegpath.plantpath.wisc.edu/diseases/potato-late-blight/",
+          "publisher": "University of Wisconsin–Madison, Vegetable Pathology",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        },
+        {
+          "title": "Late blight of tomato and potato",
+          "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+          "publisher": "University of Minnesota Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 22,
+      "class_name": "Potato___healthy",
+      "plant": "Potato",
+      "condition": "Healthy",
+      "condition_type": "healthy",
+      "is_healthy": true,
+      "description": "A potato leaf that is not visibly affected by a disease.",
+      "typical_visual_signs": [
+        "No visible signs of a disease.",
+        "Dark green compound leaves with six to eight leaflets, sparsely to densely hairy."
+      ],
+      "limitations": [
+        "The label means that no disease is visible. It does not guarantee a healthy plant."
+      ],
+      "sources": [
+        {
+          "title": "An open access repository of images on plant health to enable the development of mobile disease diagnostics",
+          "url": "https://arxiv.org/abs/1511.08060",
+          "publisher": "arXiv (D. P. Hughes, M. Salathé)",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        },
+        {
+          "title": "Solanum tuberosum (Irish Potato, Irish Potatoes, Pomme de Terre, Potato, Potatoes, White Potato, White Potatoes)",
+          "url": "https://plants.ces.ncsu.edu/plants/solanum-tuberosum/",
+          "publisher": "North Carolina Extension Gardener Plant Toolbox, NC State Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "typical_visual_signs"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 23,
+      "class_name": "Raspberry___healthy",
+      "plant": "Raspberry",
+      "condition": "Healthy",
+      "condition_type": "healthy",
+      "is_healthy": true,
+      "description": "A raspberry leaf that is not visibly affected by a disease.",
+      "typical_visual_signs": [
+        "No visible signs of a disease.",
+        "Green leaves, usually divided into 3 to 5 leaflets with pleated wrinkles.",
+        "A lighter, fuzzy underside."
+      ],
+      "limitations": [
+        "The label means that no disease is visible. It does not guarantee a healthy plant."
+      ],
+      "sources": [
+        {
+          "title": "An open access repository of images on plant health to enable the development of mobile disease diagnostics",
+          "url": "https://arxiv.org/abs/1511.08060",
+          "publisher": "arXiv (D. P. Hughes, M. Salathé)",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        },
+        {
+          "title": "Rubus idaeus (Blackberry, Dewberry, Raspberries, Raspberry, Red Raspberry)",
+          "url": "https://plants.ces.ncsu.edu/plants/rubus-idaeus/",
+          "publisher": "North Carolina Extension Gardener Plant Toolbox, NC State Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "typical_visual_signs"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 24,
+      "class_name": "Soybean___healthy",
+      "plant": "Soybean",
+      "condition": "Healthy",
+      "condition_type": "healthy",
+      "is_healthy": true,
+      "description": "A soybean leaf that is not visibly affected by a disease.",
+      "typical_visual_signs": [
+        "No visible signs of a disease.",
+        "Green, hairy compound leaves."
+      ],
+      "limitations": [
+        "The label means that no disease is visible. It does not guarantee a healthy plant.",
+        "The cited plant page gives few leaf details, so this entry is brief."
+      ],
+      "sources": [
+        {
+          "title": "An open access repository of images on plant health to enable the development of mobile disease diagnostics",
+          "url": "https://arxiv.org/abs/1511.08060",
+          "publisher": "arXiv (D. P. Hughes, M. Salathé)",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        },
+        {
+          "title": "Glycine max (Edamame, Soy, Soybean, Soy Bean)",
+          "url": "https://plants.ces.ncsu.edu/plants/glycine-max/",
+          "publisher": "North Carolina Extension Gardener Plant Toolbox, NC State Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 25,
+      "class_name": "Squash___Powdery_mildew",
+      "plant": "Squash",
+      "condition": "Powdery mildew",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "A leaf and vine disease of squash and other cucurbits, caused mainly by the fungus Podosphaera xanthii.",
+      "typical_visual_signs": [
+        "Pale yellow spots at first.",
+        "White, powdery spots that can form on both leaf surfaces and quickly grow into large blotches.",
+        "The blotches can cover the whole leaf, its stalk and the stem."
+      ],
+      "limitations": [
+        "The first sign is only a pale yellow spot, before any white growth shows."
+      ],
+      "sources": [
+        {
+          "title": "Powdery mildew of cucurbits",
+          "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/powdery-mildew-of-cucurbits",
+          "publisher": "University of Minnesota Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 26,
+      "class_name": "Strawberry___Leaf_scorch",
+      "plant": "Strawberry",
+      "condition": "Leaf scorch",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "A fungal leaf disease of strawberry, caused by Diplocarpon earliana.",
+      "typical_visual_signs": [
+        "Many small, irregular, purplish spots or blotches on the upper leaf surface.",
+        "The centers of the blotches turn brownish.",
+        "Blotches can merge until the leaflet looks purplish, reddish or brown."
+      ],
+      "limitations": [
+        "Strawberry leaf spot and leaf blight also begin as purple or reddish-purple spots."
+      ],
+      "sources": [
+        {
+          "title": "Strawberry Leaf Diseases",
+          "url": "https://ohioline.osu.edu/factsheet/plpath-fru-35",
+          "publisher": "Ohio State University Extension, Ohioline",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 27,
+      "class_name": "Strawberry___healthy",
+      "plant": "Strawberry",
+      "condition": "Healthy",
+      "condition_type": "healthy",
+      "is_healthy": true,
+      "description": "A strawberry leaf that is not visibly affected by a disease.",
+      "typical_visual_signs": [
+        "No visible signs of a disease.",
+        "Dark green leaves with three leaflets.",
+        "A paler, hairy underside."
+      ],
+      "limitations": [
+        "The label means that no disease is visible. It does not guarantee a healthy plant.",
+        "Healthy strawberry leaves can turn yellow, orange or red in autumn, so color change alone does not show a disease."
+      ],
+      "sources": [
+        {
+          "title": "An open access repository of images on plant health to enable the development of mobile disease diagnostics",
+          "url": "https://arxiv.org/abs/1511.08060",
+          "publisher": "arXiv (D. P. Hughes, M. Salathé)",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        },
+        {
+          "title": "Fragaria x ananassa (Strawberries, Strawberry)",
+          "url": "https://plants.ces.ncsu.edu/plants/fragaria-x-ananassa/",
+          "publisher": "North Carolina Extension Gardener Plant Toolbox, NC State Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 28,
+      "class_name": "Tomato___Bacterial_spot",
+      "plant": "Tomato",
+      "condition": "Bacterial spot",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "A disease of tomato and pepper leaves, stems and fruit, caused by four species of Xanthomonas bacteria.",
+      "typical_visual_signs": [
+        "Round, water-soaked spots at first, sometimes with a faint yellow halo.",
+        "Later, dark brown to black round spots, rarely more than 3 mm across.",
+        "Spots can merge, and leaves with many spots may turn yellow."
+      ],
+      "limitations": [
+        "It is easily confused with early signs of bacterial speck, early blight, gray leaf spot, target spot or Septoria leaf spot."
+      ],
+      "sources": [
+        {
+          "title": "Bacterial Spot of Pepper and Tomato",
+          "url": "https://content.ces.ncsu.edu/bacterial-spot-of-pepper-and-tomato",
+          "publisher": "NC State Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 29,
+      "class_name": "Tomato___Early_blight",
+      "plant": "Tomato",
+      "condition": "Early blight",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "A disease of tomato leaves, stems and fruit caused by Alternaria fungi, mainly Alternaria linariae (also called A. tomatophila).",
+      "typical_visual_signs": [
+        "Small, dark spots, first on older, lower leaves.",
+        "Round, brown spots up to 1/2 inch (13 mm) across with target-like rings.",
+        "The tissue around the spots often turns yellow."
+      ],
+      "limitations": [
+        "It can be confused with Septoria leaf spot, gray leaf spot, late blight and, while spots are small, bacterial spot."
+      ],
+      "sources": [
+        {
+          "title": "Early blight in tomato and potato",
+          "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+          "publisher": "University of Minnesota Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs"
+          ]
+        },
+        {
+          "title": "Early Blight of Tomato",
+          "url": "https://content.ces.ncsu.edu/early-blight-of-tomato",
+          "publisher": "NC State Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 30,
+      "class_name": "Tomato___Late_blight",
+      "plant": "Tomato",
+      "condition": "Late blight",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "A fast-spreading disease of tomato leaves, stems and fruit, caused by the water mold Phytophthora infestans.",
+      "typical_visual_signs": [
+        "Large, dark brown blotches with a green-gray edge, not limited by the major leaf veins.",
+        "Large parts of the leaf turn dry and brown.",
+        "In high humidity, thin, powdery white growth appears on infected leaves."
+      ],
+      "limitations": [
+        "The white growth appears in high humidity, so it may be missing from a photo.",
+        "It can be confused with other tomato leaf diseases, such as early blight."
+      ],
+      "sources": [
+        {
+          "title": "Late blight of tomato and potato",
+          "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+          "publisher": "University of Minnesota Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        },
+        {
+          "title": "Early Blight of Tomato",
+          "url": "https://content.ces.ncsu.edu/early-blight-of-tomato",
+          "publisher": "NC State Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 31,
+      "class_name": "Tomato___Leaf_Mold",
+      "plant": "Tomato",
+      "condition": "Leaf mold",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "A leaf disease of tomato caused by the fungus Passalora fulva (formerly Fulvia fulva). It is typically a problem only in greenhouses and high tunnels.",
+      "typical_visual_signs": [
+        "Pale greenish-yellow spots without clear edges on the upper surface, usually under 1/4 inch (6 mm) across.",
+        "Olive-green to brown, velvety mold on the underside, below the spots.",
+        "Spots merge and turn brown. Leaves wither but often stay attached.",
+        "The oldest leaves are affected first."
+      ],
+      "limitations": [
+        "The velvety mold grows on the underside, so a photo of the upper side does not show it."
+      ],
+      "sources": [
+        {
+          "title": "Tomato leaf mold",
+          "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold",
+          "publisher": "University of Minnesota Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 32,
+      "class_name": "Tomato___Septoria_leaf_spot",
+      "plant": "Tomato",
+      "condition": "Septoria leaf spot",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "A disease of tomato leaves and stems caused by the fungus Septoria lycopersici.",
+      "typical_visual_signs": [
+        "Round, tan to gray spots, typically under 1/8 inch (3 mm) across, generally with a dark brown rim.",
+        "Small, dark dots may appear in the center of a spot.",
+        "A yellow halo may surround the spots.",
+        "Lower leaves are affected first, and a leaf with many spots can become blighted."
+      ],
+      "limitations": [
+        "It is difficult to tell apart from other fungal leaf spots on tomato, such as gray leaf spot and early blight.",
+        "Several fungal diseases may be present on one plant."
+      ],
+      "sources": [
+        {
+          "title": "Septoria Leaf Spot of Tomato",
+          "url": "https://content.ces.ncsu.edu/septoria-leaf-spot-of-tomato",
+          "publisher": "NC State Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 33,
+      "class_name": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "plant": "Tomato",
+      "condition": "Two-spotted spider mite",
+      "condition_type": "pest",
+      "is_healthy": false,
+      "description": "A pest rather than a disease. Tetranychus urticae is a tiny arachnid that feeds on sap from the underside of leaves.",
+      "typical_visual_signs": [
+        "Fine white or yellow dots (stippling), which make the leaf look mottled.",
+        "In severe cases, leaves look bronzed or bleached and may drop.",
+        "Webbing is often present."
+      ],
+      "limitations": [
+        "The damage may be confused with drought stress.",
+        "Russet mites also cause yellowing and bronzing on tomato.",
+        "The mites are only about 1/50 inch (0.5 mm) long and live on the underside of leaves, so a photo may not show them."
+      ],
+      "sources": [
+        {
+          "title": "Twospotted spider mites in home gardens",
+          "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/spider-mites",
+          "publisher": "University of Minnesota Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        },
+        {
+          "title": "Diagnosing mite problems in tomatoes",
+          "url": "https://www.canr.msu.edu/news/diagnosing-mite-problems-in-tomatoes",
+          "publisher": "Michigan State University Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 34,
+      "class_name": "Tomato___Target_Spot",
+      "plant": "Tomato",
+      "condition": "Target spot",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "A disease of tomato leaves, stems and fruit caused by the fungus Corynespora cassiicola.",
+      "typical_visual_signs": [
+        "Pinpoint, dark brown spots at first.",
+        "Larger spots have a light brown to gray center and dark outer rings, sometimes with diffuse yellowing around them.",
+        "Spots can develop quickly and merge, and leaves may drop early."
+      ],
+      "limitations": [
+        "Early spots look nearly identical to early bacterial spot.",
+        "It is easily confused with early blight and gray leaf spot."
+      ],
+      "sources": [
+        {
+          "title": "Target Spot of Tomato in Florida",
+          "url": "https://ask.ifas.ufl.edu/publication/PP351",
+          "publisher": "University of Florida, Institute of Food and Agricultural Sciences (UF/IFAS) Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 35,
+      "class_name": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "plant": "Tomato",
+      "condition": "Tomato yellow leaf curl",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "A disease of tomato caused by Tomato yellow leaf curl virus, which Bemisia whiteflies spread.",
+      "typical_visual_signs": [
+        "Small leaves that curl upward and look strongly crumpled.",
+        "Yellowing between the veins and along the leaf edges.",
+        "Stunted, upright and bushy plants."
+      ],
+      "limitations": [
+        "Signs can take up to 3 weeks to develop, so an infected plant can look healthy.",
+        "Stunted, bushy growth affects the whole plant and may not show in a photo of one leaf."
+      ],
+      "sources": [
+        {
+          "title": "Tomato Yellow Leaf Curl / Tomato / Agriculture: Pest Management Guidelines",
+          "url": "https://ipm.ucanr.edu/agriculture/tomato/tomato-yellow-leaf-curl/",
+          "publisher": "University of California Statewide Integrated Pest Management Program (UC IPM)",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 36,
+      "class_name": "Tomato___Tomato_mosaic_virus",
+      "plant": "Tomato",
+      "condition": "Tomato mosaic",
+      "condition_type": "disease",
+      "is_healthy": false,
+      "description": "A viral disease of tomato, most often caused by Tomato mosaic virus and sometimes by tobacco mosaic virus.",
+      "typical_visual_signs": [
+        "Mottling, with alternating light and dark green areas.",
+        "New leaflets that curl and are slightly malformed.",
+        "In more severe cases, badly distorted, rather fern-like leaves."
+      ],
+      "limitations": [
+        "Many viruses cause similar signs, and only laboratory tests can identify them.",
+        "Herbicide damage is often mistaken for a virus.",
+        "Signs depend on the virus strain."
+      ],
+      "sources": [
+        {
+          "title": "Tomato (Solanum lycopersicum)-Tomato Mosaic",
+          "url": "https://pnwhandbooks.org/plantdisease/host-disease/tomato-solanum-lycopersicum-tomato-mosaic",
+          "publisher": "Pacific Northwest Pest Management Handbooks",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        },
+        {
+          "title": "Tomato viruses",
+          "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-viruses",
+          "publisher": "University of Minnesota Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 37,
+      "class_name": "Tomato___healthy",
+      "plant": "Tomato",
+      "condition": "Healthy",
+      "condition_type": "healthy",
+      "is_healthy": true,
+      "description": "A tomato leaf that is not visibly affected by a disease.",
+      "typical_visual_signs": [
+        "No visible signs of a disease.",
+        "Green, densely hairy compound leaves, 4 to 10 inches (10 to 25 cm) long, with 5 to 9 toothed leaflets."
+      ],
+      "limitations": [
+        "The label means that no disease is visible. It does not guarantee a healthy plant."
+      ],
+      "sources": [
+        {
+          "title": "An open access repository of images on plant health to enable the development of mobile disease diagnostics",
+          "url": "https://arxiv.org/abs/1511.08060",
+          "publisher": "arXiv (D. P. Hughes, M. Salathé)",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "description",
+            "typical_visual_signs",
+            "limitations"
+          ]
+        },
+        {
+          "title": "Solanum lycopersicum (Tomato, Tomatoes)",
+          "url": "https://plants.ces.ncsu.edu/plants/solanum-lycopersicum/",
+          "publisher": "North Carolina Extension Gardener Plant Toolbox, NC State Extension",
+          "accessed_date": "2026-12-22",
+          "supported_fields": [
+            "typical_visual_signs"
+          ]
+        }
+      ]
+    }
+  ]
+}

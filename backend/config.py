@@ -68,6 +68,9 @@ DEFAULT_IMAGE_UNCERTAINTY_POLICY_REL_PATH = (
 )
 DEFAULT_EXPERIMENTAL_IMAGE_UNCERTAINTY_ENABLED = False
 
+# Experimental neural-knowledge analysis (A6). Strictly opt-in: disabled by default.
+DEFAULT_NEURAL_KNOWLEDGE_ENABLED = False
+
 # Default concurrency limit for CPU/RAM-intensive inference requests.
 # Existing inference modules reload Joblib artifacts per request (A1: ~50 MB,
 # A2: ~14 MB, A3: ~90 MB), so serializing heavy calls prevents memory spikes on
@@ -283,6 +286,11 @@ class Settings:
     local_plant_dataset_dir: Path | None = None
     local_air_quality_dir: Path | None = None
     local_forest_data_path: Path | None = None
+    neural_knowledge_enabled: bool = DEFAULT_NEURAL_KNOWLEDGE_ENABLED
+    neural_artifact_dir: Path | None = None
+    neural_index_dir: Path | None = None
+    neural_policy_path: Path | None = None
+    neural_facts_path: Path | None = None
 
     @property
     def resolved_frontend_dist_dir(self) -> Path:
@@ -323,6 +331,12 @@ class Settings:
             if not raw_val or not raw_val.strip():
                 return None
             return Path(raw_val.strip()).expanduser()
+
+        def _parse_repo_path(env_name: str) -> Path | None:
+            path = _parse_optional_path(env_name)
+            if path is None:
+                return None
+            return path.resolve() if path.is_absolute() else (resolved_root / path).resolve()
 
         return cls(
             repo_root=resolved_root,
@@ -372,4 +386,12 @@ class Settings:
             local_plant_dataset_dir=_parse_optional_path("ECOVISION_LOCAL_PLANT_DATASET_DIR"),
             local_air_quality_dir=_parse_optional_path("ECOVISION_LOCAL_AIR_QUALITY_DIR"),
             local_forest_data_path=_parse_optional_path("ECOVISION_LOCAL_FOREST_DATA_PATH"),
+            neural_knowledge_enabled=_parse_bool(
+                os.getenv("ECOVISION_ENABLE_NEURAL_KNOWLEDGE"),
+                DEFAULT_NEURAL_KNOWLEDGE_ENABLED,
+            ),
+            neural_artifact_dir=_parse_repo_path("ECOVISION_NEURAL_ARTIFACT_DIR"),
+            neural_index_dir=_parse_repo_path("ECOVISION_NEURAL_INDEX_DIR"),
+            neural_policy_path=_parse_repo_path("ECOVISION_NEURAL_POLICY_PATH"),
+            neural_facts_path=_parse_repo_path("ECOVISION_NEURAL_FACTS_PATH"),
         )

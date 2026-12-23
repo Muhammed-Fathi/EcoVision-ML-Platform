@@ -9,11 +9,12 @@ frontend from one local port (`http://127.0.0.1:8000`).
 2. **A2 — Forest Cover Classification** (UCI Covertype Dataset, UCI 31 — 7-class classification, 6 evaluated ML families + separate Majority reference baseline)
 3. **A3 — Plant Disease Image Classification** (PlantVillage `raw/color`, 14 crops / 38 classes — classical feature-extraction image classification, 3 evaluated ML families)
 
-> **Release Status (December 15, 2026):**
-> - Clean release exported from integrated source commit `1e34c3cdb07519451c894020c3438028adce4b60`; all 342 original release files were SHA-256 verified before publication documentation changes.
-> - Windows clean-release qualification at initial commit `b866a8f7b996ec7781461b3302f30272b4c22710`: environment 72/72, Python 318 passed / 17 expected raw-data skips, frontend 33/33, integrated verification 18 passed / 1 browser-runtime check not run by the verifier, separate real Chrome Mode A E2E 9 passed / 1 intentional Mode B skip. Experimental Mode B was separately qualified on the engineering candidate (4 passed); it was not rerun on the clean release.
-> - All three approved model artifacts remain unmodified. Experimental uncertainty is disabled by default; production policy activation and internet-facing deployment are not authorized by these tests.
-> - Scope and attribution: [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+> **Release-Readiness Status (A5.2 Checkpoint — Feature Development Frozen):**
+> - Approved model artifacts (`models/*/best_model.joblib` and `metadata.json`) are SHA-256 pinned, unmodified, and served verbatim through `src/*/inference.py` (`0.0` prediction diff vs direct Python inference).
+> - Experimental plant-disease uncertainty thresholding (`t=0.20`, CP02 candidate) is **strictly disabled by default** (`ECOVISION_EXPERIMENTAL_IMAGE_UNCERTAINTY_ENABLED=false`). Production policy activation is **NOT authorized**.
+> - **Browser E2E qualification status:** The Linux build sandbox has no Chromium/Chrome/Firefox/Edge binary installed, so real-browser Playwright runtime execution is **`NOT_RUN`** in Arena. The owner previously reported `ecovision.spec.ts` `6 passed (49.7s)` on Windows Chrome at `2707dc30...`; execution of the consolidated `frontend/e2e/cp04_acceptance.spec.ts` suite in **Mode A** and **Mode B** on Windows remains required before final release sign-off.
+> - **Target clean repository (`EcoVision-ML-Platform`):** the public repository exists (approved baseline `f3690623d8249bcc54b274c9d113f6bc42c30019`, "Initial public release of EcoVision ML Platform"). The CP07 A6 overlay candidate against that baseline is prepared for central review (`docs/evidence/A6/CP07/clean_export_manifest.md`) and has **not** been merged or published; no public write is authorized by CP07/CP07-R1. Baseline `LICENSE` and `THIRD_PARTY_NOTICES.md` are preserved byte-for-byte (no new license is selected).
+> - **CP07 final closeout candidate (A6):** the Plant Disease Neural Knowledge Base below is complete, owner-accepted on Windows/chrome with real artifacts, and prepared as a release candidate for central review. The production policy candidate remains **disabled**, PR integration and any public release remain unauthorized, and trained artifacts are staged locally outside Git (see `docs/A6_CP07_LOCAL_IMPORT_RUNBOOK.md`).
 
 ---
 
@@ -21,10 +22,31 @@ frontend from one local port (`http://127.0.0.1:8000`).
 
 - **Air Quality Intelligence (`/air-quality`):** 1-hour-ahead PM2.5 forecasting (`µg/m³`) across 12 Beijing sites using **exact 168 consecutive trailing hourly records** (`t-168h..t-1h`, Beijing local time UTC+8). Supports demo replay, opt-in local historical archive browsing (with actual-vs-predicted `Abs Error` held outside model input), target-free CSV/JSON templates, custom CSV/JSON import with strict leakage rejection, and JSON/CSV prediction exports.
 - **Forest Cover Intelligence (`/forest-cover`):** 7-class UCI Covertype classification from 54 cartographic features (10 continuous, 4 wilderness area flags, 40 soil types). Supports curated examples, opt-in local `covtype.data` random/class-filtered browsing (`Split: unknown`), automatic clearing of ground truth on manual edit (`Not Scored`), target-free CSV/JSON templates, automatic `Cover_Type` stripping on custom imports, and JSON/CSV exports.
-- **AI Plant Scanner (`/plant-disease`):** 38-class PlantVillage leaf image classification (`1808-d` classical HOG/color/texture features -> `RandomForestClassifier`). Supports drag-and-drop custom image upload (default tab), opt-in local PlantVillage browsing with paginated server-side JPEG thumbnails (`160 px` LRU cache) and random selection, verified split provenance (`split_manifest.csv`), Scientific Limitations disclosure panel, abstention-safe JSON/CSV exports & local browser history (suppressed predicted class, plant, disease, healthy/diseased status, and `raw_backend_*` fields when abstained), and opt-in experimental uncertainty mode.
+- **AI Plant Scanner (`/plant-disease`):** 38-class PlantVillage leaf image classification (`1808-d` classical HOG/color/texture features -> `RandomForestClassifier`), plus the opt-in **A6 Neural Knowledge** workspace (disabled by default) with retrieval-grounded supported/uncertain/unavailable decisions — see the A6 section below. Supports drag-and-drop custom image upload (default tab), opt-in local PlantVillage browsing with paginated server-side JPEG thumbnails (`160 px` LRU cache) and random selection, verified split provenance (`split_manifest.csv`), Scientific Limitations disclosure panel, abstention-safe JSON/CSV exports & local browser history (suppressed predicted class, plant, disease, healthy/diseased status, and `raw_backend_*` fields when abstained), and opt-in experimental uncertainty mode.
 - **Model Analytics (`/performance`):** Leaderboards, validation-vs-test comparisons, sortable metric table across all 15 evaluated ML families (reference baselines kept strictly separate).
 - **Data Explorer (`/datasets`):** Quality reports, exact split counts, lazy-loaded figures, and dataset attribution.
 - **Security & Locality:** Opt-in local dataset endpoints under `/api/v1/local-datasets/*` are strictly restricted to loopback clients (non-loopback `client.host` and `x-forwarded-for` hops return HTTP `403 LOCAL_ACCESS_ONLY`), use SHA-256 allowlisted IDs with symlink/traversal containment, and never leak absolute host paths.
+
+---
+
+## A6 — Plant Disease Neural Knowledge Base (Final)
+
+A6 extends Task 3 with a deep-learning knowledge system beside the legacy classical classifier (legacy behavior is preserved unchanged; the neural feature is **OFF by default**). Three architectures were fully trained on Kaggle (owner-executed) behind one shared interface — feature extractor → 128-d L2 embedding → cosine classifier — and **EfficientNet-B0 was selected on validation Macro-F1 only** (custom CNN 0.995463 and MobileNetV3-Small 0.994891 followed; see Notebook 04 §10–§11 for learning curves and ranking).
+
+| Stage | Result (validation-selected, frozen) |
+|---|---|
+| Selected model validation (n=4,239) | Accuracy `0.998348667138476`, Macro-F1 `0.9975559409742781`, balanced accuracy `0.9981820531804895` (best epoch 13/15) |
+| Calibration | Temperature scaling on validation: T = `0.5408735256274`; NLL `0.080773 → 0.008600`, ECE `0.072065 → 0.001216` |
+| Knowledge base | Train-only index: 38,513 cases / 13,039 leaf groups; query retrieves k=5 nearest training cases by cosine similarity |
+| Final held-out evaluation (n=11,532, owner-executed) | Classifier accuracy `0.9952306625043358`, Macro-F1 `0.9936481449155976` |
+| Frozen policy on held-out | Coverage `0.9980055497745404` (11,509 supported, 23 abstained), selective accuracy `0.9960031279867929`, 46 supported errors; group-aware lower bound `0.9942707648745049` |
+| Matched-coverage classifier | Accuracy `0.9962637935528716`, 43 errors on the same 11,509 images |
+
+> **Scientific qualification:** at matched coverage the knowledge policy (46 errors) did **not** demonstrate greater accuracy than the score-only classifier (43 errors). Its contribution is evidence-based reasoning (rules R1–R10), similar-case retrieval, sourced domain facts, Grad-CAM explainability, and abstention with complete diagnostic withholding — not a higher selective accuracy. No field-diagnostic, external-validation, or out-of-distribution claim is made.
+
+**Decision semantics.** `supported` = prediction + 5 similar training cases + sourced facts + reasoning + Grad-CAM (only ever under a verified reviewed policy in the service). `uncertain` = trustworthy inputs but weak evidence — **everything** diagnostic is withheld. `unavailable` = disabled service, invalid artifacts, unreviewed policy, or R1–R6 failure — also fully withheld. Classification, case retrieval, sourced facts, reasoning, and Grad-CAM are separate channels with separate gates; none can substitute for the others.
+
+**Demonstrating the website.** Windows (CMD): `scripts\setup_web.bat` once, stage the genuine artifacts per `docs/A6_CP07_LOCAL_IMPORT_RUNBOOK.md`, then `scripts\run_a6_demo.bat` (neural mode stays OFF unless `set ECOVISION_A6_NEURAL_MODE=true`). Owner-local acceptance with real artifacts passed on Windows/Chrome (disabled-candidate API 7 passed/2 skips; reviewed-copy experimental API 8 passed/1 skip; browser suites passed; see Notebook 04 §22). Full record: `notebooks/04_plant_neural_knowledge_base.ipynb`, `docs/evidence/A6/CP07/handoff.md`.
 
 ---
 
@@ -70,6 +92,11 @@ All 15 required supervised ML families were trained with validation-based select
 | `ECOVISION_MAX_CONCURRENT_INFERENCES` | `1` | Concurrency semaphore for Joblib model inference |
 | `ECOVISION_INFERENCE_TIMEOUT_SECONDS` | `60.0` | Inference timeout |
 | `ECOVISION_CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Allowed dev-mode CORS origins |
+| `ECOVISION_ENABLE_NEURAL_KNOWLEDGE` | `false` | Opt-in A6 neural knowledge mode (default OFF; the disabled policy candidate still fails closed at R2) |
+| `ECOVISION_NEURAL_ARTIFACT_DIR` | *(unset)* | Externally staged selected-model artifact directory (`metadata.json`/`best_model.pt`/`artifact_manifest.json`) |
+| `ECOVISION_NEURAL_INDEX_DIR` | *(unset)* | Externally staged train-only case-index directory (`cases.jsonl`/`case_embeddings.npz`/manifest) |
+| `ECOVISION_NEURAL_POLICY_PATH` | *(unset)* | Policy file (disabled candidate in repo evidence; sibling `validation_report.json` required for verification). Never commit a reviewed+enabled copy |
+| `ECOVISION_A6_NEURAL_MODE` | *(unset)* | Launcher-only opt-in for `scripts\run_a6_demo.bat` (`true` enables neural mode for that launch) |
 
 Playwright acceptance env vars (`frontend/e2e/cp04_acceptance.spec.ts`):
 - `PLAYWRIGHT_CHANNEL`: `chrome` or `msedge` (Windows built-in browser; avoids browser downloads)
@@ -114,6 +141,28 @@ cd ..
 ```
 
 Linux/macOS launchers: `./scripts/setup_web.sh` and `./scripts/run_web.sh`.
+
+### Optional A6 neural dependencies (explicit neural mode only)
+
+The legacy application above needs **no PyTorch**. Only if you will opt in to neural
+mode (`ECOVISION_A6_NEURAL_MODE=true` with `scripts\run_a6_demo.bat`) install the
+pinned neural stack into the same venv:
+
+```cmd
+.venv\Scripts\python.exe -m pip install -r requirements-neural.txt -c constraints.txt
+.venv\Scripts\python.exe -c "import torch, torchvision, numpy, PIL, sklearn; print(torch.__version__)"
+```
+
+Then stage the genuine artifacts **outside Git** and verify their SHA-256s before
+first launch — see `docs/A6_CP07_LOCAL_IMPORT_RUNBOOK.md`. Default staged locations
+are `models\images_neural\` (selected model), `case_index\` (train-only index), and
+`policy_selection\` (disabled candidate + sibling validation report); root-level
+`case_index/`, `validation_outputs/`, and `policy_selection/` are git-ignored so they
+cannot be committed accidentally. The separately **reviewed policy copy** used for
+owner-local experimental acceptance likewise lives outside the repository, is never
+committed, and activates nothing in production. The launcher preflights the neural
+imports and fails with the install command above if they are missing; it downloads
+and installs nothing automatically.
 
 ### 3. Optional Full Dataset Acquisition & Verification
 
@@ -162,7 +211,7 @@ npm run test:e2e:list
 
 ### Real-Browser Playwright Acceptance (Run on Windows CMD)
 
-See `docs/evidence/A5/A5_2/WINDOWS_REMAINING_ACCEPTANCE.md` for the Mode A and Mode B commands.
+See `docs/evidence/A5/A5_2/WINDOWS_REMAINING_ACCEPTANCE.md` for the authoritative Mode A and Mode B commands (superseding `docs/evidence/A5/A5_1/WINDOWS_REMAINING_ACCEPTANCE.md`, which referenced an outdated env var name).
 
 - **Mode A** (`ECOVISION_EXPERIMENTAL_IMAGE_UNCERTAINTY_ENABLED=false`, `ECOVISION_REQUIRE_LOCAL_DATASETS=true`): runs `npm run test:e2e` across both `ecovision.spec.ts` (6 tests) and `cp04_acceptance.spec.ts` (3 active + 1 Mode B skip).
 - **Mode B** (`ECOVISION_EXPERIMENTAL_IMAGE_UNCERTAINTY_ENABLED=true`, `ECOVISION_EXPECT_EXPERIMENTAL_UNCERTAINTY=true`, `ECOVISION_REQUIRE_LOCAL_DATASETS=true`, `ECOVISION_REQUIRE_ACCEPTED_SAMPLE=true`, `ECOVISION_ACCEPTED_PLANT_SAMPLE=<PATH>`): runs `npx playwright test e2e/cp04_acceptance.spec.ts` (4 active, 0 skipped). Return the server to Mode A afterwards.
@@ -179,7 +228,7 @@ No raw datasets are committed to or redistributed by this repository. See `data/
 | **A2** | Covertype (UCI ID 31) | https://archive.ics.uci.edu/dataset/31/covertype · DOI `10.24432/C50K5N` | **CC BY 4.0** | No |
 | **A3** | PlantVillage (`raw/color`) — Mohanty, Hughes & Salathé (2016), *Front. Plant Sci.* 7:1419 | https://huggingface.co/datasets/mohanty/PlantVillage · DOI `10.3389/fpls.2016.01419` | **CC BY-SA 3.0** (declared on HF dataset card; no `LICENSE` file in GitHub author repo) | No |
 
-- **License and redistribution:** Original independent software is licensed under the scoped MIT grant. PlantVillage-derived models and materials use CC BY-SA 3.0, consistent with the original dataset release statement; UCI dataset-derived artifacts carry CC BY 4.0 attribution. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for scope, source citations and modifications.
+- **Model artifact redistribution & software license:** Public access to raw datasets does not automatically establish unrestricted redistribution rights for trained PlantVillage-derived model weights (`models/images/best_model.joblib`). The public baseline `LICENSE` and `THIRD_PARTY_NOTICES.md` are preserved byte-for-byte by CP07-R1 and no new license is selected; artifact/pretrained-weight redistribution decisions remain unresolved owner decisions prior to any public release (see `docs/evidence/A6/CP07/clean_export_manifest.md` §9).
 - **Known dependency advisories:** `npm audit --omit=dev` (2026-12-15) reports 2 transitive advisories (`react-router` high, `react-router-dom` moderate) whose automatic fix requires a breaking upgrade to `react-router-dom@7.18.7`. EcoVision uses client-side static routing only (no SSR/action endpoints); evaluate before any non-local deployment.
 
 ---
@@ -189,5 +238,9 @@ No raw datasets are committed to or redistributed by this repository. See `data/
 - `docs/PROJECT_REQUIREMENTS.md` · `docs/ENGINEERING_PLAN.md` · `docs/INTERFACE_CONTRACT.md` · `docs/ACCEPTANCE_CRITERIA.md`
 - `docs/WEB_ARCHITECTURE.md` · `docs/API_CONTRACT.md` · `docs/ENVIRONMENT.md`
 - `docs/evidence/A0/` .. `docs/evidence/A4/` — foundation, ML, web app, and UX evidence (includes runtime-referenced `A4/CP01/direct_inference_parity.json`)
-- `docs/evidence/A5/CP02/local_qualification/` — SHA-256-bound uncertainty qualification evidence
-- `docs/evidence/A5/A5_2/` — historical Windows acceptance runbook and licensing review; current licensing scope is in `THIRD_PARTY_NOTICES.md`. The full engineering archive and original release manifest remain preserved in the development repository.
+- `docs/evidence/A5/CP01/` .. `docs/evidence/A5/CP04/` — uncertainty qualification (includes SHA-256-bound `CP02/local_qualification/`), CP03 UI/API, and CP04 local dataset testing
+- `docs/evidence/A5/A5_1/` — preserved immutable prior acceptance snapshot
+- `docs/evidence/A5/A5_2/` — **authoritative release-readiness closure**, superseding Windows runbook, licensing review, dependency-complete release manifest, and isolated export validation log
+- `docs/A6_CP07_LOCAL_IMPORT_RUNBOOK.md` — owner-local import of the genuine externally staged A6 artifacts + safe demo launch
+- `docs/evidence/A6/CP07/` — CP07 final closeout: verified aggregate evidence, clean-export manifest/allowlist, and final handoff
+- `docs/A6_CP06_FINAL_EVALUATION_RUNBOOK.md` · `docs/A6_WINDOWS_CMD_TRAINING_RUNBOOK.md` · `docs/A6_NEURAL_KNOWLEDGE_CONTRACT.md` — A6 evaluation/training runbooks and contract

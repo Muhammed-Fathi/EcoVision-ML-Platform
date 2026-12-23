@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.0",
+  "source_bundle_revision": "2b573710d341a24b160e1a4388e89b99da34b3be",
+  "files": [
+    {
+      "path": "models/images_neural/best_model.pt",
+      "sha256": "ab70419804a946a54b790f5f4f934285ab3a0f01ee17508cf3e23e0cfda40c77",
+      "size_bytes": 16983403
+    },
+    {
+      "path": "models/images_neural/metadata.json",
+      "sha256": "0d3779f10ae452aecd9572a7fe5a7d4d9b9114e773be8bbf410bbcfdb748eec4",
+      "size_bytes": 7887
+    },
+    {
+      "path": "models/images_neural/artifact_manifest.json",
+      "sha256": "3f6a4c0c0a2aa361b80467bd5fa3e3fdcf1c4d8787be5754a9b8477de31b8f0f",
+      "size_bytes": 2080
+    },
+    {
+      "path": "case_index/case_embeddings.npz",
+      "sha256": "b868a686bde0498a2ad73cc61e1ad1e6ea3344b56c0ac42b9544ac9e52adb86a",
+      "size_bytes": 19718930
+    },
+    {
+      "path": "case_index/case_index_manifest.json",
+      "sha256": "d318827f93317da2b4e98428592971fc3f753c7c063a81925a9c70801fabe0e6",
+      "size_bytes": 1549
+    },
+    {
+      "path": "case_index/cases.jsonl",
+      "sha256": "8d3010bbfe4de874475a763734a300a4d8e4bbcd79ad8981807136ca2d069552",
+      "size_bytes": 15793324
+    },
+    {
+      "path": "validation_outputs/validation_cases.jsonl",
+      "sha256": "6c9cf915f78d28ef7cb45c87405149faf81da138343c948feaa9241fe88c4ead",
+      "size_bytes": 1756383
+    },
+    {
+      "path": "validation_outputs/validation_manifest.json",
+      "sha256": "fe834aa6a8a653394eddd854854eb99aff2b3cb4dd5bb14855c5fe0b50ba8734",
+      "size_bytes": 1524
+    },
+    {
+      "path": "validation_outputs/validation_outputs.npz",
+      "sha256": "a11d03ff342d093862f5283f85a5f45f6bfefb65f15af049ff8eec51cc55707e",
+      "size_bytes": 2849370
+    },
+    {
+      "path": "policy_selection/policy_candidate.json",
+      "sha256": "62b1d4b4889218846eabdb5c532f679da244ce4f297333ab9766a67418a25d77",
+      "size_bytes": 643
+    },
+    {
+      "path": "policy_selection/policy_sweep.csv",
+      "sha256": "6feb022423a2eeabf22ae6d6a47c3f4d3606766626a6fa136593255e0b1f55c7",
+      "size_bytes": 281122
+    },
+    {
+      "path": "policy_selection/validation_report.json",
+      "sha256": "c4d8895f61e38b86bfafdfe62ce98a45f355213fced35baafacb4cd4f439abb9",
+      "size_bytes": 14754
+    },
+    {
+      "path": "training_evidence/custom_cnn/config.json",
+      "sha256": "871ebcec3f5862226a6ff22b4ce21a399b56100290c8a1b80457d7bdf8b4add2",
+      "size_bytes": 594
+    },
+    {
+      "path": "training_evidence/custom_cnn/confusion_matrix.csv",
+      "sha256": "930bb02f313ac7f7c7a49bd5ebc26ddd10aed6b9d82cc54de8d5c6cc46b776b3",
+      "size_bytes": 4932
+    },
+    {
+      "path": "training_evidence/custom_cnn/confusion_matrix.png",
+      "sha256": "fdd71f9d7f1f5dce0174f03e736de73c4dd5d9e680cc4cb10410a44bb6ab5c10",
+      "size_bytes": 112775
+    },
+    {
+      "path": "training_evidence/custom_cnn/history.csv",
+      "sha256": "ae799f2cfe29fd0a01870094d4e9ddd22e9fb148f9b2aebd82c5c2ffd5361ca6",
+      "size_bytes": 3251
+    },
+    {
+      "path": "training_evidence/custom_cnn/learning_curves.png",
+      "sha256": "da5aa03d0f95d9bc2af2488e5a576d26803496f5e2f159fe47459356aa9759ec",
+      "size_bytes": 45373
+    },
+    {
+      "path": "training_evidence/custom_cnn/per_class_metrics.csv",
+      "sha256": "21de9396b3cacafeed62608bfdbd78b94fa272e6cb8327fbcf00434e5ab0c9de",
+      "size_bytes": 2295
+    },
+    {
+      "path": "training_evidence/custom_cnn/run_summary.json",
+      "sha256": "c61c4758b8226f9fe568f277af273e29d5850da482cc23d9aba2b5dc7679eaf7",
+      "size_bytes": 2633
+    },
+    {
+      "path": "training_evidence/efficientnet_b0/config.json",
+      "sha256": "45f518109cf90683b8cc08a96d9f93e042e2d3291c171566adc05a5c602627a1",
+      "size_bytes": 598
+    },
+    {
+      "path": "training_evidence/efficientnet_b0/confusion_matrix.csv",
+      "sha256": "3cf340419d91d9163bb41805a024e45c153c10a2eeb8c131ffc3014f2f19dc34",
+      "size_bytes": 4932
+    },
+    {
+      "path": "training_evidence/efficientnet_b0/confusion_matrix.png",
+      "sha256": "748735eb90bf4c1de46e96be84d3073a0d66c2308151d809e3b6763db90bd73c",
+      "size_bytes": 113254
+    },
+    {
+      "path": "training_evidence/efficientnet_b0/history.csv",
+      "sha256": "40895d3db7bdca846f8e8b63ff73eb9d981dadce7315fd1e0f482e39ad1840e1",
+      "size_bytes": 1693
+    },
+    {
+      "path": "training_evidence/efficientnet_b0/learning_curves.png",
+      "sha256": "0960623e3e4fc19f9dc62ef1bb321d065ba08ae1ba3f2637fc1e86ef35cb4f1d",
+      "size_bytes": 45818
+    },
+    {
+      "path": "training_evidence/efficientnet_b0/per_class_metrics.csv",
+      "sha256": "10f40d0ef62c89af953ccec4ec2bfe223027ac8e3d29d7f6481c0e226dd8c709",
+      "size_bytes": 2295
+    },
+    {
+      "path": "training_evidence/efficientnet_b0/run_summary.json",
+      "sha256": "2a4091981f6a9f63f9ca04f88d796b4b72b3aa36dc1c1842608e15418e8b3117",
+      "size_bytes": 3286
+    },
+    {
+      "path": "training_evidence/mobilenet_v3_small/config.json",
+      "sha256": "a1a41b55e21c6cd0e09df9586ac59e54dcefb9448906b0b6474205ee9e5c26a7",
+      "size_bytes": 601
+    },
+    {
+      "path": "training_evidence/mobilenet_v3_small/confusion_matrix.csv",
+      "sha256": "893cb0b08081b62289a03fc5fcc186e2e01ede5a58a9b8cede7e6f149a0c0ed9",
+      "size_bytes": 4932
+    },
+    {
+      "path": "training_evidence/mobilenet_v3_small/confusion_matrix.png",
+      "sha256": "6b076f5db9077601e432b2f005c5f2dc9fc69e0131c239d8c2f50f25dd740d76",
+      "size_bytes": 113933
+    },
+    {
+      "path": "training_evidence/mobilenet_v3_small/history.csv",
+      "sha256": "2708e738b5f5859088210cdda7ae06cfcf9ca87872edf8a84bff4054bcb6cb73",
+      "size_bytes": 1693
+    },
+    {
+      "path": "training_evidence/mobilenet_v3_small/learning_curves.png",
+      "sha256": "189c39344c1c242b6a74a47d4a19d87e5a3b1e8a92512aee736043175a694615",
+      "size_bytes": 46641
+    },
+    {
+      "path": "training_evidence/mobilenet_v3_small/per_class_metrics.csv",
+      "sha256": "a2e79e5286f29680bcf488f2b10a1315ab159042851f4383e8fcbe34f52c03b3",
+      "size_bytes": 2295
+    },
+    {
+      "path": "training_evidence/mobilenet_v3_small/run_summary.json",
+      "sha256": "a7ce6c27b9c234229fc2f2315df1746b3fb714ab13b95fdb28f222f87255b4be",
+      "size_bytes": 3296
+    },
+    {
+      "path": "training_evidence/selection/model_comparison.csv",
+      "sha256": "f11141e8547b3efd4774f2d420b4dd50d97f63360de0ce24a3a4595aab4eaba5",
+      "size_bytes": 608
+    },
+    {
+      "path": "training_evidence/selection/selection.json",
+      "sha256": "c46b9ac9d92461547037294ef6204cfd84ec8ca96c9218e1875154a42d67bb37",
+      "size_bytes": 2381
+    },
+    {
+      "path": "training_evidence/tuning/tuning_custom_cnn.csv",
+      "sha256": "5019ac522e01200cc272f142daebffa65005a2eb7c3b7c1314a76e9799f2bb12",
+      "size_bytes": 394
+    },
+    {
+      "path": "training_evidence/tuning/tuning_efficientnet_b0.csv",
+      "sha256": "c467c68556522966e4e0f6f6d5e11f703df7b319fd86dc5eecf127dafcaac5ba",
+      "size_bytes": 456
+    },
+    {
+      "path": "training_evidence/tuning/tuning_mobilenet_v3_small.csv",
+      "sha256": "07a9d0849a05ddb48a2ab3d007b1f8ced74f4c5a5bfbc774974b56bb1098585e",
+      "size_bytes": 457
+    },
+    {
+      "path": "preflight.json",
+      "sha256": "261a1dd639970ec44d0b32ecf88bf26d98cd5e41a8a3bec40185caf9a2eba2b9",
+      "size_bytes": 717
+    },
+    {
+      "path": "data_verification.json",
+      "sha256": "e617b6705b6aa7e70bf12036ef5bc4b3e40a998edc61905b1675b59c36c75d40",
+      "size_bytes": 4160
+    },
+    {
+      "path": "bundle_manifest.json",
+      "sha256": "122cb7acbe3e8864aeb661e4e69367711b4bca4dd06ce02726d51d1fa74dbe3c",
+      "size_bytes": 7268
+    },
+    {
+      "path": "runtime_budget.json",
+      "sha256": "b51fac144aa3944d589e7f59aa796cb4c76dea48a8cf9b519e5ce81aea5f51e3",
+      "size_bytes": 624
+    },
+    {
+      "path": "provenance/stage_custom_cnn_full.json",
+      "sha256": "cc246c912e3d961fb5cc660b6c893afa81934b2dbca51e3c152a57302c687f51",
+      "size_bytes": 274
+    },
+    {
+      "path": "provenance/stage_efficientnet_b0_full.json",
+      "sha256": "3770931f8d0c8b0d86b10fe9146a390065d93f2007ab63b66c80469262cecfe4",
+      "size_bytes": 284
+    },
+    {
+      "path": "provenance/stage_mobilenet_v3_small_full.json",
+      "sha256": "cb61051e736900b20fac9e5c9b7ebcb7a119b3bc680e7cac0d3e8c45478d3ac6",
+      "size_bytes": 290
+    },
+    {
+      "path": "provenance/selection_done.json",
+      "sha256": "737bb2a80bba3da19256c71f54f1e2d10e145a3c21764906736fa908081fe705",
+      "size_bytes": 288
+    }
+  ]
+}
