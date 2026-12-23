@@ -13,8 +13,8 @@ frontend from one local port (`http://127.0.0.1:8000`).
 > - Approved model artifacts (`models/*/best_model.joblib` and `metadata.json`) are SHA-256 pinned, unmodified, and served verbatim through `src/*/inference.py` (`0.0` prediction diff vs direct Python inference).
 > - Experimental plant-disease uncertainty thresholding (`t=0.20`, CP02 candidate) is **strictly disabled by default** (`ECOVISION_EXPERIMENTAL_IMAGE_UNCERTAINTY_ENABLED=false`). Production policy activation is **NOT authorized**.
 > - **Browser E2E qualification status:** The Linux build sandbox has no Chromium/Chrome/Firefox/Edge binary installed, so real-browser Playwright runtime execution is **`NOT_RUN`** in Arena. The owner previously reported `ecovision.spec.ts` `6 passed (49.7s)` on Windows Chrome at `2707dc30...`; execution of the consolidated `frontend/e2e/cp04_acceptance.spec.ts` suite in **Mode A** and **Mode B** on Windows remains required before final release sign-off.
-> - **Target clean repository (`EcoVision-ML-Platform`):** the public repository exists (approved baseline `f3690623d8249bcc54b274c9d113f6bc42c30019`, "Initial public release of EcoVision ML Platform"). The CP07 A6 overlay candidate against that baseline is prepared for central review (`docs/evidence/A6/CP07/clean_export_manifest.md`) and has **not** been merged or published; no public write is authorized by CP07/CP07-R1. Baseline `LICENSE` and `THIRD_PARTY_NOTICES.md` are preserved byte-for-byte (no new license is selected).
-> - **CP07 final closeout candidate (A6):** the Plant Disease Neural Knowledge Base below is complete, owner-accepted on Windows/chrome with real artifacts, and prepared as a release candidate for central review. The production policy candidate remains **disabled**, PR integration and any public release remain unauthorized, and trained artifacts are staged locally outside Git (see `docs/A6_CP07_LOCAL_IMPORT_RUNBOOK.md`).
+> - **Public repository (`EcoVision-ML-Platform`):** the initial public baseline was `f3690623d8249bcc54b274c9d113f6bc42c30019`. The reviewed A6 code/evidence overlay was subsequently published at `09dd2299f63db3b56be06f8ef3126582e698f7d3`. The CP07 manifest documents that historical export; baseline `LICENSE` and `THIRD_PARTY_NOTICES.md` are preserved byte-for-byte. No neural checkpoint, case index, raw datasets or reviewed enabled policy were published.
+> - **CP07 A6 final closeout:** the Plant Disease Neural Knowledge Base code and aggregate reports are published. Owner-local Windows/Chrome experimental acceptance with real artifacts is documented. The production policy candidate remains **disabled**; neural artifacts are staged locally outside Git (see `docs/A6_CP07_LOCAL_IMPORT_RUNBOOK.md`).
 
 ---
 
@@ -111,6 +111,47 @@ Playwright acceptance env vars (`frontend/e2e/cp04_acceptance.spec.ts`):
 ## Fresh-Clone Setup, Dataset Acquisition & Startup
 
 Prerequisites: **Python 3.11.x** and **Node.js 20 LTS+ / npm 10+**. Windows CMD works without PowerShell.
+
+### Windows — Portable teammate launchers
+
+Install Git for Windows, Python 3.11.x and Node.js 20+ with npm 10+. For a
+first-time checkout, download the standalone
+[01_Get_EcoVision.bat](scripts/windows/01_Get_EcoVision.bat) (use **Download raw file**)
+into a writable parent folder, then double-click it; or clone with CMD:
+
+```cmd
+git clone https://github.com/Muhammed-Fathi/EcoVision-ML-Platform.git
+cd EcoVision-ML-Platform
+```
+
+After cloning, run the scripts in [`scripts/windows/`](scripts/windows/):
+
+| Script | Purpose |
+|---|---|
+| `01_Get_EcoVision.bat` | Clone or update a clean official `main` checkout by fast-forward only; no reset, stash, clean or push. |
+| `02_Setup_EcoVision.bat` | Create/reuse `.venv`, install pinned dependencies, build frontend, check Python packages and verify the existing three model artifacts. |
+| `03_Run_Full.bat` | Start full-stack local demo at `http://127.0.0.1:8000/`. |
+| `04_Run_Backend.bat` | Start API at port 8000 (`/docs` for Swagger UI). |
+| `05_Run_Frontend.bat` | Start Vite at `http://127.0.0.1:5173/` with `/api` proxying to port 8000. |
+| `06_Open_Dev_Shell.bat` | Open a project CMD with `.venv` activated; use `code .` for VS Code if installed. |
+
+Normal demo: run `02`, then `03`. For separate frontend development: run `02`,
+then `04` and `05` in separate CMD windows. Do not run `03` and `04`
+simultaneously (both bind port 8000). Stop servers with Ctrl+C. Re-run setup
+after updating. The wrappers detect the checkout relative to their location;
+an optional `ECOVISION_PROJECT_DIR` override can point to another checkout.
+See [the Windows kit guide](scripts/windows/README.txt) for details.
+
+Raw datasets and retraining are not required for ordinary legacy inference.
+Dataset browsing and notebook reproduction may require locally verified data.
+A6 neural mode stays OFF by default; authorized local users may explicitly
+install optional dependencies with `02_Setup_EcoVision.bat --neural` and
+launch `03_Run_Full.bat --neural` after staging genuine external artifacts
+per the [A6 runbook](docs/A6_CP07_LOCAL_IMPORT_RUNBOOK.md). No launcher
+downloads neural weights/index or activates a decision policy.
+
+These wrappers were statically checked; native Windows execution of the new
+wrappers is pending. The underlying setup and runtime entry points are unchanged.
 
 ### 1. Windows (CMD) — Automated Setup & Startup
 
